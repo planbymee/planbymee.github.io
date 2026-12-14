@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Credit Card Payoff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;background:#fff;border:1px solid var(--soft);border-radius:20px;padding:14px 18px;margin-bottom:16px}
+.ctrl .bud{display:flex;align-items:center;gap:12px;flex:1;min-width:260px}
+.ctrl input[type=range]{flex:1;accent-color:#60524b}
+.ctrl .bud b{font:400 26px "Playfair Display",serif;min-width:110px;text-align:right}
+.wallet{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:16px}
+.cc{position:relative;border-radius:18px;padding:16px 18px 14px;min-height:150px;background:linear-gradient(135deg,#7a8b93,#60524b);color:#fff;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:0;text-align:left;font:inherit}
+.cc:nth-child(4n+2){background:linear-gradient(135deg,#60524b,#60524b)}
+.cc:nth-child(4n+3){background:linear-gradient(135deg,#8e9ba2,#7a8b93)}
+.cc:nth-child(4n+4){background:linear-gradient(135deg,#b8b4b0,#8f8a85)}
+.cc.done{background:#dde4e8;color:var(--plum)}
+.cc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cc .nm{font:400 19px "Playfair Display",serif}
+.cc .ord{font:700 10px Aileron;letter-spacing:.14em;background:rgba(255,255,255,.22);border-radius:99px;padding:3px 9px;white-space:nowrap}
+.cc.done .ord{background:#fff}
+.cc .chip{width:34px;height:24px;border-radius:6px;background:linear-gradient(135deg,#e6e0d9,#b8b4b0);margin:8px 0}
+.cc .bal{font:400 28px/1 "Playfair Display",serif}
+.cc .meta{display:flex;justify-content:space-between;font-size:12px;opacity:.88;margin-top:6px}
+.cc .prog{height:5px;border-radius:99px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}.cc .prog i{display:block;height:100%;background:#fff}
+.cc.done .prog{background:#fff}.cc.done .prog i{background:var(--deep)}
+.cc.add{background:transparent;border:1.5px dashed var(--line);color:var(--mute);align-items:center;justify-content:center;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:14px 16px}
+.tile.p{background:var(--mist);border-color:var(--mist2)}
+.tile .k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.tile b{display:block;font:400 27px/1.15 "Playfair Display",serif;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile small{font-size:12px;color:var(--mute)}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.tl{display:grid;grid-template-columns:130px minmax(0,1fr) 84px;gap:8px 12px;align-items:center}
+.tl .n{font:400 15px "Playfair Display",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl .track{position:relative;height:26px;background:#f3f0ed;border-radius:8px;overflow:hidden}
+.tl .track span{position:absolute;top:0;bottom:0;border-radius:8px}
+.tl .track .mn{background:var(--beige)}
+.tl .track .fo{background:var(--deep)}
+.tl .d{font-size:12.5px;text-align:right;color:var(--ink)}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin:8px 84px 0 142px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.cmp{display:grid;grid-template-columns:minmax(0,1.2fr) 1fr 1fr;font-size:14px}
+.cmp>span{padding:9px 6px;border-bottom:1px solid #f0ece8}
+.cmp .h{font:700 9.5px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.r{text-align:right}
+.ch{width:100%;height:auto;display:block}.ch text{font:11px Aileron,Arial,sans-serif;fill:var(--mute)}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(720px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}
+.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.foot{font-size:12px;color:var(--mute);margin-top:14px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.logo{font-size:36px}.tile{padding:12px}.tile b{font-size:21px}.tile .k{font-size:9px;letter-spacing:.12em}.panel{padding:14px 12px}.ctrl{padding:12px;flex-direction:column;align-items:stretch}.cc.add{min-height:60px;grid-column:1/-1}.ctrl .bud{min-width:0;width:100%;flex-wrap:wrap}.ctrl .bud .lab{width:100%}.ctrl input[type=range]{min-width:0}.ctrl .bud b{font-size:22px;min-width:0}.seg button{padding:0 11px;font-size:13px}.tl{grid-template-columns:86px minmax(0,1fr) 62px;gap:8px}.tl .n{font-size:13px}.tl .d{font-size:11px}.axis{margin:8px 70px 0 94px}.wallet{grid-template-columns:1fr 1fr;gap:10px}.cc{min-height:128px;padding:12px}.cc .nm{font-size:15px}.cc .bal{font-size:21px}.cc .ord{font-size:8.5px;padding:2px 6px}.cc .meta{font-size:10.5px}.cc .chip{width:26px;height:18px;margin:5px 0}.grid2{grid-template-columns:1fr 1fr}.pane{padding:18px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/credit-cards/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Card <span class="sig">payoff</span></h1><span class="lab">an estimate for planning, not financial advice</span></div>
+ <section class="ctrl">
+  <div class="seg" id="strat"><button data-s="avalanche">Avalanche</button><button data-s="snowball">Snowball</button><button data-s="mine">My order</button></div>
+  <div class="bud"><span class="lab">you can pay each month</span><input type="range" id="bud" min="0" max="2000" step="10" aria-label="monthly budget"><b class="num" id="budv"></b></div>
+ </section>
+ <section class="tiles" id="tiles"></section>
+ <section class="wallet" id="wallet"></section>
+ <section class="panel"><div class="sec"><h2>The <span class="sig">timeline</span></h2><span id="tlnote"></span></div>
+  <div class="tl" id="tl"></div><div class="axis" id="axis"></div>
+  <div class="legend"><span><i style="background:var(--beige)"></i>minimum only</span><span><i style="background:var(--deep)"></i>in focus: gets the extra money</span></div>
+ </section>
+ <section class="cols">
+  <div class="panel"><div class="sec"><h2>What you <span class="sig">owe</span></h2><span>month by month</span></div><svg class="ch" id="chart" viewBox="0 0 520 260" role="img" aria-label="total owed over time"></svg>
+   <div class="legend"><span><i style="background:var(--deep)"></i>your plan</span><span><i style="background:var(--line)"></i>minimums only</span></div></div>
+  <div class="panel"><div class="sec"><h2>Plan vs <span class="sig">minimums</span></h2></div><div class="cmp" id="cmp"></div><p class="foot" id="warn"></p></div>
+ </section>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="cs"><div class="pane" role="dialog" aria-label="Card">
+ <h2 id="cst">Card</h2>
+ <div class="grid2">
+  <label><span class="lab">name</span><input id="c-n" maxlength="24" autocomplete="off"></label>
+  <label><span class="lab">you owe</span><input id="c-b" inputmode="decimal"></label>
+  <label><span class="lab">APR %</span><input id="c-a" inputmode="decimal"></label>
+  <label><span class="lab">minimum %</span><input id="c-p" inputmode="decimal"></label>
+  <label><span class="lab">minimum floor</span><input id="c-f" inputmode="decimal"></label>
+  <label><span class="lab">my order</span><input id="c-o" inputmode="numeric"></label>
+ </div>
+ <div class="acts"><button class="solid" id="c-ok">Save</button><button id="c-del">Remove card</button><button id="c-x">Close</button></div>
+</div></div>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Your name</span><input id="s-who" maxlength="20" autocomplete="off"></label>
+  <label><span class="lab">Currency</span><select id="s-cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+  <label><span class="lab">First month</span><input id="s-start" type="month"></label>
+ </div>
+ <div class="acts"><button class="solid" id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button id="s-x">Close</button></div>
+ <p class="foot">Every card gets its minimum each month (a % of what you owe, never below the floor). What's left of your budget goes to the card in focus: highest APR first (avalanche), smallest balance first (snowball) or your own order. Interest is APR ÷ 12 each month. Saved on this device only. An estimate for planning, not financial advice.</p>
+</div></div>
+<script>
+const KEY="planbymee-credit-cards";
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=id=>document.getElementById(id);
+let uid=1;const nid=p=>p+Date.now().toString(36)+(uid++);
+const num=v=>{if(v==null||v==="")return null;const n=parseFloat(String(v).replace(/[^0-9,.\-]/g,"").replace(",","."));return isNaN(n)?null:n};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>{const n=Math.round(v||0);return (n<0?"-":"")+(S.cur||"€")+" "+Math.abs(n).toLocaleString("en-GB")};
+const pad=n=>String(n).padStart(2,"0");
+const ym=d=>d.getFullYear()+"-"+pad(d.getMonth()+1);
+const addM=(s,n)=>{const [y,m]=s.split("-").map(Number);const t=y*12+m-1+n;return Math.floor(t/12)+"-"+pad(t%12+1)};
+const lab=s=>{const [y,m]=s.split("-");return MON[+m-1]+" "+y};
+const MAXM=360;
+function demo(){const st=addM(ym(new Date()),-8);
+  return {v:1,who:"Sofia",cur:"€",start:st,budget:450,strat:"avalanche",cards:[
+   {id:nid("c"),name:"Travel card",bal:4200,apr:24.9,pct:3,floor:25,ord:2},{id:nid("c"),name:"Store card",bal:1350,apr:29.9,pct:5,floor:20,ord:1},
+   {id:nid("c"),name:"Everyday card",bal:2800,apr:19.9,pct:2.5,floor:25,ord:3},{id:nid("c"),name:"Old card",bal:650,apr:22.9,pct:3,floor:15,ord:4}],sample:true}}
+function blank(){return {v:1,who:"",cur:"€",start:ym(new Date()),budget:200,strat:"avalanche",cards:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.cards))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const live=()=>S.cards.filter(c=>(+c.bal||0)>0.005);
+function order(){const L=live().map((c,i)=>({c,i}));
+  const key=x=>S.strat=="snowball"?+x.c.bal:S.strat=="mine"?((+x.c.ord)||99):-(+x.c.apr||0);
+  L.sort((a,b)=>key(a)-key(b)||a.i-b.i);return L.map(x=>x.c.id)}
+const minOf=(c,owe)=>owe<=0.005?0:Math.min(owe,Math.max(+c.floor||0,(+c.pct||0)/100*owe));
+function sim(extra){const ord=order(),C=live();const bal={},first={},last={},interest={},paidOff={};let tot=0;C.forEach(c=>{bal[c.id]=+c.bal;interest[c.id]=0});
+  const months=[];let m=0;
+  while(C.some(c=>bal[c.id]>0.005)&&m<MAXM){const owe={},mins={};let sumMin=0;
+    C.forEach(c=>{const o=bal[c.id]*(1+(+c.apr||0)/1200);interest[c.id]+=o-bal[c.id];owe[c.id]=o;mins[c.id]=minOf(c,o);sumMin+=mins[c.id]});
+    let pool=extra?Math.max(0,(+S.budget||0)-sumMin):0;let focus=null;
+    ord.forEach(id=>{const after=owe[id]-mins[id];const e=Math.max(0,Math.min(after,pool));if(e>0.5&&!focus)focus=id;if(e>0&&first[id]==null)first[id]=m;pool-=e;bal[id]=after-e<0.005?0:after-e});
+    C.forEach(c=>{if(owe[c.id]>0.005&&!ord.includes(c.id)){}if(!extra)bal[c.id]=owe[c.id]-mins[c.id]<0.005?0:owe[c.id]-mins[c.id];if(bal[c.id]===0&&paidOff[c.id]==null&&owe[c.id]>0)paidOff[c.id]=m});
+    const t=C.reduce((a,c)=>a+bal[c.id],0);months.push({t,focus});m++}
+  return {months,first,paidOff,interest,n:months.length,capped:m>=MAXM&&C.some(c=>bal[c.id]>0.005)}}
+function render(){save();
+  document.querySelectorAll("#strat button").forEach(b=>b.classList.toggle("on",b.dataset.s==S.strat));
+  const C=live(),tot0=C.reduce((a,c)=>a+(+c.bal),0);
+  const sumMin0=C.reduce((a,c)=>a+minOf(c,(+c.bal)*(1+(+c.apr||0)/1200)),0);
+  $("bud").max=Math.max(2000,Math.ceil((S.budget||0)/100)*100);$("bud").value=S.budget||0;$("budv").textContent=money(S.budget);
+  const P=sim(true),M=sim(false),ord=order();
+  const iP=Object.values(P.interest).reduce((a,b)=>a+b,0),iM=Object.values(M.interest).reduce((a,b)=>a+b,0);
+  const now=ym(new Date());const k=Math.max(0,(()=>{let i=0;while(i<P.n&&addM(S.start,i)<now)i++;return i})());
+  const left=k>0?(P.months[k-1]||{t:0}).t:tot0;
+  $("tiles").innerHTML=`<div class="tile p"><span class="k">${esc(S.who?S.who+" · ":"")}debt-free</span><b>${C.length?(P.capped?"30+ years":lab(addM(S.start,P.n-1))):"–"}</b><small>${P.n} months</small></div>
+   <div class="tile"><span class="k">interest</span><b class="num">${money(iP)}</b><small>with your plan</small></div>
+   <div class="tile"><span class="k">you save</span><b class="num">${money(Math.max(0,iM-iP))}</b><small>vs minimums only</small></div>
+   <div class="tile"><span class="k">left today</span><b class="num">${money(left)}</b><small>of ${money(tot0)}</small></div>`;
+  $("wallet").innerHTML=S.cards.map(c=>{const r=ord.indexOf(c.id);const po=P.paidOff[c.id];const done=po!=null&&addM(S.start,po)<now;const pr=po!=null&&P.n?Math.min(1,k/(po+1)):0;
+    return `<button class="cc${done?" done":""}" data-c="${c.id}"><div class="top"><span class="nm">${esc(c.name||"Card")}</span><span class="ord">${done?"PAID OFF ✓":r>=0?(r==0?"IN FOCUS · 1ST":"#"+(r+1)):"–"}</span></div><div class="chip"></div>
+     <div><div class="bal num">${money(c.bal)}</div><div class="meta"><span>${(+c.apr||0).toFixed(1)}% APR</span><span>${po!=null?"done "+lab(addM(S.start,po)):(+c.bal>0?"30+ yrs":"")}</span></div><div class="prog"><i style="width:${Math.round(pr*100)}%"></i></div></div></button>`}).join("")+`<button class="cc add" id="addc">+ add a card</button>`;
+  const n=Math.max(P.n,1);$("tlnote").textContent=C.length?`${P.n} months, from ${lab(S.start)}`:"";
+  $("tl").innerHTML=ord.map(id=>{const c=S.cards.find(x=>x.id==id);const f=P.first[id],po=P.paidOff[id]??n-1;const fs=f==null?po+1:f;
+    return `<span class="n">${esc(c.name||"Card")}</span><div class="track"><span class="mn" style="left:0;width:${Math.min(fs,po+1)/n*100}%"></span>${f!=null?`<span class="fo" style="left:${fs/n*100}%;width:${(po+1-fs)/n*100}%"></span>`:""}</div><span class="d">${P.paidOff[id]!=null?lab(addM(S.start,P.paidOff[id])):"30+ yrs"}</span>`}).join("")||`<p class="lab">Add your cards to see the timeline.</p>`;
+  const ticks=innerWidth<600?2:4;$("axis").innerHTML=C.length?Array.from({length:ticks+1},(_,i)=>`<span>${lab(addM(S.start,Math.round((n-1)*i/ticks))).replace(" 20"," '")}</span>`).join(""):"";
+  const row=(l,a,b)=>`<span>${l}</span><span class="r num">${a}</span><span class="r num">${b}</span>`;
+  $("cmp").innerHTML=`<span class="h"></span><span class="h r">your plan</span><span class="h r">minimums</span>`+
+   row("months",P.n,M.capped?"360+":M.n)+row("debt-free",C.length?(P.capped?"30+ yrs":lab(addM(S.start,P.n-1))):"–",C.length?(M.capped?"30+ yrs":lab(addM(S.start,M.n-1))):"–")+
+   row("interest",money(iP),money(iM))+row("total paid",money(tot0+iP),money(tot0+iM));
+  $("warn").textContent=(S.budget||0)<sumMin0?`Your budget is below the minimums (${money(sumMin0)}): the minimums are still counted.`:`Minimums this month: ${money(sumMin0)} · extra: ${money(Math.max(0,(S.budget||0)-sumMin0))}`;
+  chart(P,M,tot0)}
+function chart(P,M,tot0){const W=$("chart").clientWidth&&$("chart").clientWidth<420?360:520,H=W<520?240:260,l=46,r=10,t=12,b=26;const n=Math.max(Math.min(M.n,Math.max(P.n*3,24)),P.n,1);const mx=tot0||1;
+  const X=i=>l+i/n*(W-l-r),Y=v=>t+(1-v/mx)*(H-t-b);
+  const pts=A=>[[0,tot0],...A.months.slice(0,n).map((x,i)=>[i+1,x.t])].map(([i,v])=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+  let g="";for(let k=0;k<=4;k++){const v=mx*k/4;g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#f0ece8"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v>=1000?(v/1000).toFixed(v>=10000?0:1)+"k":Math.round(v)}</text>`}
+  for(let k=0;k<=3;k++){const i=Math.round(n*k/3);g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${k==3?"end":k==0?"start":"middle"}">${addM(S.start,i).slice(0,4)}</text>`}
+  $("chart").setAttribute("viewBox",`0 0 ${W} ${H}`);$("chart").innerHTML=tot0?g+`<polyline points="${pts(M)}" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 5"/><polygon points="${X(0)},${Y(0)} ${pts(P)} ${X(P.n)},${Y(0)}" fill="rgba(122,139,147,.14)"/><polyline points="${pts(P)}" fill="none" stroke="var(--deep)" stroke-width="2.5"/>`:g}
+let editing=null;
+function openCard(id){editing=id;const c=S.cards.find(x=>x.id==id)||{name:"",bal:null,apr:null,pct:3,floor:25,ord:S.cards.length+1};
+  $("cst").innerHTML=id?esc(c.name||"Card"):'New <span class="sig">card</span>';$("c-n").value=c.name||"";$("c-b").value=c.bal??"";$("c-a").value=c.apr??"";$("c-p").value=c.pct??"";$("c-f").value=c.floor??"";$("c-o").value=c.ord??"";
+  $("c-del").style.display=id?"":"none";$("cs").classList.add("on");setTimeout(()=>$("c-n").focus(),50)}
+$("wallet").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b)return openCard(b.dataset.c);if(e.target.closest("#addc"))openCard(null)});
+$("c-ok").onclick=()=>{const o={name:$("c-n").value.trim()||"Card",bal:Math.max(0,num($("c-b").value)||0),apr:Math.max(0,num($("c-a").value)||0),pct:Math.max(0,num($("c-p").value)||0),floor:Math.max(0,num($("c-f").value)||0),ord:num($("c-o").value)};
+  if(editing)Object.assign(S.cards.find(x=>x.id==editing),o);else S.cards.push(Object.assign({id:nid("c")},o));$("cs").classList.remove("on");render()};
+$("c-del").onclick=()=>{if(!confirm("Remove this card?"))return;S.cards=S.cards.filter(x=>x.id!=editing);$("cs").classList.remove("on");render()};
+$("c-x").onclick=()=>$("cs").classList.remove("on");$("cs").addEventListener("click",e=>{if(e.target==$("cs"))$("cs").classList.remove("on")});
+$("strat").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;S.strat=b.dataset.s;render()});
+$("bud").addEventListener("input",e=>{S.budget=+e.target.value;render()});
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-cur").value=S.cur;$("s-start").value=S.start||"";$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){if($("sh").classList.contains("on"))close();$("cs").classList.remove("on")}});
+$("s-who").oninput=e=>{S.who=e.target.value.trim();save()};$("s-cur").onchange=e=>{S.cur=e.target.value;save()};$("s-start").onchange=e=>{if(e.target.value)S.start=e.target.value;save()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.cards))throw 0;S=o;close()}catch(e){alert("That doesn't look like Credit Card Payoff data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own cards?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(render,150)});
+</script>
+</body>
+</html>

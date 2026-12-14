@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Pricing Calculator · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.ab-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ab-pick{display:flex;gap:8px;align-items:center}.ab-pick select{min-height:42px;border:1px solid var(--soft);border-radius:14px;background:#fff;padding:0 12px;font:400 17px "Playfair Display",serif;color:var(--plum);max-width:260px}
+.ab-pick button{min-height:42px;border-radius:14px;padding:0 14px}
+.ab-main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.ab-frame{background:linear-gradient(180deg,#fbfaf9,#efe9e2);border:1px solid var(--soft);border-radius:28px;padding:16px 18px 12px}
+.ab-frame svg{display:block;width:100%;height:auto}
+.ab-bead{transition:transform .8s cubic-bezier(.25,1.25,.45,1)}
+.ab-scale{font-size:12px;color:var(--mute);margin-top:4px;text-align:right}
+.ab-tagw{display:flex;align-items:flex-start;justify-content:center;padding-top:6px}
+.ab-tag{position:relative;width:min(100%,330px);background:#fff;border:1px solid var(--soft);border-radius:22px 22px 26px 26px;padding:52px 22px 20px;box-shadow:0 14px 30px rgba(96,82,75,.12);transform-origin:50% -40px;animation:ab-sway 5s ease-in-out infinite}
+@keyframes ab-sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+.ab-tag:before{content:"";position:absolute;top:18px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);border:2px solid #b8b4b0}
+.ab-tag:after{content:"";position:absolute;top:-46px;left:50%;width:2px;height:66px;background:repeating-linear-gradient(180deg,#a9b6bd 0 5px,#8e9ba2 5px 10px);transform:translateX(-50%)}
+.ab-tag h3{margin:0;font:400 24px/1.15 "Playfair Display",serif;text-align:center}
+.ab-tag .pr{display:block;text-align:center;font:400 46px/1 "Playfair Display",serif;margin:10px 0 2px}
+.ab-tag .st{display:block;width:max-content;margin:8px auto 12px;font:700 10px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border:2px solid currentColor;border-radius:8px;transform:rotate(-3deg)}
+.ab-tag .st.low{color:#7a8b93}.ab-tag .st.bad{color:var(--plum);background:#e3d9ce;border-color:#e3d9ce}.ab-tag .st.ok{color:#fff;background:#7a8b93;border-color:#7a8b93}
+.ab-rung{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:7px 0;border-top:1px dashed #e6e0d9;font-size:13.5px}
+.ab-rung b{font:400 16px "Playfair Display",serif}.ab-rung.me{background:#dde4e8;border-radius:10px;padding:7px 10px;border-top:0;margin-top:4px}
+.ab-tag small{display:block;text-align:center;color:var(--mute);font-size:12px;margin-top:10px}
+.ab-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.ab-f{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:8px 12px;align-items:end}
+.ab-f input,.ab-rec select,.ab-rec input,.ab-mat input,.ab-st input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);min-height:36px;font-size:14px}
+.ab-rec{margin-top:14px}.ab-rec div{display:grid;grid-template-columns:minmax(0,1.5fr) 70px 46px 76px 28px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.ab-rec div.h{font-size:11px;color:var(--mute);border:0}.ab-rec div>*:nth-child(4){text-align:right}.ab-rec .u{font-size:11px;color:var(--mute)}
+.ab-x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.ab-b{min-height:38px;border-radius:12px;padding:0 14px;margin-top:10px}.ab-b.go{background:var(--plum);color:#fff}
+.ab-rk div{display:grid;grid-template-columns:24px minmax(0,1fr) 70px 70px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px;cursor:pointer}
+.ab-rk div.h{font-size:11px;color:var(--mute);cursor:default}.ab-rk div>*:nth-child(n+3){text-align:right}.ab-rk div.on{background:#f7f5f4}
+.ab-rk em{font-style:normal;width:22px;height:22px;border-radius:50%;background:#e6e0d9;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.ab-rk span.n{font:400 15px "Playfair Display",serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ab-rk i{display:block;height:4px;border-radius:99px;background:#f0ece8;margin-top:4px;overflow:hidden}.ab-rk i b{display:block;height:100%;background:#a9b6bd}
+.ab-tabs{display:flex;gap:6px;margin-bottom:8px}.ab-tabs button{min-height:32px;border-radius:99px;padding:0 14px;font-size:12px}.ab-tabs button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.ab-mat div{display:grid;grid-template-columns:minmax(0,1.4fr) 56px 80px 64px 80px 28px;gap:8px;align-items:center;padding:3px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.ab-mat div.h{font-size:11px;color:var(--mute);border:0}.ab-mat .pu{text-align:right;font:400 15px "Playfair Display",serif}
+.ab-st{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:6px 12px;align-items:center}
+.ab-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--plum);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}.ab-toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.ab-main,.ab-grid{grid-template-columns:1fr}.ab-tagw{padding-top:40px}}
+@media(max-width:520px){.ab-frame{padding:12px 10px 8px;border-radius:22px}.ab-f{grid-template-columns:1fr 1fr}.ab-f label:first-child{grid-column:1/-1}.ab-rec div{grid-template-columns:minmax(0,1fr) 54px 64px 26px}.ab-rec .u{display:none}
+ .ab-mat{overflow-x:auto}.ab-mat div{min-width:430px}.ab-pick select{max-width:200px}.ab-tag .pr{font-size:40px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/product-pricing-calculator/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="ab-hd"><div><h1 style="margin:0">Price it, <span class="sig">bead by bead</span></h1><span class="lab">a planner for your own numbers · not financial or tax advice</span></div>
+  <div class="ab-pick"><select id="pp" aria-label="product"></select><button id="newp">New product</button></div></div>
+ <div class="ab-main">
+  <div class="ab-frame"><div class="sec"><h2>The <span class="sig">abacus</span></h2><span class="lab">every cost of one item, counted in beads</span></div><svg id="ab" viewBox="0 0 640 360" role="img" aria-label="cost of one item by part"></svg><div class="ab-scale" id="scale"></div></div>
+  <div class="ab-tagw"><div class="ab-tag" id="tag"></div></div>
+ </div>
+ <div class="ab-grid">
+  <div class="panel"><div class="sec"><h2>This <span class="sig">product</span></h2><span class="lab" id="plab"></span></div>
+   <div class="ab-f"><label><span class="lab">name</span><input id="p-n" maxlength="40"></label><label><span class="lab">minutes</span><input id="p-min" type="number" min="0"></label><label><span class="lab">packaging</span><input id="p-pack" type="number" min="0" step="any"></label><label><span class="lab">price now</span><input id="p-price" type="number" min="0" step="any"></label></div>
+   <div class="ab-rec" id="rec"></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ab-b" id="addr">Add a material</button><button class="ab-b" id="delp">Delete product</button></div></div>
+  <div class="panel"><div class="sec"><h2>Compare <span class="sig">products</span></h2><span class="lab">tap one to load it</span></div>
+   <div class="ab-tabs"><button class="on" data-rk="m">by margin</button><button data-rk="h">per hour</button></div><div class="ab-rk" id="rk"></div></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="sec"><h2>Materials <span class="sig">library</span></h2><span class="lab">price of a pack ÷ units in it = cost per unit</span></div>
+  <div class="ab-mat" id="mat"></div><button class="ab-b" id="addm">Add a material</button></div>
+</div>
+<div class="ab-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="ab-st">
+  <span class="lab">Currency sign</span><input id="s-cur" maxlength="4">
+  <span class="lab">Your hourly rate</span><input id="s-rate" type="number" min="0" step="any">
+  <span class="lab">Monthly costs (studio, tools, software…)</span><input id="s-costs" type="number" min="0" step="any">
+  <span class="lab">Items you make a month</span><input id="s-items" type="number" min="1">
+  <span class="lab">Wholesale multiplier (× cost)</span><input id="s-wm" type="number" min="1" step="0.1">
+  <span class="lab">Retail multiplier (× wholesale)</span><input id="s-rm" type="number" min="1" step="0.1">
+  <span class="lab">Marketplace fee (%)</span><input id="s-fee" type="number" min="0" max="60" step="0.1">
+  <span class="lab">Margin you'd like (%)</span><input id="s-tm" type="number" min="0" max="90" step="1">
+ </div>
+ <p class="foot">These are your choices: the page only does the arithmetic. Marketplace fees change, so check the current fees where you sell.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only. The example maker and products are invented. A planner for your own numbers, not financial or tax advice.</p>
+</div></div>
+<script>
+const KEY="planbymee-product-pricing-calculator";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let uid=1;const nid=()=>"a"+Date.now().toString(36)+(uid++);
+function demo(){const M=[["soy wax","kg",42,10],["fragrance oil","ml",18.5,500],["cotton wick","pcs",12,100],["wooden wick","pcs",21,50],["amber jar 200 ml","pcs",36,24],["travel tin 100 ml","pcs",14.4,24],["large jar 500 ml","pcs",48,12],["label","pcs",15,250],["dried flowers","g",9,100],["wax melt clamshell","pcs",13.5,50],["gift box","pcs",27,20],["tissue paper","sheet",8,100]].map(m=>({id:nid(),n:m[0],u:m[1],p:m[2],q:m[3]}));
+ const f=n=>M.find(m=>m.n==n).id;const R=a=>a.map(([n,q])=>({mid:f(n),qty:q}));
+ const P=[["classic jar candle",20,1.2,28,[["soy wax",.18],["fragrance oil",14],["cotton wick",1],["amber jar 200 ml",1],["label",1]]],["travel tin candle",12,.8,16,[["soy wax",.09],["fragrance oil",7],["cotton wick",1],["travel tin 100 ml",1],["label",1]]],
+  ["wax melts",8,.6,12,[["soy wax",.08],["fragrance oil",8],["wax melt clamshell",1],["label",1]]],["botanical candle",28,1.2,68,[["soy wax",.18],["fragrance oil",14],["wooden wick",1],["amber jar 200 ml",1],["label",1],["dried flowers",3]]],
+  ["large 3-wick candle",35,2,58,[["soy wax",.45],["fragrance oil",36],["cotton wick",3],["large jar 500 ml",1],["label",1]]],["gift set",30,0,48,[["soy wax",.18],["fragrance oil",14],["cotton wick",2],["travel tin 100 ml",2],["wax melt clamshell",1],["gift box",1],["tissue paper",2],["label",3]]]].map(p=>({id:nid(),n:p[0],min:p[1],pack:p[2],price:p[3],rec:R(p[4])}));
+ return {cur:"$",rate:22,costs:250,items:160,wm:2,rm:2,fee:10,tm:45,mats:M,prods:P}}
+function blank(){return {cur:"$",rate:20,costs:0,items:100,wm:2,rm:2,fee:0,tm:40,mats:[],prods:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.mats)||!Array.isArray(S.prods))S=demo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let CUR=S.prods[0]?S.prods[0].id:null,RK="m";
+const money=v=>(v<0?"-":"")+(S.cur||"")+" "+Math.abs(v).toFixed(2);
+const pu=m=>(+m.q||0)>0?(+m.p||0)/(+m.q):0;
+function calc(p){const mm={};S.mats.forEach(m=>mm[m.id]=m);let mat=0;(p.rec||[]).forEach(r=>{const m=mm[r.mid];if(m)mat+=pu(m)*(+r.qty||0)});
+ const time=(+p.min||0)/60*(+S.rate||0),oh=(+S.items||0)>0?(+S.costs||0)/(+S.items):0,pack=+p.pack||0,cost=mat+time+oh+pack;const wh=cost*(+S.wm||0),rt=wh*(+S.rm||0);
+ const f=(+S.fee||0)/100,t=(+S.tm||0)/100,forM=1-f-t>0?cost/(1-f-t):null,price=+p.price||0,fee=price*f,profit=price?price-fee-cost:null,margin=price?profit/price:null,hours=(+p.min||0)/60,ph=price&&hours?(price-fee-mat-pack-oh)/hours:null;
+ let chk=null;if(price){chk=price<cost?["below cost","bad"]:price<wh?["below wholesale","low"]:price<rt?["below retail","low"]:["at or above retail","ok"]}
+ return {mat,time,oh,pack,cost,wh,rt,forM,price,fee,profit,margin,ph,chk}}
+function nice(v){const r=v/14;const p=Math.pow(10,Math.floor(Math.log10(r||1)));for(const k of [1,2,2.5,5,10])if(k*p>=r)return k*p;return 10*p}
+function abacus(c){const rows=[["materials",c.mat,"#7a8b93"],["your time",c.time,"#a9b6bd"],["overhead",c.oh,"#c9d4da"],["packaging",c.pack,"#e3d9ce"],["fees",c.fee,"#b8b4b0"]];
+ const sm=innerWidth<520,W=sm?400:640,mx=Math.max(...rows.map(r=>r[1]),.01),step=nice(mx)*(sm?1.6:1),x0=sm?126:150,x1=W-18,rd=sm?10:11,gap=2*rd+2,cap=Math.floor((x1-x0-20)/gap);
+ $("ab").setAttribute("viewBox","0 0 "+W+" 360");let h=`<rect x="8" y="8" width="${W-16}" height="344" rx="22" fill="none" stroke="#60524b" stroke-width="10"/><rect x="8" y="8" width="${W-16}" height="344" rx="22" fill="none" stroke="#7d6d65" stroke-width="2"/><line x1="${x0-10}" y1="14" x2="${x0-10}" y2="346" stroke="#60524b" stroke-width="6"/>`;
+ rows.forEach((r,i)=>{const y=50+i*62,n=Math.min(cap,Math.round(r[1]/step));h+=`<text x="26" y="${y-4}" font-family="Lato" font-size="${sm?13:11}" font-weight="700" letter-spacing="1.2" fill="#8f8a85">${r[0].toUpperCase()}</text><text x="26" y="${y+18}" font-family="Playfair Display" font-size="${sm?22:19}" fill="#60524b">${esc(money(r[1]))}</text><line x1="${x0-10}" y1="${y}" x2="${W-14}" y2="${y}" stroke="#b8b4b0" stroke-width="3"/>`;
+  for(let k=0;k<cap;k++){const on=k<n,tx=on?(x0+rd+k*gap):(x1-rd-(cap-1-k)*gap*.0-((cap-1-k)*gap)),cx=x0+rd+k*gap;const dx=on?0:(x1-rd-(cap-1-k)*gap)-cx;
+   h+=`<g class="ab-bead" style="transform:translateX(${dx}px)" data-k="${i}-${k}"><ellipse cx="${cx}" cy="${y}" rx="${rd}" ry="${rd*.86}" fill="${on?r[2]:"#f0ece8"}" stroke="${on?"#60524b":"#d8d2cb"}" stroke-width="1"/><ellipse cx="${cx-3}" cy="${y-4}" rx="4" ry="2.4" fill="#fff" opacity="${on?.45:.6}"/></g>`}});
+ h+=`<text x="${W-26}" y="340" text-anchor="end" font-family="Lato" font-size="12" fill="#8f8a85">cost per item ${esc(money(c.cost))}</text>`;
+ const old=$("ab").querySelectorAll(".ab-bead"),prev={};old.forEach(g=>prev[g.dataset.k]=g.style.transform);$("ab").innerHTML=h;
+ $("ab").querySelectorAll(".ab-bead").forEach(g=>{const t=g.style.transform;if(prev[g.dataset.k]!=null&&prev[g.dataset.k]!==t){g.style.transition="none";g.style.transform=prev[g.dataset.k];void g.getBoundingClientRect();g.style.transition="";g.style.transform=t}});
+ $("scale").textContent="one bead = "+(S.cur||"")+" "+(step<1?step.toFixed(2):(+step.toFixed(2)))+(rows.some(r=>r[1]/step>cap)?" · long rods are capped":"")}
+function tag(p,c){if(!p){$("tag").innerHTML='<h3>No product yet</h3><small>Press New product to start.</small>';return}
+ const rung=(l,v,me)=>`<div class="ab-rung${me?" me":""}"><span>${l}</span><b>${v==null?"-":money(v)}</b></div>`;
+ $("tag").innerHTML=`<h3>${esc(p.n)}</h3><span class="pr">${c.price?money(c.price):"-"}</span>${c.chk?`<span class="st ${c.chk[1]}">${c.chk[0]}</span>`:'<span class="st low">type your price</span>'}`+
+  rung("cost per item",c.cost)+rung("wholesale · ×"+(+S.wm||0),c.wh)+rung("suggested retail · ×"+(+S.rm||0),c.rt)+rung("price for "+(+S.tm||0)+"% margin",c.forM)+rung("your price now",c.price||null,true)+
+  `<small>${c.price?"profit "+money(c.profit)+" · margin "+Math.round(c.margin*100)+"%"+(c.ph!=null?" · "+money(c.ph)+" an hour":""):"profit appears when you type a price"}</small>`}
+function form(p){const on=!!p;["p-n","p-min","p-pack","p-price"].forEach(i=>$(i).disabled=!on);if(!p){["p-n","p-min","p-pack","p-price"].forEach(i=>$(i).value="");$("rec").innerHTML="";return}
+ if(document.activeElement.id!="p-n")$("p-n").value=p.n;if(document.activeElement.id!="p-min")$("p-min").value=p.min||"";if(document.activeElement.id!="p-pack")$("p-pack").value=p.pack||"";if(document.activeElement.id!="p-price")$("p-price").value=p.price||"";
+ const mm={};S.mats.forEach(m=>mm[m.id]=m);const opts=sel=>S.mats.map(m=>`<option value="${m.id}"${m.id==sel?" selected":""}>${esc(m.n)}</option>`).join("");
+ if(!document.activeElement.closest||!document.activeElement.closest("#rec"))$("rec").innerHTML=`<div class="h"><span>material</span><span>qty</span><span class="u">unit</span><span>cost</span><span></span></div>`+(p.rec||[]).map((r,i)=>{const m=mm[r.mid];return `<div><select data-ri="${i}">${opts(r.mid)}</select><input data-rq="${i}" type="number" min="0" step="any" value="${r.qty}"><span class="u">${m?esc(m.u):""}</span><span>${money(m?pu(m)*(+r.qty||0):0)}</span><button class="ab-x" data-rx="${i}" aria-label="remove">×</button></div>`}).join("");
+ $("plab").textContent=(p.rec||[]).length+" materials · "+(p.min||0)+" minutes"}
+function rank(){const arr=S.prods.map(p=>({p,c:calc(p)})).filter(o=>o.c.price);const k=RK=="m"?"margin":"ph";arr.sort((a,b)=>(b.c[k]||0)-(a.c[k]||0));const top=Math.max(...arr.map(o=>Math.max(0,o.c[k]||0)),.0001);
+ $("rk").innerHTML=`<div class="h"><span></span><span>product</span><span>price</span><span>${RK=="m"?"margin":"per hour"}</span></div>`+(arr.length?arr.map((o,i)=>`<div data-p="${o.p.id}" class="${o.p.id==CUR?"on":""}"><em>${i+1}</em><span class="n">${esc(o.p.n)}<i><b style="width:${Math.max(0,o.c[k]||0)/top*100}%"></b></i></span><span>${money(o.c.price)}</span><b style="font:400 15px 'Playfair Display',serif">${RK=="m"?Math.round(o.c.margin*100)+"%":(o.c.ph==null?"-":money(o.c.ph))}</b></div>`).join(""):'<p class="foot">Type a price on your products to compare them.</p>');
+ $("rk").querySelectorAll("[data-p]").forEach(d=>d.onclick=()=>{CUR=d.dataset.p;render()})}
+function mats(){if(document.activeElement.closest&&document.activeElement.closest("#mat"))return;$("mat").innerHTML=`<div class="h"><span>material</span><span>unit</span><span>pack price</span><span>units</span><span style="text-align:right">per unit</span><span></span></div>`+S.mats.map(m=>`<div><input data-m="${m.id}" data-k="n" value="${esc(m.n)}"><input data-m="${m.id}" data-k="u" value="${esc(m.u)}"><input data-m="${m.id}" data-k="p" type="number" min="0" step="any" value="${m.p}"><input data-m="${m.id}" data-k="q" type="number" min="0" step="any" value="${m.q}"><span class="pu">${(S.cur||"")+" "+pu(m).toFixed(3)}</span><button class="ab-x" data-mx="${m.id}" aria-label="remove">×</button></div>`).join("")}
+function render(){save();const p=S.prods.find(x=>x.id==CUR)||S.prods[0];CUR=p?p.id:null;
+ $("pp").innerHTML=S.prods.map(x=>`<option value="${x.id}"${x.id==CUR?" selected":""}>${esc(x.n)}</option>`).join("")||"<option>no products</option>";
+ const c=p?calc(p):calc({rec:[]});abacus(c);tag(p,c);form(p);rank();mats()}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1800)}
+const cp=()=>S.prods.find(x=>x.id==CUR);
+$("pp").onchange=e=>{CUR=e.target.value;render()};
+$("newp").onclick=()=>{const p={id:nid(),n:"new product",min:30,pack:1,price:null,rec:S.mats[0]?[{mid:S.mats[0].id,qty:1}]:[]};S.prods.push(p);CUR=p.id;render();$("p-n").focus();$("p-n").select();toast("New product added")};
+$("delp").onclick=()=>{const p=cp();if(!p)return;if(!confirm("Delete "+p.n+"?"))return;S.prods=S.prods.filter(x=>x.id!=p.id);CUR=null;render()};
+[["p-n","n"],["p-min","min"],["p-pack","pack"],["p-price","price"]].forEach(([i,k])=>$(i).oninput=e=>{const p=cp();if(!p)return;p[k]=k=="n"?e.target.value:(e.target.value===""?null:Math.max(0,+e.target.value));render()});
+$("rec").addEventListener("change",e=>{const p=cp();if(!p)return;const t=e.target;if(t.dataset.ri!=null){p.rec[+t.dataset.ri].mid=t.value;t.blur();render()}});
+$("rec").addEventListener("input",e=>{const p=cp();if(!p)return;const t=e.target;if(t.dataset.rq!=null){p.rec[+t.dataset.rq].qty=Math.max(0,+t.value||0);const c=calc(p);abacus(c);tag(p,c);rank();save()}});
+$("rec").addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElement.closest("#rec"))form(cp())},0));
+$("rec").addEventListener("click",e=>{const b=e.target.closest("[data-rx]");if(!b)return;const p=cp();p.rec.splice(+b.dataset.rx,1);b.blur();render()});
+$("addr").onclick=()=>{const p=cp();if(!p){toast("Add a product first");return}if(!S.mats.length){toast("Add a material to the library first");return}p.rec.push({mid:S.mats[0].id,qty:1});render()};
+$("mat").addEventListener("input",e=>{const t=e.target,m=S.mats.find(x=>x.id==t.dataset.m);if(!m)return;m[t.dataset.k]=(t.dataset.k=="n"||t.dataset.k=="u")?t.value:Math.max(0,+t.value||0);const row=t.parentElement;row.querySelector(".pu").textContent=(S.cur||"")+" "+pu(m).toFixed(3);const p=cp();if(p){const c=calc(p);abacus(c);tag(p,c)}rank();save()});
+$("mat").addEventListener("focusout",()=>setTimeout(()=>{if(!document.activeElement.closest("#mat")){mats();form(cp());$("pp").innerHTML=S.prods.map(x=>`<option value="${x.id}"${x.id==CUR?" selected":""}>${esc(x.n)}</option>`).join("")}},0));
+$("mat").addEventListener("click",e=>{const b=e.target.closest("[data-mx]");if(!b)return;const used=S.prods.some(p=>p.rec.some(r=>r.mid==b.dataset.mx));if(used&&!confirm("This material is in a recipe. Remove it anyway?"))return;S.mats=S.mats.filter(m=>m.id!=b.dataset.mx);S.prods.forEach(p=>p.rec=p.rec.filter(r=>r.mid!=b.dataset.mx));b.blur();render()});
+$("addm").onclick=()=>{S.mats.push({id:nid(),n:"new material",u:"pcs",p:10,q:10});render();toast("Material added: edit its name and price")};
+document.querySelectorAll("[data-rk]").forEach(b=>b.onclick=()=>{RK=b.dataset.rk;document.querySelectorAll("[data-rk]").forEach(x=>x.classList.toggle("on",x==b));rank()});
+const SET=[["s-cur","cur"],["s-rate","rate"],["s-costs","costs"],["s-items","items"],["s-wm","wm"],["s-rm","rm"],["s-fee","fee"],["s-tm","tm"]];
+$("openset").onclick=()=>{SET.forEach(([i,k])=>$(i).value=S[k]==null?"":S[k]);$("sh").classList.add("on")};
+function close(){SET.forEach(([i,k])=>{S[k]=k=="cur"?($(i).value.trim()||"$"):Math.max(0,+$(i).value||0)});if(!S.items)S.items=1;$("sh").classList.remove("on");render()}
+$("s-x").onclick=close;$("sh").onclick=e=>{if(e.target.id=="sh")close()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.mats)||!Array.isArray(o.prods))throw 0;S=o;CUR=null;$("sh").classList.remove("on");render()}catch(e){alert("That doesn't look like pricing data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own materials and products?")){S=blank();CUR=null;$("sh").classList.remove("on");render()}};
+$("demo").onclick=()=>{S=demo();CUR=S.prods[0].id;$("sh").classList.remove("on");render()};
+let _w=innerWidth;addEventListener("resize",()=>{if((innerWidth<520)!=(_w<520)){_w=innerWidth;$("ab").innerHTML="";render()}});
+render();
+</script>
+</body></html>

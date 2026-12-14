@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renovation Budget · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.rn-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+.bp{background:#7a8b93;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;border-radius:26px;padding:16px 18px 18px;color:#fff;display:flex;flex-direction:column;gap:12px}
+.bp-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bp-hd h3{font:400 24px "Playfair Display",serif}.bp-hd h3 .sig{color:#dde4e8;font-size:1.2em}
+.bp-hd>span{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:#dde4e8}
+.plan{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:78px;gap:0;border:4px solid #f7f5f4;border-radius:4px;background:rgba(255,255,255,.04)}
+.rm{position:relative;border:2px solid rgba(247,245,244,.85);margin:-1px;cursor:pointer;overflow:hidden;padding:7px 9px;display:flex;flex-direction:column;justify-content:space-between;background:transparent;color:#fff;text-align:left;font:inherit;min-height:0;border-radius:0}
+.rm .pt{position:absolute;left:0;right:0;bottom:0;background:#dde4e8;opacity:.9;transition:height .4s}
+.rm.over .pt{background:repeating-linear-gradient(45deg,#e3d9ce 0 8px,#d6c8b8 8px 16px)}
+.rm .ql{position:absolute;left:0;right:0;border-top:2px dashed #3f3632;opacity:.6}
+.rm .nm,.rm .vv{position:relative;z-index:1;align-self:flex-start;background:rgba(247,245,244,.9);color:#3f3632;border-radius:5px;padding:2px 7px}
+.rm .nm{font:700 10.5px Aileron;letter-spacing:.14em;text-transform:uppercase}
+.rm .vv{font:400 16px "Playfair Display",serif;line-height:1.1}.rm .vv small{display:block;font:400 11px Aileron;color:#8f8a85}
+.rm.sel{outline:3px solid #3f3632;outline-offset:-3px;z-index:2}
+.rm .door{position:absolute;width:22px;height:22px;border:2px solid rgba(247,245,244,.7);border-left:0;border-bottom:0;border-radius:0 22px 0 0;right:10px;bottom:-12px;z-index:1}
+.bp .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#f7f5f4}.bp .lg i{display:inline-block;width:14px;height:10px;margin-right:5px;vertical-align:-1px;border-radius:2px}
+.tm{background:#fff;border:1px solid var(--soft);border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.tm .k2{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.tm svg{width:100%;height:auto;display:block}
+.tm .big{font:400 46px/1 "Playfair Display",serif}.tm .big small{font:400 14px Aileron;color:var(--mute);margin-left:6px}
+.tm .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tm .rows div{background:var(--bg);border-radius:12px;padding:8px 10px}.tm .rows b{display:block;font:400 19px "Playfair Display",serif}.tm .rows small{font-size:11.5px;color:var(--mute)}
+.tm .rows div.neg{background:#e3d9ce}
+.chip-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.chip{background:#fff;border:1px solid #e6e0d9;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 14px -12px rgba(63,54,50,.45)}
+.chip .sw{height:56px;display:flex;align-items:flex-end;padding:6px 10px;font:700 10px Aileron;letter-spacing:.1em;text-transform:uppercase}
+.chip .sw b{margin-left:auto;font:400 15px "Playfair Display",serif;letter-spacing:0;text-transform:none}
+.chip .nmr{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px}
+.chip h3{font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.chip .tag2{font:700 10px Aileron;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:2px 8px}
+.tag2.over{background:#e3d9ce;color:#60524b}.tag2.near{background:var(--mist);color:#60524b}.tag2.ok{color:#788991}
+.chip label{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute)}
+.chip input{width:110px;border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum)}
+.chip .x{border:0;min-height:24px;padding:0 4px;color:var(--mute);font-size:15px;background:transparent}
+.bid-a{margin:4px 0 14px}.bid-a h3{font-size:20px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline}.bid-a h3 span{font:400 12px Aileron;color:var(--mute)}
+.bids{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.bid{position:relative;background:#fbfaf9;border:1px solid #e6e0d9;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.bid.won{background:#fff;border:2px solid #7a8b93}
+.bid h4{font:400 17px "Playfair Display",serif;margin:0}.bid .jb{font-size:12px;color:var(--mute)}
+.bid .pr{font:400 26px "Playfair Display",serif}.bid .vl{font-size:12px;color:var(--mute)}.bid .vl.exp{text-decoration:line-through}.bid .vl.soon{color:#60524b;font-weight:700}
+.bid .low{position:absolute;top:10px;right:10px;font:700 9.5px Aileron;letter-spacing:.12em;background:var(--mist);color:#60524b;border-radius:99px;padding:2px 8px}
+.bid .ac{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.bid .ac button{min-height:32px;font-size:12.5px;padding:0 12px}
+.bid .stamp{position:absolute;right:12px;bottom:44px;font:700 12px Aileron;letter-spacing:.2em;color:#7a8b93;border:2.5px solid #7a8b93;border-radius:6px;padding:2px 8px;transform:rotate(-10deg)}
+.bid .x{border:0;min-height:24px;padding:0 4px;color:var(--mute);font-size:15px;background:transparent}
+.clip{background:#60524b;border-radius:18px;padding:28px 14px 14px;position:relative}
+.clip:before{content:"";position:absolute;top:-10px;left:50%;width:110px;margin-left:-55px;height:30px;border-radius:8px;background:linear-gradient(#b8b4b0,#8f8a85);box-shadow:0 3px 0 #3f3632}
+.clip .sheet2{background:#fffefb;border-radius:4px;padding:10px 14px;background-image:repeating-linear-gradient(transparent 0 37px,#dde4e8 37px 38px)}
+.cl{display:grid;grid-template-columns:62px minmax(0,1fr) 110px 96px 70px 26px;gap:10px;align-items:center;min-height:38px;font-size:13.5px}
+.cl .d{font:700 11px Aileron;color:var(--mute);letter-spacing:.04em}.cl .w{font:400 15px "Playfair Display",serif;line-height:1.15}.cl .w small{display:block;font:400 11px Aileron;color:var(--mute)}
+.cl .ar{font-size:12px;color:var(--mute)}.cl .am{font:400 16px "Playfair Display",serif;text-align:right}
+.cl .pd{min-height:28px;padding:0 10px;font:700 10px Aileron;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;border:1.5px solid #60524b;background:#e3d9ce;color:#60524b}
+.cl .pd.on{background:#788991;border-color:#788991;color:#fff}
+.cl .x{border:0;min-height:24px;padding:0 4px;color:var(--mute);font-size:15px;background:transparent}
+.mon{display:flex;gap:8px;align-items:flex-end;height:110px;margin:6px 0 14px}
+.mon div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:11px;color:var(--mute)}
+.mon i{display:block;width:100%;max-width:46px;border-radius:6px 6px 2px 2px;background:#a9b6bd}.mon div.now i{background:#7a8b93}.mon b{font:400 13px "Playfair Display",serif;color:var(--plum)}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:14px}
+.adds input,.adds select{width:100%;border:1px solid var(--soft);border-radius:10px;padding:8px 10px;background:var(--bg);min-height:40px}
+@media (max-width:900px){.rn-top{grid-template-columns:1fr}.plan{grid-template-columns:repeat(4,minmax(0,1fr))}.cl{grid-template-columns:54px minmax(0,1fr) 84px 26px}.cl .ar,.cl .pd{display:none}.cl .pd{display:block;grid-column:2/4;justify-self:start}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}.adds button{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/renovation-budget/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Renovation <span class="sig">budget</span></h1><span class="lab" id="when"></span></div>
+ <section class="rn-top">
+  <div class="bp"><div class="bp-hd"><h3 id="pname"></h3><span id="bpn">tap a room</span></div><div class="plan" id="plan"></div>
+   <div class="lg"><span><i style="background:#dde4e8"></i>paint level = spent</span><span><i style="border-top:2px dashed #3f3632;height:0;width:16px"></i>chosen quote</span><span><i style="background:repeating-linear-gradient(45deg,#e3d9ce 0 4px,#d6c8b8 4px 8px)"></i>over budget</span></div></div>
+  <div class="tm" id="tape"></div>
+ </section>
+ <div class="seg" id="seg"><button data-v="areas" class="on">Areas</button><button data-v="quotes">Quotes</button><button data-v="costs">Costs</button></div>
+ <div class="view on" id="v-areas"><div class="panel"><div class="sec"><h2>Paint <span class="sig">chips</span></h2><span class="lab">each area: budget · chosen quote · spent</span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto"><label class="lab">area<input id="a-n" maxlength="30"></label><label class="lab">budget<input id="a-b" inputmode="decimal"></label><button class="solid" id="a-add">Add</button></div>
+  <div class="chip-g" id="chips"></div></div></div>
+ <div class="view" id="v-quotes"><div class="panel"><div class="sec"><h2 id="qt">The <span class="sig">bids</span></h2><span class="lab">the lowest price is marked; choose the one you accept</span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.5fr) 110px minmax(0,1fr) auto"><label class="lab">area<select id="q-a"></select></label><label class="lab">company<input id="q-c" maxlength="30"></label><label class="lab">job<input id="q-j" maxlength="40"></label><label class="lab">price<input id="q-p" inputmode="decimal"></label><label class="lab">valid until<input id="q-v" type="date"></label><button class="solid" id="q-add">Add</button></div>
+  <div id="bids"></div></div></div>
+ <div class="view" id="v-costs"><div class="panel"><div class="sec"><h2 id="ct">The <span class="sig">clipboard</span></h2><span class="lab">every cost · tap to mark it paid</span></div>
+  <div class="mon" id="mon"></div>
+  <div class="adds" style="grid-template-columns:140px minmax(0,1fr) minmax(0,1.5fr) minmax(0,1.2fr) 110px auto"><label class="lab">date<input id="c-d" type="date"></label><label class="lab">area<select id="c-a"></select></label><label class="lab">what<input id="c-w" maxlength="40"></label><label class="lab">paid to<input id="c-s" maxlength="30"></label><label class="lab">amount<input id="c-m" inputmode="decimal"></label><button class="solid" id="c-add">Add</button></div>
+  <div class="clip"><div class="sheet2" id="costs"></div></div></div></div>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Project</span><input id="s-name" maxlength="40"></label>
+  <label><span class="lab">Currency symbol</span><input id="s-cur" maxlength="4"></label>
+  <label><span class="lab">Total budget</span><input id="s-tot" inputmode="decimal"></label>
+  <label><span class="lab">Contingency %</span><input id="s-con" inputmode="decimal"></label>
+ </div>
+ <p class="foot">The contingency is the share of the total you keep aside for surprises. Every number here is only what you type: it is a planner, not financial advice.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-renovation-budget";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<0?null:n};
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const add=n=>{const d=today();d.setDate(d.getDate()+n);return iso(d)};
+function demo(){const A=[["kitchen",18000],["bathroom",9000],["floors",7000],["electrics",4500],["plumbing",3000],["windows",6000],["painting",2500]];
+ const Q=[["kitchen","Cucine Rossi","units, worktop, fitting",16800,20,1],["kitchen","KitchenLab","units and fitting",18900,-5,0],["bathroom","Bagni & Co","full bathroom",9800,30,1],["bathroom","Idro Service","full bathroom",8700,2,0],["floors","Parquet Milano","oak, 80 m²",6400,35,1],["electrics","Elettro Bianchi","new system",4200,10,1],["windows","Finestre Nord","8 windows",6900,40,0],["windows","Serramenti Po","8 windows",6100,6,0],["painting","Colori Verdi","whole flat",2300,48,0]];
+ const C=[[60,"kitchen","deposit 30%","Cucine Rossi",5040,1],[55,"electrics","deposit","Elettro Bianchi",1260,1],[40,"bathroom","tiles","Ceramiche Sud",1850,1],[35,"floors","deposit","Parquet Milano",1900,1],[28,"electrics","second payment","Elettro Bianchi",2100,1],[22,"bathroom","shower and taps","Idraulica Shop",1420,1],[15,"plumbing","new pipes","Idro Service",2900,0],[10,"kitchen","appliances","Euronics",3600,1],[6,"bathroom","fitter, first part","Bagni & Co",3900,0],[3,"painting","primer and paint","Colorificio",420,1],[1,"floors","skirting boards","Brico",310,0]];
+ return {v:1,name:"Casa Verdi",cur:"€",total:56000,con:10,areas:A.map(a=>({n:a[0],b:a[1]})),quotes:Q.map(q=>({a:q[0],c:q[1],j:q[2],p:q[3],v:add(q[4]),ch:!!q[5]})),costs:C.map(c=>({d:add(-c[0]),a:c[1],w:c[2],s:c[3],m:c[4],pd:!!c[5]}))}}
+function blank(){return {v:1,name:"",cur:"€",total:0,con:10,areas:[],quotes:[],costs:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.areas))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let VIEW="areas",AREA=null;
+const money=v=>(v<0?"-":"")+(S.cur||"€")+Math.round(Math.abs(+v||0)).toLocaleString("en-GB");
+const fd=s=>s?new Date(s+"T12:00").toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+const days=s=>Math.round((new Date(s+"T12:00")-today())/864e5);
+function info(a){const q=S.quotes.filter(x=>x.a==a.n&&x.ch).reduce((s,x)=>s+(+x.p||0),0),sp=S.costs.filter(x=>x.a==a.n).reduce((s,x)=>s+(+x.m||0),0),b=+a.b||0,top=Math.max(q,sp);
+ return {q,sp,b,st:!b?"":top>b?"over":top>=.9*b?"near":"ok"}}
+function sel(id,arr,v){$(id).innerHTML=arr.map(x=>`<option${x==v?" selected":""}>${esc(x)}</option>`).join("")}
+function render(){save();
+ const A=S.areas,I=A.map(info),spent=S.costs.reduce((s,x)=>s+(+x.m||0),0),paid=S.costs.filter(x=>x.pd).reduce((s,x)=>s+(+x.m||0),0);
+ const tot=+S.total||0,con=tot*(+S.con||0)/100,planned=A.reduce((s,a)=>s+(+a.b||0),0),committed=I.reduce((s,x)=>s+Math.max(x.q,x.sp),0);
+ $("when").textContent=money(spent)+" spent · "+money(tot-spent)+" left";
+ $("pname").innerHTML=(S.name?esc(S.name):"The")+" <span class=\"sig\">blueprint</span>";
+ $("bpn").textContent=AREA?"showing "+AREA+" · tap again for all":"tap a room";
+ // plan: sizes by budget rank
+ const order=A.map((a,k)=>[a,k]).sort((x,y)=>(+y[0].b||0)-(+x[0].b||0));const spans=[[3,2],[3,2],[2,1],[2,1],[2,1],[2,1],[2,1],[2,1],[1,1],[1,1],[1,1],[1,1]];
+ $("plan").innerHTML=order.map(([a,k],i)=>{const o=I[k],sp=spans[i]||[1,1],lv=o.b?Math.min(1,o.sp/o.b):0,ql=o.b&&o.q?Math.min(1,o.q/o.b):0;
+  return `<button class="rm${o.st=="over"?" over":""}${lv>.55?" lo":""}${AREA==a.n?" sel":""}" data-area="${esc(a.n)}" style="grid-column:span ${sp[0]};grid-row:span ${sp[1]}"><span class="pt" style="height:${(o.st=="over"?100:lv*100).toFixed(0)}%"></span>${ql?`<span class="ql" style="bottom:${(ql*100).toFixed(0)}%"></span>`:""}<span class="nm">${esc(a.n)}</span><span class="vv">${money(o.sp)}<small>of ${money(o.b)}${o.st=="over"?" · over":""}</small></span>${i%3==0?`<span class="door"></span>`:""}</button>`}).join("")||`<p style="padding:20px;color:#fff">Add your first area below.</p>`;
+ // tape measure
+ const W=320,mx=Math.max(tot,committed,spent,1),px=v=>14+Math.min(1,v/mx)*(W-28);
+ const marks=[];for(let i=0;i<=10;i++)marks.push(`<line x1="${14+i*(W-28)/10}" y1="40" x2="${14+i*(W-28)/10}" y2="${i%5?50:56}" stroke="#60524b" stroke-width="1.5"/>`);
+ for(let i=0;i<=50;i++)marks.push(`<line x1="${14+i*(W-28)/50}" y1="40" x2="${14+i*(W-28)/50}" y2="45" stroke="#60524b" stroke-width=".8"/>`);
+ $("tape").innerHTML=`<span class="k2">the tape · spent against the budget</span><div class="big num">${money(tot-spent)}<small>left of ${money(tot)}</small></div>
+ <svg viewBox="0 0 ${W} 96" aria-label="tape measure"><rect x="6" y="36" width="${W-12}" height="34" rx="4" fill="#e6e0d9" stroke="#60524b" stroke-width="1.5"/>
+ ${tot?`<rect x="${px(tot-con)}" y="37" width="${px(tot)-px(tot-con)}" height="32" fill="url(#hz)"/>`:""}
+ <rect x="14" y="58" width="${Math.max(0,px(committed)-14)}" height="8" rx="3" fill="#a9b6bd"/><rect x="14" y="58" width="${Math.max(0,px(spent)-14)}" height="8" rx="3" fill="#60524b"/>
+ ${marks.join("")}<defs><pattern id="hz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#e3d9ce"/><rect width="4" height="8" fill="#d6c8b8"/></pattern></defs>
+ <path d="M${px(spent)} 30 l-6 -10 h12z" fill="#60524b"/><text x="${px(spent)}" y="14" text-anchor="middle" font-family="Aileron" font-size="10" font-weight="700" fill="#60524b">spent</text>
+ ${tot?`<line x1="${px(tot)}" y1="30" x2="${px(tot)}" y2="76" stroke="#7a8b93" stroke-width="2"/><text x="${Math.min(px(tot),W-30)}" y="90" text-anchor="middle" font-family="Aileron" font-size="10" font-weight="700" fill="#7a8b93">budget</text>`:""}
+ <rect x="${W-8}" y="30" width="6" height="46" rx="2" fill="#60524b"/></svg>
+ <div class="rows"><div><b>${money(committed)}</b><small>committed (chosen quotes or spent)</small></div><div><b>${money(con)}</b><small>contingency ${S.con||0}%, hatched</small></div>
+ <div><b>${money(paid)}</b><small>paid · ${money(spent-paid)} to pay</small></div><div class="${tot-con-planned<0?"neg":""}"><b>${money(tot-con-planned)}</b><small>still to plan in areas</small></div></div>`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));
+ ["areas","quotes","costs"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ const names=A.map(a=>a.n);sel("q-a",names,AREA||$("q-a").value);sel("c-a",names,AREA||$("c-a").value);
+ // chips
+ $("chips").innerHTML=A.map((a,k)=>[a,k]).filter(([a])=>!AREA||a.n==AREA).map(([a,k])=>{const o=I[k];
+  return `<div class="chip"><div class="sw" style="background:#e6e0d9;color:#60524b">budget<b>${money(o.b)}</b></div><div class="sw" style="background:#c9d4da;color:#3f3632">quote<b>${o.q?money(o.q):"—"}</b></div><div class="sw" style="background:${o.st=="over"?"#d6c8b8":"#7a8b93"};color:${o.st=="over"?"#3f3632":"#fff"}">spent<b>${money(o.sp)}</b></div>
+  <div class="nmr"><h3>${esc(a.n)} ${o.st?`<span class="tag2 ${o.st}">${o.st}</span>`:""}</h3><label>budget<input data-ab="${k}" value="${a.b||""}" inputmode="decimal"></label><label>left<b style="font:400 16px 'Playfair Display',serif;color:var(--plum)">${o.b?money(o.b-o.sp):"—"}</b></label><div style="text-align:right"><button class="x" data-adel="${k}" aria-label="remove">×</button></div></div></div>`}).join("")||`<p class="lab">Add your first area above.</p>`;
+ // bids
+ $("qt").innerHTML=AREA?esc(AREA)+" <span class=\"sig\">bids</span>":"The <span class=\"sig\">bids</span>";
+ $("bids").innerHTML=A.filter(a=>!AREA||a.n==AREA).map(a=>{const qs=S.quotes.map((q,k)=>[q,k]).filter(([q])=>q.a==a.n);if(!qs.length)return AREA?`<p class="lab">No quotes for ${esc(a.n)} yet.</p>`:"";const lo=Math.min(...qs.map(([q])=>+q.p||Infinity));
+  return `<div class="bid-a"><h3>${esc(a.n)}<span>budget ${money(a.b)} · ${qs.length} quote${qs.length==1?"":"s"}</span></h3><div class="bids">${qs.map(([q,k])=>{const n=q.v?days(q.v):99,ex=!q.ch&&n<0;
+   return `<div class="bid${q.ch?" won":""}">${qs.length>1&&+q.p==lo?`<span class="low">LOWEST</span>`:""}<h4>${esc(q.c)}</h4><span class="jb">${esc(q.j)}</span><span class="pr num">${money(q.p)}</span><span class="vl${ex?" exp":!q.ch&&n<=14?" soon":""}">${q.v?(ex?"expired "+fd(q.v):"valid until "+fd(q.v)):"no expiry"}</span>${q.ch?`<span class="stamp">CHOSEN</span>`:""}
+   <div class="ac">${q.ch?`<button data-unch="${k}">Undo</button>`:`<button class="solid" data-ch="${k}">Choose</button>`}<button class="x" data-qdel="${k}" aria-label="remove">×</button></div></div>`}).join("")}</div></div>`}).join("")||`<p class="lab">Add your first quote above.</p>`;
+ // costs
+ $("ct").innerHTML=AREA?esc(AREA)+" <span class=\"sig\">costs</span>":"The <span class=\"sig\">clipboard</span>";
+ const t=today(),M=[];for(let i=5;i>=0;i--){const d=new Date(t.getFullYear(),t.getMonth()-i,1);M.push({k:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),l:d.toLocaleDateString("en-GB",{month:"short"}),now:i==0})}
+ M.forEach(m=>m.v=S.costs.filter(c=>(!AREA||c.a==AREA)&&String(c.d).slice(0,7)==m.k).reduce((s,c)=>s+(+c.m||0),0));const mm=Math.max(1,...M.map(m=>m.v));
+ $("mon").innerHTML=M.map(m=>`<div class="${m.now?"now":""}"><b>${m.v?money(m.v):""}</b><i style="height:${Math.max(3,m.v/mm*70)}px"></i>${m.l}</div>`).join("");
+ $("costs").innerHTML=S.costs.map((c,k)=>[c,k]).filter(([c])=>!AREA||c.a==AREA).sort((x,y)=>String(y[0].d).localeCompare(String(x[0].d))).map(([c,k])=>`<div class="cl"><span class="d">${fd(c.d)}</span><span class="w">${esc(c.w)}<small>${esc(c.s)}</small></span><span class="ar">${esc(c.a)}</span><span class="am num">${money(c.m)}</span><button class="pd${c.pd?" on":""}" data-pd="${k}">${c.pd?"paid ✓":"to pay"}</button><button class="x" data-cdel="${k}" aria-label="remove">×</button></div>`).join("")||`<p class="lab" style="padding:10px 0">No costs yet.</p>`;
+}
+document.addEventListener("click",e=>{const rm=e.target.closest("[data-area]");if(rm){AREA=AREA==rm.dataset.area?null:rm.dataset.area;render();return}
+ const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.v){VIEW=d.v;render();return}
+ if(d.ch!=null){const q=S.quotes[+d.ch];S.quotes.forEach(x=>{if(x.a==q.a)x.ch=false});q.ch=true;render();return}
+ if(d.unch!=null){S.quotes[+d.unch].ch=false;render();return}
+ if(d.pd!=null){S.costs[+d.pd].pd=!S.costs[+d.pd].pd;render();return}
+ if(d.adel!=null){if(confirm("Remove this area? Its quotes and costs stay.")){S.areas.splice(+d.adel,1);AREA=null;render()}return}
+ if(d.qdel!=null){if(confirm("Remove this quote?")){S.quotes.splice(+d.qdel,1);render()}return}
+ if(d.cdel!=null){if(confirm("Remove this cost?")){S.costs.splice(+d.cdel,1);render()}return}
+});
+document.addEventListener("change",e=>{const i=e.target.closest("[data-ab]");if(i){S.areas[+i.dataset.ab].b=num(i.value)||0;render()}});
+$("a-add").onclick=()=>{const n=$("a-n").value.trim();if(!n||S.areas.some(a=>a.n==n))return;S.areas.push({n,b:num($("a-b").value)||0});$("a-n").value="";$("a-b").value="";render()};
+$("q-add").onclick=()=>{const c=$("q-c").value.trim(),p=num($("q-p").value);if(!c||p==null||!$("q-a").value)return;S.quotes.push({a:$("q-a").value,c,j:$("q-j").value.trim(),p,v:$("q-v").value,ch:false});["q-c","q-j","q-p","q-v"].forEach(id=>$(id).value="");render()};
+$("c-add").onclick=()=>{const w=$("c-w").value.trim(),m=num($("c-m").value);if(!w||m==null||!$("c-a").value)return;S.costs.push({d:$("c-d").value||iso(today()),a:$("c-a").value,w,s:$("c-s").value.trim(),m,pd:false});["c-d","c-w","c-s","c-m"].forEach(id=>$(id).value="");render()};
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-cur").value=S.cur||"€";$("s-tot").value=S.total||"";$("s-con").value=S.con??10;$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});$("s-cur").addEventListener("input",e=>{S.cur=e.target.value.trim()||"€";save()});
+$("s-tot").addEventListener("input",e=>{S.total=num(e.target.value)||0;save()});$("s-con").addEventListener("input",e=>{S.con=Math.min(100,num(e.target.value)||0);save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.areas))throw 0;S=o;close()}catch(e){alert("That doesn't look like Renovation Budget data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own project?")){S=blank();AREA=null;close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();AREA=null;close()}};
+render();
+</script>
+</body>
+</html>

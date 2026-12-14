@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Bakery · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.cr-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cr-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.cr-week button{min-height:0;border-radius:16px;padding:8px 4px 10px;background:#fff;text-align:center;font-size:11px;line-height:1.25;position:relative;overflow:hidden}
+.cr-week button b{display:block;font:400 18px "Playfair Display",serif;color:#60524b}
+.cr-week button i{display:block;font-style:normal;font-size:10px;color:#8f8a85}
+.cr-week button .lv{position:absolute;left:0;right:0;bottom:0;background:#e3d9ce;z-index:0;transition:height .4s}
+.cr-week button span{position:relative;z-index:1;display:block}
+.cr-week button.sel{border-color:#60524b;box-shadow:0 0 0 1.5px #60524b}
+.cr-week button.td b{text-decoration:underline;text-decoration-color:#a9b6bd;text-underline-offset:4px}
+.cr-wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.cr-rack{position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;padding:18px 18px 22px;overflow:hidden}
+.cr-rack h3{font:400 22px "Playfair Display",serif;color:#60524b;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cr-rack h3 small{font:400 12px Aileron,sans-serif;color:#8f8a85}
+.cr-grid{position:relative;border-radius:18px;padding:16px;min-height:320px;background:
+ repeating-linear-gradient(90deg,transparent 0 33px,rgba(142,155,162,.55) 33px 35px),
+ repeating-linear-gradient(0deg,transparent 0 33px,rgba(142,155,162,.3) 33px 34px),#f7f5f4;
+ box-shadow:inset 0 0 0 3px #a9b6bd;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;align-content:start}
+.cr-bake{position:relative;background:rgba(255,255,255,.94);border-radius:22px;padding:12px 12px 10px;box-shadow:0 6px 14px rgba(96,82,75,.12);display:flex;flex-direction:column;gap:6px;transition:opacity .35s,transform .35s}
+.cr-bake.up{opacity:.45;transform:scale(.97)}
+.cr-shape{height:46px;display:flex;align-items:center;justify-content:center}
+.cr-shape svg{height:46px;width:auto}
+.cr-bake b{font:400 16px "Playfair Display",serif;color:#60524b;line-height:1.1}
+.cr-bake .s{font-size:12px;color:#7a8b93}
+.cr-bake .m{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#8f8a85}
+.cr-bake .a{display:flex;gap:4px;flex-wrap:wrap}
+.cr-bake .a button{min-height:26px;border-radius:99px;padding:0 9px;font-size:11px}
+.cr-bake .a button.on{background:#788991;color:#fff;border-color:#788991}
+.cr-bake .a .x{width:26px;padding:0}
+.cr-empty{grid-column:1/-1;text-align:center;color:#8f8a85;padding:70px 0;font-size:13px}
+.cr-bakelist{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.cr-bakelist span{background:#dde4e8;border-radius:99px;padding:4px 10px;font-size:12px;color:#60524b}
+.cr-bakelist span b{font-family:"Playfair Display",serif;font-weight:400;font-size:14px}
+.cr-panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 18px}
+.cr-f{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.cr-f label{display:block}.cr-f input,.cr-f select{width:100%;min-height:36px;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:14px;color:#60524b}.cr-f .w{grid-column:1/-1}
+.cr-go{margin-top:12px;background:var(--plum);color:#fff}
+.cr-cost .r{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px 62px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8;font-size:12.5px}
+.cr-cost .r.h{font-size:10.5px;color:#8f8a85;border-bottom:1px solid var(--line)}
+.cr-cost .r span:not(:first-child){text-align:right}
+.cr-cost .r b{font-family:"Playfair Display",serif;font-weight:400;font-size:14px}
+.cr-cost .cr-cb{height:4px;border-radius:4px;background:#e3d9ce;margin-top:3px;overflow:hidden}.cr-cost .cr-cb i{display:block;height:100%;background:#a9b6bd}
+.cr-bars{display:flex;align-items:flex-end;gap:5px;height:100px;border-bottom:1px solid var(--line);margin:8px 0 22px}
+.cr-bars div{flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.cr-bars div i{display:block;background:#e3d9ce;border-radius:6px 6px 0 0}.cr-bars div i.c{background:#a9b6bd;border-radius:0}
+.cr-bars div.now i:first-child{background:#7a8b93}
+.cr-bars span{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:9px;color:#8f8a85}
+.cr-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}.cr-stats div{background:#f7f5f4;border-radius:14px;padding:8px 10px}.cr-stats b{display:block;font:400 20px "Playfair Display",serif;color:#60524b}.cr-stats span{font-size:10.5px;color:#8f8a85}
+.cr-key{display:flex;gap:12px;font-size:10.5px;color:#8f8a85}.cr-key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.cr-cl .r{display:grid;grid-template-columns:minmax(0,1fr) 40px 64px;gap:8px;padding:6px 0;border-bottom:1px solid #f0ece8;font-size:12.5px}.cr-cl small{color:#8f8a85}.cr-cl span:not(:first-child){text-align:right}
+.cr-rep{display:none}
+.cr-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 12px;align-items:center}.cr-set input,.cr-set textarea{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:34px;width:100%;font-size:14px}.cr-set textarea{min-height:130px;resize:vertical;font-size:12.5px;line-height:1.5}
+.cr-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--plum);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}.cr-toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.cr-wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.cr-week{gap:4px}.cr-week button{padding:6px 2px 8px;font-size:10px}.cr-week button b{font-size:15px}.cr-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px}.cr-f{grid-template-columns:1fr}.cr-set{grid-template-columns:1fr}.cr-cost .r{grid-template-columns:minmax(0,1fr) 52px 52px 52px}.cr-stats b{font-size:16px}}
+@media print{html,body{background:#fff!important}body *{visibility:hidden!important}.cr-toast{display:none!important}.cr-rep{display:block!important;position:absolute;left:0;top:0;width:100%;padding-right:34px;box-sizing:border-box}.cr-rep,.cr-rep *{visibility:visible!important}
+ .cr-rep{font:11px Aileron,sans-serif;color:#60524b}.cr-rep h2{font:400 26px "Playfair Display",serif;margin:0;border-top:2px solid #60524b;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.cr-rep h2 span{font:400 28px "Mrs Saint Delafield",cursive;color:#8e9ba2}
+ .cr-rep h3{font:400 15px "Playfair Display",serif;margin:14px 0 4px}.cr-rep table{width:100%;border-collapse:collapse;margin-top:6px}.cr-rep td,.cr-rep th{border-bottom:1px solid #e6e0d9;padding:6px;text-align:left;height:22px}.cr-rep .ft{margin-top:12px;font-size:9.5px;color:#8f8a85;font-style:italic;border-bottom:2px solid #60524b;padding-bottom:10px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/home-bakery/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="cr-top"><div><h1 style="margin:0">The cooling <span class="sig">rack</span></h1><span class="lab" id="biz">every pickup of the day, cooling on the rack</span></div>
+  <button id="print" class="solid">Print the bake list</button></div>
+ <div class="cr-week" id="week"></div>
+ <div class="cr-wrap">
+  <div class="cr-rack"><h3 id="rh"></h3><div class="cr-grid" id="grid"></div><div class="cr-bakelist" id="blist"></div></div>
+  <div style="display:grid;gap:16px">
+   <div class="cr-panel"><div class="sec"><h2>New <span class="sig">order</span></h2><span class="lab" id="flab"></span></div>
+    <div class="cr-f"><label><span class="lab">pickup date</span><input type="date" id="o-d"></label><label><span class="lab">time</span><input type="time" id="o-t" value="10:00"></label>
+     <label class="w"><span class="lab">customer</span><input id="o-c" list="cr-cls" maxlength="40" placeholder="name"><datalist id="cr-cls"></datalist></label>
+     <label><span class="lab">product</span><select id="o-p"></select></label><label><span class="lab">how many</span><input type="number" min="1" step="1" id="o-q" value="1"></label>
+     <label><span class="lab">adjust</span><input type="number" step="0.5" id="o-a" placeholder="0"></label><label><span class="lab">note</span><input id="o-n" maxlength="40"></label></div>
+    <button class="cr-go" id="o-go">Put it on the rack</button></div>
+   <div class="cr-panel cr-cost"><div class="sec"><h2>Recipe <span class="sig">costs</span></h2><span class="lab" id="clab"></span></div><div id="cost"></div><p class="foot" style="margin:8px 0 0">Cost each is your batch cost ÷ how many it makes. Edit them in Settings.</p></div>
+  </div>
+ </div>
+ <div class="cr-wrap" style="margin-top:16px">
+  <div class="cr-panel"><div class="sec"><h2>Month by <span class="sig">month</span></h2><span class="lab" id="ilab"></span></div><div class="cr-stats" id="stats"></div><div class="cr-bars" id="bars"></div><div class="cr-key"><span><i style="background:#e3d9ce"></i>sales</span><span><i style="background:#a9b6bd"></i>ingredients</span></div></div>
+  <div class="cr-panel cr-cl"><div class="sec"><h2>Your <span class="sig">customers</span></h2><span class="lab">orders · paid</span></div><div id="cl"></div></div>
+ </div>
+ <p class="foot" style="margin-top:14px">A simple planner for your home bakery. It's not food-safety, allergen, tax, legal or financial advice. Every customer and the bakery in the example are invented.</p>
+</div>
+<div class="cr-rep" id="rep"></div>
+<div class="cr-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="shs"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="cr-set"><span class="lab">Your name</span><input id="s-n" maxlength="40"><span class="lab">Bakery name</span><input id="s-b" maxlength="40"><span class="lab">Currency</span><input id="s-cur" maxlength="5">
+  <span class="lab">Your bakes, one per line: product | shape (loaf, bun, cake, cookie) | batch cost | makes | price each</span><textarea id="s-m" spellcheck="false"></textarea></div>
+ <p class="foot">Your own costs and prices. Orders keep the price they were made with.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-home-bakery";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const dt=s=>new Date(s+"T12:00");const fd=s=>{const d=dt(s);return d.getDate()+" "+MON[d.getMonth()]};
+let uid=1;const nid=()=>"o"+Date.now().toString(36)+(uid++);
+const SH={loaf:'<svg viewBox="0 0 90 46"><ellipse cx="45" cy="28" rx="40" ry="16" fill="#e3d9ce"/><path d="M20 24q6-8 12 0M38 22q6-8 12 0M56 24q6-8 12 0" stroke="#c9b9a8" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
+ bun:'<svg viewBox="0 0 90 46"><circle cx="45" cy="25" r="19" fill="#e3d9ce"/><path d="M45 25m-4 0a4 4 0 1 1 8 0a8 8 0 1 1-16 0a12 12 0 1 1 24 0" stroke="#c9b9a8" stroke-width="2.4" fill="none"/></svg>',
+ cake:'<svg viewBox="0 0 90 46"><rect x="17" y="16" width="56" height="26" rx="8" fill="#e3d9ce"/><path d="M17 24q7 5 14 0t14 0t14 0t14 0" stroke="#fff" stroke-width="4" fill="none"/><rect x="43" y="5" width="4" height="11" rx="2" fill="#a9b6bd"/></svg>',
+ cookie:'<svg viewBox="0 0 90 46"><circle cx="34" cy="25" r="15" fill="#e3d9ce"/><circle cx="58" cy="25" r="15" fill="#e6e0d9"/><circle cx="30" cy="21" r="2.2" fill="#c9b9a8"/><circle cx="38" cy="29" r="2.2" fill="#c9b9a8"/><circle cx="55" cy="21" r="2.2" fill="#c9b9a8"/><circle cx="61" cy="29" r="2.2" fill="#c9b9a8"/></svg>'};
+const PROD0=[["sourdough loaf","loaf",9.6,4,7],["seeded rye","loaf",8.4,4,7.5],["focaccia tray","loaf",5,1,16],["cinnamon buns","bun",7.2,12,3],["cardamom knots","bun",7.8,12,3.2],["scones","bun",4.2,8,2.5],["lemon drizzle cake","cake",6.5,1,24],["carrot cake","cake",9,1,32],["celebration cake","cake",14,1,55],["cookie box","cookie",4,2,14]];
+function demo(){let s=117;const r=()=>{s=(s*9301+49297)%233280;return s/233280};const W=[16,7,4,10,6,4,4,3,2,5],tw=W.reduce((a,b)=>a+b,0),Q=[[1,3],[1,2],[1,1],[4,12],[4,8],[4,8],[1,1],[1,1],[1,1],[1,2]];
+ const C=["Ada R.","Bruno T.","Celia M.","Dev K.","Effie L.","Faye O.","Gil P.","Hattie S.","Ines W.","Joss B.","Kaia D.","Lorne F.","Maeve C.","Nico H.","Opal J.","Perry G.","Rosie A.","Sami V."];
+ const O=[];for(let d=add(today(),-100);d<=add(today(),9);d=add(d,1)){const wd=d.getDay();if(wd<3)continue;const n=2+Math.floor(r()*3)+(wd==6?1:0);const used=new Set();
+  for(let i=0;i<n;i++){let m;do{m=480+Math.floor(r()*20)*30}while(used.has(m));used.add(m);let x=r()*tw,k=0;while(x>W[k]){x-=W[k];k++}const past=iso(d)<iso(today()),p=PROD0[k];
+   O.push({id:nid(),d:iso(d),t:String(Math.floor(m/60)).padStart(2,"0")+":"+(m%60?"30":"00"),c:C[Math.floor(r()*C.length)],p:p[0],sh:p[1],q:Q[k][0]+Math.floor(r()*(Q[k][1]-Q[k][0]+1)),pr:p[4],ce:p[2]/p[3],a:r()<.1?[2,-2,5][Math.floor(r()*3)]:0,paid:past?r()<.97:r()<.3,up:past&&r()<.99,n:r()<.12?["sliced","gift wrap","candles","name on cake"][Math.floor(r()*4)]:""})}}
+ return {name:"Mira",bakery:"Hazel Oven",cur:"€",prods:PROD0.map(p=>p.slice()),orders:O}}
+function blank(){return {name:"",bakery:"my bakery",cur:"€",prods:PROD0.slice(0,3).map(p=>p.slice()),orders:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.orders)||!Array.isArray(S.prods))S=demo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const T0=iso(today());let DAY=today();
+const tot=o=>(+o.q||0)*(+o.pr||0)+(+o.a||0);const cost=o=>(+o.q||0)*(+o.ce||0);
+const dayO=k=>S.orders.filter(o=>o.d==k).sort((a,b)=>a.t<b.t?-1:1);
+function week(){let h="";const cnt=[];for(let i=0;i<7;i++){const k=iso(add(today(),i));cnt.push(dayO(k).reduce((a,o)=>a+(+o.q||0),0))}const mx=Math.max(1,...cnt);
+ for(let i=0;i<7;i++){const d=add(today(),i),k=iso(d),n=dayO(k).length;h+=`<button class="${k==iso(DAY)?"sel":""}${k==T0?" td":""}" data-k="${k}"><i class="lv" style="height:${cnt[i]/mx*55}%"></i><span>${DN[d.getDay()]}</span><span><b>${d.getDate()}</b></span><span><i>${n?n+" · "+cnt[i]+" pcs":"·"}</i></span></button>`}
+ $("week").innerHTML=h;$("week").querySelectorAll("button").forEach(b=>b.onclick=()=>{DAY=dt(b.dataset.k);render(false)})}
+function rack(){const k=iso(DAY),L=dayO(k),pcs=L.reduce((a,o)=>a+(+o.q||0),0),exp=L.reduce((a,o)=>a+tot(o),0),left=L.filter(o=>!o.up).length;
+ $("rh").innerHTML=`${DL[DAY.getDay()]} ${fd(k)}<small>${L.length} pickups · ${pcs} pieces · ${esc(S.cur)} ${exp.toFixed(0)} · ${left} still on the rack</small>`;
+ $("grid").innerHTML=L.map(o=>`<div class="cr-bake${o.up?" up":""}"><div class="cr-shape">${SH[o.sh]||SH.bun}</div><b>${esc(o.c)}</b><span class="s">${o.q} × ${esc(o.p)}${o.n?" · "+esc(o.n):""}</span><span class="m"><span>${o.t}</span><span>${esc(S.cur)} ${tot(o).toFixed(2)}</span></span><span class="a"><button class="${o.paid?"on":""}" data-p="${o.id}">paid</button><button class="${o.up?"on":""}" data-u="${o.id}">picked up</button><button class="x" data-x="${o.id}" aria-label="remove">×</button></span></div>`).join("")||'<div class="cr-empty">An empty rack. Add a pickup on the right.</div>';
+ const B={};L.filter(o=>!o.up).forEach(o=>B[o.p]=(B[o.p]||0)+(+o.q||0));
+ $("blist").innerHTML=Object.keys(B).length?'<span style="background:none;padding-left:0;color:#8f8a85">to bake:</span>'+Object.entries(B).map(([p,q])=>`<span><b>${q}</b> ${esc(p)}</span>`).join(""):"";
+ $("grid").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const o=S.orders.find(x=>x.id==b.dataset.p);o.paid=!o.paid;render(true)});
+ $("grid").querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{const o=S.orders.find(x=>x.id==b.dataset.u);o.up=!o.up;if(o.up)toast("Off the rack and on its way");render(true)});
+ $("grid").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{S.orders=S.orders.filter(x=>x.id!=b.dataset.x);render(true)})}
+function form(){$("flab").textContent=fd(iso(DAY));if(document.activeElement!==$("o-d"))$("o-d").value=iso(DAY);const v=$("o-p").value;
+ $("o-p").innerHTML=S.prods.map(p=>`<option value="${esc(p[0])}">${esc(p[0])} · ${esc(S.cur)} ${(+p[4]).toFixed(2)}</option>`).join("");if(v)$("o-p").value=v;
+ $("cr-cls").innerHTML=[...new Set(S.orders.map(o=>o.c))].sort().map(c=>`<option value="${esc(c)}">`).join("")}
+function costs(){$("clab").textContent="each · "+S.cur;let h='<div class="r h"><span>bake</span><span>cost</span><span>price</span><span>left</span></div>';
+ h+=S.prods.map(p=>{const ce=(+p[3])?(+p[2])/(+p[3]):0,pr=+p[4],l=pr-ce,sh=pr?Math.max(0,Math.min(1,ce/pr)):0;return `<div class="r"><span><b>${esc(p[0])}</b><div class="cr-cb"><i style="width:${(sh*100).toFixed(0)}%"></i></div></span><span>${ce.toFixed(2)}</span><span>${pr.toFixed(2)}</span><span>${l.toFixed(2)}</span></div>`}).join("");$("cost").innerHTML=h}
+function income(){const y=today().getFullYear(),Sa=Array(12).fill(0),Co=Array(12).fill(0);let paid=0,n=0;
+ S.orders.forEach(o=>{const d=dt(o.d);if(d.getFullYear()!=y)return;Sa[d.getMonth()]+=tot(o);Co[d.getMonth()]+=cost(o);if(o.paid){paid+=tot(o);n++}});
+ $("ilab").textContent=y+" · "+S.cur;const mx=Math.max(1,...Sa);
+ $("bars").innerHTML=Sa.map((v,i)=>`<div class="${i==today().getMonth()?"now":""}" title="${v.toFixed(0)} sales · ${Co[i].toFixed(0)} ingredients"><i style="height:${(v-Co[i])/mx*100}%"></i><i class="c" style="height:${Co[i]/mx*100}%"></i><span>${MON[i][0]}</span></div>`).join("");
+ const ys=Sa.reduce((a,b)=>a+b,0),yc=Co.reduce((a,b)=>a+b,0);
+ $("stats").innerHTML=`<div><b>${paid.toFixed(0)}</b><span>paid this year</span></div><div><b>${(ys-yc).toFixed(0)}</b><span>after ingredients</span></div><div><b>${n?(paid/n).toFixed(0):"·"}</b><span>per order</span></div>`}
+function custs(){const M={};S.orders.forEach(o=>{const m=M[o.c]=M[o.c]||{n:0,p:0,next:""};if(o.d<=T0)m.n++;if(o.paid)m.p+=tot(o);if(o.d>T0&&(!m.next||o.d<m.next))m.next=o.d});
+ $("cl").innerHTML=Object.entries(M).sort((a,b)=>b[1].n-a[1].n).slice(0,9).map(([c,m])=>`<div class="r"><span><b>${esc(c)}</b>${m.next?`<br><small>next pickup ${fd(m.next)}</small>`:""}</span><span>${m.n}</span><span>${m.p.toFixed(0)}</span></div>`).join("")||'<p class="foot">Customers appear here as you take orders.</p>'}
+function report(){const k=iso(DAY),L=dayO(k);const B={};L.forEach(o=>B[o.p]=(B[o.p]||0)+(+o.q||0));
+ let h=`<h2>${esc(S.bakery)} · ${DL[DAY.getDay()]} ${fd(k)} <span>${esc(S.name||"")}</span></h2><h3>To bake</h3><table><tr><th>product</th><th>pieces</th></tr>${Object.entries(B).map(([p,q])=>`<tr><td>${esc(p)}</td><td>${q}</td></tr>`).join("")}</table>`;
+ h+=`<h3>Pickups</h3><table><tr><th>time</th><th>customer</th><th>product</th><th>how many</th><th>${esc(S.cur)}</th><th>note</th><th>paid</th><th>picked up</th></tr>${L.map(o=>`<tr><td>${o.t}</td><td>${esc(o.c)}</td><td>${esc(o.p)}</td><td>${o.q}</td><td>${tot(o).toFixed(2)}</td><td>${esc(o.n)}</td><td>${o.paid?"●":"○"}</td><td>○</td></tr>`).join("")}</table><p class="ft">A simple planner, not food-safety, allergen, tax, legal or financial advice.</p>`;$("rep").innerHTML=h}
+function render(sv=true){if(sv)save();$("biz").textContent=(S.bakery?S.bakery+" · ":"")+"every pickup of the day, cooling on the rack";week();rack();form();costs();income();custs();report()}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+$("o-go").onclick=()=>{const c=$("o-c").value.trim();if(!c){toast("Who is it for?");return}const p=S.prods.find(x=>x[0]==$("o-p").value)||S.prods[0];if(!p){toast("Add a bake in Settings first");return}const d=$("o-d").value||iso(DAY);
+ S.orders.push({id:nid(),d,t:$("o-t").value||"10:00",c,p:p[0],sh:p[1],q:Math.max(1,parseInt($("o-q").value)||1),pr:+p[4],ce:(+p[3])?(+p[2])/(+p[3]):0,a:+$("o-a").value||0,paid:false,up:false,n:$("o-n").value.trim()});
+ DAY=dt(d);$("o-c").value="";$("o-a").value="";$("o-n").value="";$("o-q").value=1;toast("On the rack");render(true)};
+$("print").onclick=()=>{report();window.print()};
+$("openset").onclick=()=>{$("s-n").value=S.name||"";$("s-b").value=S.bakery;$("s-cur").value=S.cur;$("s-m").value=S.prods.map(p=>p.join(" | ")).join("\n");$("shs").classList.add("on")};
+function close(){S.name=$("s-n").value.trim();S.bakery=$("s-b").value.trim()||"my bakery";S.cur=$("s-cur").value.trim()||"€";
+ const L=$("s-m").value.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(p=>p[0]).map(p=>[p[0],SH[p[1]]?p[1]:"bun",parseFloat(p[2])||0,parseInt(p[3])||1,parseFloat(p[4])||0]);if(L.length)S.prods=L.slice(0,20);$("shs").classList.remove("on");render(true)}
+$("s-x").onclick=close;$("shs").onclick=e=>{if(e.target.id=="shs")close()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.orders))throw 0;S=Object.assign(blank(),o);$("shs").classList.remove("on");render(true)}catch(e){alert("That doesn't look like your bakery data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own bakery?")){S=blank();$("shs").classList.remove("on");render(true)}};
+$("demo").onclick=()=>{S=demo();$("shs").classList.remove("on");render(true)};
+if(!dayO(T0).length){for(let i=1;i<7;i++){if(dayO(iso(add(today(),i))).length){DAY=add(today(),i);break}}}
+render(true);
+</script>
+</body></html>

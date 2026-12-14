@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Net Worth Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--check:#788991}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+input,select,button{font:inherit;color:inherit}
+input,select{font-size:16px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 4px;min-height:40px;border-radius:10px 10px 0 0}
+input:focus,select:focus{outline:none;border-color:var(--blue);background:#fff}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 18px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button.solid{background:var(--plum);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.lab{font-size:13px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.sig{font-family:"Mrs Saint Delafield",cursive;font-weight:400;font-style:normal;color:var(--blue)}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+header .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:8px}
+header h1{font-size:clamp(40px,7vw,64px)}
+header h1 .sig{font-size:1.3em;margin-left:.08em;position:relative;top:.12em}
+.intro{color:var(--mute);max-width:50ch;margin:14px 0 0}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:24px}
+.tabs button{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--soft);background:#fff;letter-spacing:.12em;text-transform:lowercase;box-shadow:0 6px 14px -12px rgba(96,82,75,.6);transition:transform .2s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button.on{background:var(--mist);border-color:#cfd8dd;font-weight:700}
+.hero{background:linear-gradient(180deg,#efebe6 0%,var(--bg) 100%);border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center;margin-bottom:18px}
+.hero .big{font:400 clamp(44px,7vw,78px)/1 "Playfair Display",serif;font-variant-numeric:tabular-nums}
+.hero .sub{margin-top:10px;color:var(--mute)}
+.hero .sub b{color:var(--plum)}
+.hero .chg{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:99px;background:var(--mist);font-weight:700;font-size:14px}
+.hero .chg.down{background:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--soft);border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px -26px rgba(96,82,75,.55)}
+.kpi .lab{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700}
+.kpi b{display:block;font:400 clamp(24px,3vw,32px)/1.15 "Playfair Display",serif;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi small{font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--soft);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -34px rgba(96,82,75,.6)}
+.card .hd{background:linear-gradient(180deg,#efebe6,#e9e4de);border-bottom:1px solid var(--soft);padding:12px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card .hd h2{font:700 12px Aileron,sans-serif;letter-spacing:.28em;text-transform:uppercase}
+.card .hd .sig{font-size:28px}
+.card .bd{padding:16px 20px 20px}
+svg text{font-family:Aileron,Arial,sans-serif;fill:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:12px;align-items:center;font-size:14px}
+.tr{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}
+.tr span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9d4da,#7a8b93);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.tr.debt span{background:linear-gradient(90deg,#e3d9ce,#a99a8d)}
+.months{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px}
+.months button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--soft);background:#fff;font-size:14px;position:relative}
+.months button.on{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.months button.has::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--deep)}
+.months button.on.has::after{background:var(--mist)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:6px;border-bottom:1px solid #f0ece8;font-size:15px}
+th{font-size:12px;color:var(--mute);font-weight:400;text-align:left}
+td input{border:0;border-bottom:1px solid transparent;min-height:36px;background:#faf8f7}
+td input.n{text-align:right;font-variant-numeric:tabular-nums}
+td select{border:0;min-height:36px;font-size:14px;color:var(--mute)}
+tfoot td{background:var(--mist);font-weight:700}
+tfoot td:first-child{border-radius:12px 0 0 12px}tfoot td:last-child{border-radius:0 12px 12px 0}
+.del{min-height:32px;width:32px;padding:0;border:0;color:var(--line);font-size:18px}
+.del:hover{color:var(--plum)}
+.add{margin-top:12px;border-style:dashed;border-color:var(--line);width:100%}
+.prev{font-size:12px;color:var(--mute);white-space:nowrap}
+.copyprev{margin-top:10px;min-height:38px;font-size:14px}
+.nw{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;justify-content:space-between;background:var(--card);border:1px solid var(--soft);border-radius:22px;padding:18px 22px}
+.nw b{font:400 34px "Playfair Display",serif}
+.goal{display:grid;grid-template-columns:minmax(0,1.4fr) 8em minmax(0,1.2fr) 32px;gap:10px;align-items:end;padding:10px 0;border-bottom:1px solid #f0ece8}
+.goal .bar{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:13px;color:var(--mute)}
+.goal .bar .tr{flex:1}
+.goal.done .tr span{background:var(--check)}
+.miles{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:10px}
+.mile{border:1px solid var(--soft);border-radius:16px;padding:10px 14px;background:#fff;min-width:8.5em}
+.mile b{display:block;font:400 22px "Playfair Display",serif}
+.mile small{color:var(--mute);font-size:12px}
+.mile.ok{background:var(--mist);border-color:#cfd8dd}
+.mile.ok small{color:var(--plum);font-weight:700}
+.mile input{min-height:30px;font:400 20px "Playfair Display",serif;padding:0;border:0}
+.dn{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:center}.card .bd{overflow-x:auto}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.sample{font-size:14px;color:var(--mute);margin:0 0 14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer p{flex-basis:100%;font-size:13px;color:var(--mute);margin:6px 0 0}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.enter .hero,.enter .kpi,.enter .card,.enter .nw{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.enter .kpi:nth-child(2){animation-delay:.05s}.enter .kpi:nth-child(3){animation-delay:.1s}.enter .kpi:nth-child(4){animation-delay:.15s}
+.enter .card{animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.dn{grid-template-columns:1fr;justify-items:center}.dn svg{max-width:240px}.dn .legend{flex-direction:row!important}td,th{padding:4px}.prev{display:none}table th:nth-child(2),table td:nth-child(2):not([colspan]){display:none}tfoot td[colspan='2']{display:table-cell}header .top{grid-template-columns:1fr}.row{grid-template-columns:7em minmax(0,1fr) 6.5em}.goal{grid-template-columns:minmax(0,1fr) 6.5em 32px}.goal select{grid-column:1/3}}
+@media print{footer,.tabs,.del,.add,.copyprev{display:none!important}}
+</style>
+<style>header{position:relative}.howto{position:absolute;top:14px;right:max(5vw,16px);font-size:14px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:color-mix(in srgb,var(--card) 70%,transparent);z-index:2}.howto:hover{background:var(--card)}@media print{.howto{display:none}}</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><a class="howto" href="https://planbymee.github.io/net-worth/guide.html">How to use</a>
+ <div class="wrap"><span class="logo">planbymee</span></div>
+ <div class="wrap top">
+  <div>
+   <h1>Net worth <span class="sig">tracker</span></h1>
+   <p class="intro">Everything you own minus everything you owe. Once a month, type your balances: watch your net worth grow, your debts shrink and your goals fill up.</p>
+  </div>
+  <div class="set">
+   <label><span class="lab">Your name</span><input id="who" maxlength="20" autocomplete="off"></label>
+   <label><span class="lab">Year</span><select id="year"></select></label>
+   <label><span class="lab">Currency</span><select id="cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+   <label><span class="lab">Net worth goal</span><input id="goal" inputmode="decimal" autocomplete="off"></label>
+  </div>
+ </div>
+ <div class="wrap"><nav class="tabs" id="tabs" aria-label="Views">
+  <button data-v="ov" class="on">overview</button><button data-v="bal">balances</button><button data-v="goals">goals</button>
+ </nav></div>
+</header>
+
+<main class="band" style="padding-top:8px"><div class="wrap" id="view"></div></main>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+ <button class="solid" id="copy">Copy my data</button>
+ <button id="load">Load data</button>
+ <button id="fresh">Start fresh</button>
+ <button id="demo">Show example</button>
+ <p>Saved on this device only. To move your numbers to another phone or computer: Copy my data, then Load data on the other device. A tool for organising, not financial advice. · planbymee</p>
+</div></footer>
+
+<script>
+const KEY="aibymee-networth-v1";
+const MON=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+const ATYPES=["Cash","Savings","Investments","Retirement","Property","Vehicle","Other"];
+const DTYPES=["Mortgage","Car loan","Personal loan","Credit card","Student loan","Other"];
+const COLORS=["#7a8b93","#e3d9ce","#60524b","#c9d4da","#8e9ba2","#e6e0d9","#b8b4b0"];
+function demo(){
+  const A=[["Current account","Cash",2400,40,380],["Savings account","Savings",8200,360,0],["Emergency fund","Savings",6000,250,0],["ETF portfolio","Investments",15400,420,520],["Pension","Retirement",12300,310,160],["Home","Property",285000,0,0],["Car","Vehicle",14500,-160,0]];
+  const D=[["Mortgage","Mortgage",192000,-640,3.2],["Car loan","Car loan",8200,-310,5.9],["Credit card","Credit card",1400,-200,18.9],["Student loan","Student loan",6100,-120,2.5]];
+  let s=1;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+  const N=10;
+  return {who:"Sofia",year:new Date().getFullYear(),cur:"€",goal:200000,sample:true,
+   assets:A.map(a=>({name:a[0],type:a[1],v:MON.map((_,m)=>m<N?Math.round((a[1]=="Property"?a[2]+1500*Math.floor(m/3):a[2]+a[3]*m+(a[4]?(r()*2-1)*a[4]:0))/10)*10:null)})),
+   debts:D.map(d=>({name:d[0],type:d[1],rate:d[4],v:MON.map((_,m)=>m<N?Math.max(0,Math.round((d[2]+d[3]*m)/10)*10):null)})),
+   goals:[{name:"Emergency fund",target:8500,acc:"Emergency fund"},{name:"House renovation",target:15000,acc:"Savings account"},{name:"Invest 25,000",target:25000,acc:"ETF portfolio"},{name:"Summer in Japan",target:4000,acc:"Current account"}],
+   miles:[140000,150000,160000,175000,200000,250000]};
+}
+function blank(){return {who:"",year:new Date().getFullYear(),cur:"€",goal:0,sample:false,assets:[{name:"Current account",type:"Cash",v:Array(12).fill(null)},{name:"Savings",type:"Savings",v:Array(12).fill(null)}],debts:[{name:"Credit card",type:"Credit card",rate:null,v:Array(12).fill(null)}],goals:[{name:"Emergency fund",target:null,acc:"Savings"}],miles:[10000,25000,50000,100000]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.assets)S=demo();
+let view="ov",mon=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{if(v===""||v==null)return null;const x=parseFloat(String(v).replace(/[^\d.,-]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));return isNaN(x)?null:x};
+const fmt=(v,sign)=>v==null||isNaN(v)?"–":(sign&&v>0?"+":v<0?"−":"")+S.cur+" "+Math.abs(Math.round(v)).toLocaleString("en-US");
+const short=v=>{const a=Math.abs(v);return (v<0?"−":"")+(a>=1e6?(a/1e6).toFixed(1).replace(/\.0$/,"")+"M":a>=1e3?Math.round(a/1e3)+"k":Math.round(a))};
+const has=m=>S.assets.some(a=>a.v[m]!=null)||S.debts.some(d=>d.v[m]!=null);
+const tot=(list,m)=>list.reduce((t,a)=>t+(+a.v[m]||0),0);
+const latest=()=>{for(let m=11;m>=0;m--)if(has(m))return m;return -1};
+const first=()=>{for(let m=0;m<12;m++)if(has(m))return m;return -1};
+const nw=m=>has(m)?tot(S.assets,m)-tot(S.debts,m):null;
+const now=(a)=>{const L=latest();return L<0?0:(+a.v[L]||0)};
+
+function settings(){
+  const y=$("year");y.innerHTML="";const cy=new Date().getFullYear();
+  for(let k=cy-3;k<=cy+3;k++)y.add(new Option(k,k));y.value=S.year;
+  $("who").value=S.who||"";$("cur").value=S.cur;$("goal").value=S.goal?Math.round(S.goal).toLocaleString("en-US"):"";
+}
+$("who").oninput=e=>{S.who=e.target.value;save()};
+$("year").onchange=e=>{S.year=+e.target.value;save();render()};
+$("cur").onchange=e=>{S.cur=e.target.value;save();render()};
+$("goal").onchange=e=>{S.goal=num(e.target.value)||0;save();settings();render()};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;[...$("tabs").children].forEach(x=>x.classList.toggle("on",x===b));render(true)};
+
+function chartNW(){
+  const W=640,H=260,P={l:46,r:12,t:16,b:28};
+  const vals=MON.map((_,m)=>nw(m)),pts=vals.map((v,m)=>[m,v]).filter(p=>p[1]!=null);
+  if(!pts.length)return `<p class="note">Type your first balances in BALANCES to see the line grow.</p>`;
+  let lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));if(S.goal&&S.goal>hi&&S.goal<hi*1.3)hi=S.goal;
+  if(hi===lo){hi+=1000;lo-=1000}const pad=(hi-lo)*.12;lo-=pad;hi+=pad;
+  const x=m=>P.l+m*(W-P.l-P.r)/11,y=v=>P.t+(hi-v)*(H-P.t-P.b)/(hi-lo);
+  let g="";for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#efebe6"/><text x="${P.l-8}" y="${y(v)+4}" font-size="11" text-anchor="end">${short(v)}</text>`}
+  MON.forEach((t,m)=>g+=`<text x="${x(m)}" y="${H-8}" font-size="11" text-anchor="middle">${t}</text>`);
+  const line=pts.map((p,i)=>(i?"L":"M")+x(p[0])+" "+y(p[1])).join(" ");
+  const area=line+` L${x(pts[pts.length-1][0])} ${H-P.b} L${x(pts[0][0])} ${H-P.b} Z`;
+  let goal="";if(S.goal&&S.goal<=hi&&S.goal>=lo)goal=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(S.goal)}" y2="${y(S.goal)}" stroke="#60524b" stroke-dasharray="4 5"/><text x="${W-P.r}" y="${y(S.goal)-6}" font-size="11" text-anchor="end" style="fill:#60524b">goal ${short(S.goal)}</text>`;
+  const dots=pts.map(p=>`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="#fff" stroke="#7a8b93" stroke-width="2.5"><title>${MON[p[0]]}: ${fmt(p[1])}</title></circle>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Net worth by month"><defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9d4da" stop-opacity=".7"/><stop offset="1" stop-color="#c9d4da" stop-opacity="0"/></linearGradient></defs>${g}${goal}<path d="${area}" fill="url(#ga)"/><path d="${line}" fill="none" stroke="#7a8b93" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s ease forwards"/>${dots}</svg><style>@keyframes draw{to{stroke-dashoffset:0}}</style>`;
+}
+function chartOwe(){
+  const W=640,H=230,P={l:46,r:8,t:12,b:28};
+  const A=MON.map((_,m)=>has(m)?tot(S.assets,m):null),D=MON.map((_,m)=>has(m)?tot(S.debts,m):null);
+  const hi=Math.max(1,...A.filter(v=>v!=null),...D.filter(v=>v!=null))*1.08;
+  const bw=(W-P.l-P.r)/12,y=v=>P.t+(hi-v)*(H-P.t-P.b)/hi;
+  let g="";for(let k=0;k<=3;k++){const v=hi*k/3;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#efebe6"/><text x="${P.l-8}" y="${y(v)+4}" font-size="11" text-anchor="end">${short(v)}</text>`}
+  MON.forEach((t,m)=>{const x0=P.l+m*bw;g+=`<text x="${x0+bw/2}" y="${H-8}" font-size="11" text-anchor="middle">${t}</text>`;
+   if(A[m]!=null)g+=`<rect x="${x0+bw*.16}" y="${y(A[m])}" width="${bw*.32}" height="${H-P.b-y(A[m])}" rx="3" fill="#7a8b93"><title>${t} own ${fmt(A[m])}</title></rect>`;
+   if(D[m]!=null)g+=`<rect x="${x0+bw*.52}" y="${y(D[m])}" width="${bw*.32}" height="${H-P.b-y(D[m])}" rx="3" fill="#e3d9ce"><title>${t} owe ${fmt(D[m])}</title></rect>`;});
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Own versus owe">${g}</svg><div class="legend"><span><i style="background:#7a8b93"></i>own</span><span><i style="background:#e3d9ce"></i>owe</span></div>`;
+}
+function donut(){
+  const by={};S.assets.forEach(a=>{const v=now(a);if(v>0)by[a.type]=(by[a.type]||0)+v});
+  const ks=Object.keys(by),T=ks.reduce((t,k)=>t+by[k],0);
+  if(!T)return `<p class="note">Your assets will show here.</p>`;
+  let a0=-Math.PI/2,R=90,r=58,cx=110,cy=110,p="",lg="";
+  ks.forEach((k,i)=>{const a1=a0+by[k]/T*Math.PI*2,big=a1-a0>Math.PI?1:0,c=COLORS[ATYPES.indexOf(k)>=0?ATYPES.indexOf(k):i%7];
+   const P=(rad,a)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];const [x1,y1]=P(R,a0),[x2,y2]=P(R,a1-1e-4),[x3,y3]=P(r,a1-1e-4),[x4,y4]=P(r,a0);
+   p+=`<path d="M${x1} ${y1}A${R} ${R} 0 ${big} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${big} 0 ${x4} ${y4}Z" fill="${c}" stroke="#fff" stroke-width="2"><title>${esc(k)} ${fmt(by[k])}</title></path>`;
+   lg+=`<span><i style="background:${c}"></i>${esc(k)} ${Math.round(by[k]/T*100)}%</span>`;a0=a1});
+  return `<div class="dn"><svg viewBox="0 0 220 220" width="100%" role="img" aria-label="Where your money is">${p}<text x="110" y="106" text-anchor="middle" font-size="12">you own</text><text x="110" y="128" text-anchor="middle" style="font:400 20px 'Playfair Display',serif;fill:#60524b">${short(T)}</text></svg><div class="legend" style="flex-direction:column">${lg}</div></div>`;
+}
+function ov(){
+  const L=latest(),F=first(),N=L<0?0:nw(L),prev=L>0&&has(L-1)?nw(L-1):null;
+  const ch=prev==null?null:N-prev,yr=F>=0&&L>F?N-nw(F):null;
+  const A=L<0?0:tot(S.assets,L),D=L<0?0:tot(S.debts,L),D0=F<0?0:tot(S.debts,F);
+  const gp=S.goal?Math.min(1,Math.max(0,N/S.goal)):null;
+  const debts=S.debts.filter(d=>d.name).map(d=>{const f=d.v.find(v=>v!=null)||0,n=now(d);return {d,f,n,p:f?Math.min(1,Math.max(0,(f-n)/f)):0}});
+  return `${S.sample?'<p class="sample">These are example numbers so you can see it working. Press Start fresh at the bottom to make it yours.</p>':""}
+  <div class="hero"><div><div class="lab">${S.who?esc(S.who)+"'s ":""}net worth${L>=0?" · "+MON[L]+" "+S.year:""}</div>
+   <div class="big">${L<0?fmt(0):fmt(N)}</div>
+   <div class="sub">${L<0?"Start in BALANCES: type what you own and what you owe.":`you own <b>${fmt(A)}</b> and owe <b>${fmt(D)}</b>`}</div>
+   ${ch!=null?`<span class="chg ${ch<0?"down":""}">${fmt(ch,1)} since ${MON[L-1]}</span>`:""}</div>
+   <div>${chartNW()}</div></div>
+  <div class="kpis">
+   <div class="kpi"><span class="lab">this year</span><b>${yr==null?"–":fmt(yr,1)}</b><small>since ${F>=0?MON[F]:"january"}</small></div>
+   <div class="kpi"><span class="lab">goal</span><b>${gp==null?"–":Math.round(gp*100)+"%"}</b><small>${S.goal?"of "+fmt(S.goal):"set a goal above"}</small></div>
+   <div class="kpi"><span class="lab">debt paid off</span><b>${fmt(Math.max(0,D0-D))}</b><small>since ${F>=0?MON[F]:"january"}</small></div>
+   <div class="kpi"><span class="lab">months tracked</span><b>${MON.filter((_,m)=>has(m)).length}</b><small>of 12</small></div>
+  </div>
+  <div class="grid2">
+   <div class="card"><div class="hd"><h2>own vs owe</h2><span class="sig">month by month</span></div><div class="bd">${chartOwe()}</div></div>
+   <div class="card"><div class="hd"><h2>where your money is</h2><span class="sig">by type</span></div><div class="bd">${donut()}</div></div>
+  </div>
+  <div class="card" style="margin-top:18px"><div class="hd"><h2>debts</h2><span class="sig">counting down</span></div><div class="bd rows">
+   ${debts.length?debts.map(o=>`<div class="row"><span>${esc(o.d.name)}${o.d.rate?` <small class="lab">${o.d.rate}%</small>`:""}</span><div class="tr debt"><span data-w="${Math.round(o.p*100)}"></span></div><span class="num">${o.n?fmt(o.n):"paid off ✓"}</span></div>`).join(""):'<p class="note">No debts: lovely.</p>'}
+  </div></div>`;
+}
+function bal(){
+  const L=latest();if(mon==null)mon=Math.max(0,L<0?new Date().getMonth():L);
+  const m=mon,pm=m>0?m-1:null;
+  const rowsA=S.assets.map((a,i)=>`<tr><td><input value="${esc(a.name)}" data-k="assets" data-i="${i}" data-f="name" aria-label="Account name"></td><td><select data-k="assets" data-i="${i}" data-f="type">${ATYPES.map(t=>`<option ${t==a.type?"selected":""}>${t}</option>`).join("")}</select></td><td><input class="n" inputmode="decimal" value="${a.v[m]==null?"":Math.round(a.v[m]).toLocaleString("en-US")}" data-k="assets" data-i="${i}" data-f="v" aria-label="${esc(a.name)} in ${MON[m]}"></td><td class="prev">${pm!=null&&a.v[pm]!=null?MON[pm]+" "+short(a.v[pm]):""}</td><td><button class="del" data-del="assets" data-i="${i}" aria-label="Remove">×</button></td></tr>`).join("");
+  const rowsD=S.debts.map((d,i)=>`<tr><td><input value="${esc(d.name)}" data-k="debts" data-i="${i}" data-f="name" aria-label="Debt name"></td><td><select data-k="debts" data-i="${i}" data-f="type">${DTYPES.map(t=>`<option ${t==d.type?"selected":""}>${t}</option>`).join("")}</select></td><td><input class="n" inputmode="decimal" value="${d.v[m]==null?"":Math.round(d.v[m]).toLocaleString("en-US")}" data-k="debts" data-i="${i}" data-f="v" aria-label="${esc(d.name)} in ${MON[m]}"></td><td class="prev"><input class="n" style="max-width:5em;min-height:30px;font-size:13px" inputmode="decimal" placeholder="rate %" value="${d.rate??""}" data-k="debts" data-i="${i}" data-f="rate" aria-label="Rate"></td><td><button class="del" data-del="debts" data-i="${i}" aria-label="Remove">×</button></td></tr>`).join("");
+  const n=has(m)?nw(m):null;
+  return `<div class="months" id="months">${MON.map((t,k)=>`<button data-m="${k}" class="${k==m?"on":""} ${has(k)?"has":""}">${t}</button>`).join("")}</div>
+  <p class="note" style="margin-top:0">Pick a month, then type what each account is worth and what you still owe. A rough value is fine for your home or car.</p>
+  ${pm!=null&&has(pm)&&!has(m)?`<button class="copyprev" id="copyprev">Start ${MON[m]} from ${MON[pm]}'s numbers</button>`:""}
+  <div class="grid2">
+   <div class="card"><div class="hd"><h2>assets</h2><span class="sig">what you own</span></div><div class="bd"><table><thead><tr><th>account</th><th>type</th><th class="num">${MON[m]}</th><th></th><th></th></tr></thead><tbody>${rowsA}</tbody><tfoot><tr><td colspan="2">total assets</td><td class="num" id="ta">${fmt(tot(S.assets,m))}</td><td colspan="2"></td></tr></tfoot></table><button class="add" data-add="assets">+ add an account</button></div></div>
+   <div class="card"><div class="hd"><h2>debts</h2><span class="sig">what you owe</span></div><div class="bd"><table><thead><tr><th>debt</th><th>type</th><th class="num">${MON[m]}</th><th>rate</th><th></th></tr></thead><tbody>${rowsD}</tbody><tfoot><tr><td colspan="2">total debts</td><td class="num" id="td">${fmt(tot(S.debts,m))}</td><td colspan="2"></td></tr></tfoot></table><button class="add" data-add="debts">+ add a debt</button></div></div>
+  </div>
+  <div class="nw"><span class="lab">net worth in ${MON[m]} ${S.year}</span><b id="nwv">${n==null?"–":fmt(n)}</b><span class="lab" id="nwc">${n!=null&&pm!=null&&has(pm)?fmt(n-nw(pm),1)+" vs "+MON[pm]:""}</span></div>`;
+}
+function goals(){
+  const N=latest()<0?0:nw(latest()),names=S.assets.map(a=>a.name).filter(Boolean);
+  const gl=S.goals.map((g,i)=>{const a=S.assets.find(x=>x.name===g.acc),sv=a?now(a):0,p=g.target?Math.min(1,sv/g.target):0;
+   return `<div class="goal ${p>=1?"done":""}"><label><span class="lab">goal</span><input value="${esc(g.name)}" data-g="${i}" data-f="name"></label><label><span class="lab">target</span><input class="n" style="text-align:right" inputmode="decimal" value="${g.target==null?"":Math.round(g.target).toLocaleString("en-US")}" data-g="${i}" data-f="target"></label><label><span class="lab">money is in</span><select data-g="${i}" data-f="acc"><option value="">choose an account</option>${names.map(n=>`<option ${n==g.acc?"selected":""}>${esc(n)}</option>`).join("")}</select></label><button class="del" data-delg="${i}" aria-label="Remove goal">×</button>
+   <div class="bar"><div class="tr"><span data-w="${Math.round(p*100)}"></span></div><span class="num">${fmt(sv)} · ${Math.round(p*100)}%${p>=1?" ✓":""}</span></div></div>`}).join("");
+  const ml=S.miles.map((v,i)=>{const ok=v&&N>=v;let when="";if(v){for(let m=0;m<12;m++){const x=nw(m);if(x!=null&&x>=v){when=MON[m];break}}}
+   return `<div class="mile ${ok?"ok":""}"><input inputmode="decimal" value="${v?Math.round(v).toLocaleString("en-US"):""}" data-mi="${i}" aria-label="Milestone"><small>${!v?"type an amount":ok?"✓ reached "+when:short(v-N)+" to go"}</small></div>`}).join("");
+  return `<div class="grid2" style="margin-top:0">
+   <div class="card"><div class="hd"><h2>savings goals</h2><span class="sig">dream big</span></div><div class="bd">${gl}<button class="add" id="addg">+ add a goal</button><p class="note">Saved comes from the latest balance of the account you choose.</p></div></div>
+   <div class="card"><div class="hd"><h2>milestones</h2><span class="sig">celebrate</span></div><div class="bd"><div class="miles">${ml}</div><button class="add" id="addm">+ add a milestone</button>
+   ${S.goal?`<div style="margin-top:18px"><span class="lab">net worth goal</span><div class="tr" style="height:16px;margin:8px 0"><span data-w="${Math.round(Math.min(1,Math.max(0,N/S.goal))*100)}"></span></div><span class="lab">${fmt(N)} of ${fmt(S.goal)} · ${fmt(Math.max(0,S.goal-N))} to go</span></div>`:'<p class="note">Set a net worth goal at the top to see your progress.</p>'}</div></div>
+  </div>`;
+}
+function bars(){requestAnimationFrame(()=>document.querySelectorAll("[data-w]").forEach(s=>s.style.width=s.dataset.w+"%"))}
+function render(anim){
+  const v=$("view");v.innerHTML=view=="ov"?ov():view=="bal"?bal():goals();
+  if(anim){v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter")}
+  bars();
+}
+function live(){ // update totals in balances without re-rendering inputs
+  const m=mon,pm=m>0?m-1:null;$("ta").textContent=fmt(tot(S.assets,m));$("td").textContent=fmt(tot(S.debts,m));
+  const n=has(m)?nw(m):null;$("nwv").textContent=n==null?"–":fmt(n);$("nwc").textContent=n!=null&&pm!=null&&has(pm)?fmt(n-nw(pm),1)+" vs "+MON[pm]:"";
+  $("months").querySelectorAll("button").forEach((b,k)=>b.classList.toggle("has",has(k)));
+}
+$("view").addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.m!=null){mon=+t.dataset.m;render()}
+  else if(t.id=="copyprev"){S.assets.forEach(a=>a.v[mon]=a.v[mon-1]);S.debts.forEach(d=>d.v[mon]=d.v[mon-1]);S.sample=false;save();render()}
+  else if(t.dataset.add){const k=t.dataset.add;S[k].push(k=="assets"?{name:"",type:"Savings",v:Array(12).fill(null)}:{name:"",type:"Other",rate:null,v:Array(12).fill(null)});save();render();const ins=$("view").querySelectorAll(`input[data-k="${k}"][data-f="name"]`);ins[ins.length-1].focus()}
+  else if(t.dataset.del){S[t.dataset.del].splice(+t.dataset.i,1);save();render()}
+  else if(t.id=="addg"){S.goals.push({name:"",target:null,acc:""});save();render()}
+  else if(t.dataset.delg!=null){S.goals.splice(+t.dataset.delg,1);save();render()}
+  else if(t.id=="addm"){S.miles.push(null);save();render()}
+});
+$("view").addEventListener("input",e=>{
+  const t=e.target,d=t.dataset;
+  if(d.k){const o=S[d.k][+d.i];if(d.f=="v"){o.v[mon]=num(t.value);S.sample=false;save();live()}else if(d.f=="rate"){o.rate=num(t.value);save()}else{o[d.f]=t.value;save()}}
+});
+$("view").addEventListener("change",e=>{
+  const t=e.target,d=t.dataset;
+  if(d.k&&d.f=="v"&&num(t.value)!=null)t.value=Math.round(num(t.value)).toLocaleString("en-US");
+  if(d.g!=null){const g=S.goals[+d.g];g[d.f]=d.f=="target"?num(t.value):t.value;save();render()}
+  if(d.mi!=null){S.miles[+d.mi]=num(t.value);S.miles.sort((a,b)=>(a??Infinity)-(b??Infinity));save();render()}
+});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1800)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!o.assets)throw 0;S=o;save();settings();render(true)}catch(e){alert("That doesn't look like Net Worth data. Copy it again and paste the whole text.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own numbers?")){S=blank();mon=null;save();settings();render(true)}};
+$("demo").onclick=()=>{if(confirm("Replace your numbers with the example?")){S=demo();mon=null;save();settings();render(true)}};
+settings();render(true);
+</script>
+</body>
+</html>

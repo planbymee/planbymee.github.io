@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Packing List · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.su-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.su-trip{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+.su-trip label{display:flex;flex-direction:column;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8f8a85;font-weight:700}
+.su-trip select,.su-trip input{min-height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 10px;font-size:14px;color:#60524b;margin-top:3px}
+.su-trip input{width:70px}
+.su-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.su-tab{min-height:34px;border-radius:99px;padding:0 14px;font-size:12.5px;background:#fff;border:1px solid var(--line)}
+.su-tab.on{background:#60524b;color:#fff;border-color:#60524b}.su-tab small{opacity:.7;margin-left:4px}
+.su-stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.su-case{position:relative;padding:22px 22px 26px;border-radius:30px;background:linear-gradient(160deg,#7a6a62,#4f433d);box-shadow:0 22px 40px rgba(79,67,61,.28)}
+.su-handle{position:absolute;left:50%;top:-16px;transform:translateX(-50%);width:120px;height:30px;border:7px solid #4f433d;border-bottom:0;border-radius:18px 18px 0 0}
+.su-zip{position:absolute;left:12px;right:12px;bottom:10px;height:8px;border-radius:99px;background:repeating-linear-gradient(90deg,#c9b9a8 0 3px,#4f433d 3px 6px);opacity:.9;overflow:hidden}
+.su-zip i{position:absolute;inset:0 auto 0 0;background:#e6e0d9;border-radius:99px;transition:width .6s}
+.su-pull{position:absolute;bottom:4px;width:14px;height:20px;border-radius:5px;background:#e6e0d9;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:left .6s}
+.su-inner{position:relative;border-radius:18px;background:#e6e0d9;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 2px,transparent 2px 10px);padding:14px;min-height:380px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start}
+.su-comp{border:2px dashed rgba(96,82,75,.25);border-radius:14px;padding:8px;min-height:90px;background:rgba(247,245,244,.5)}
+.su-comp h4{margin:0 0 6px;font:700 9.5px Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8e9ba2;display:flex;justify-content:space-between}
+.su-fold{display:flex;align-items:center;gap:6px;margin:4px 0;padding:6px 8px;border-radius:9px;font-size:12px;color:#60524b;cursor:pointer;background:var(--c,#dde4e8);box-shadow:inset 0 -3px 0 rgba(0,0,0,.07),0 1px 2px rgba(79,67,61,.12)}
+.su-fold b{font:400 13px "Playfair Display",serif;min-width:18px}.su-fold span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.su-fold.drop{animation:su-drop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes su-drop{0%{transform:translateY(-60px) rotate(-6deg);opacity:0}100%{opacity:1}}
+.su-lid{position:absolute;inset:0;border-radius:30px;background:linear-gradient(160deg,#7a6a62,#4f433d);display:none;flex-direction:column;align-items:center;justify-content:center;color:#f7f5f4;text-align:center;z-index:3}
+.su-lid.on{display:flex;animation:su-close .6s ease}@keyframes su-close{0%{transform:perspective(900px) rotateX(-80deg);transform-origin:top;opacity:.2}100%{transform:none}}
+.su-lid b{font:400 34px "Playfair Display",serif}.su-lid span{font:400 34px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.su-lid button{margin-top:14px;min-height:36px;border-radius:99px;padding:0 16px;background:#f7f5f4;color:#60524b;border-color:#f7f5f4}
+.su-bed{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 18px}
+.su-bed .r{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;cursor:pointer}
+.su-bed .r:hover{background:#faf8f6}.su-bed .q{font:400 18px "Playfair Display",serif;color:#60524b;min-width:26px;text-align:right}
+.su-bed .n{flex:1;font-size:13.5px}.su-bed small{display:block;color:var(--mute);font-size:11px}
+.su-bed .go{min-height:30px;border-radius:99px;padding:0 10px;font-size:11.5px}
+.su-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.su-stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px}.su-stat small{display:block;font:700 9.5px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f8a85}
+.su-stat b{font:400 26px "Playfair Display",serif;color:#60524b}.su-stat.a{background:#dde4e8;border-color:#dde4e8}
+.su-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.su-lib div.r{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px 118px 44px 26px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8;font-size:12.5px}
+.su-lib select,.su-lib input,.su-add select,.su-add input{min-height:30px;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:12.5px;width:100%;color:#60524b}
+.su-lib .t{display:flex;gap:3px;flex-wrap:wrap;grid-column:1/-1;padding-bottom:2px}
+.su-chip{min-height:22px;padding:0 8px;border-radius:99px;font-size:10.5px;background:#f7f5f4;border:1px solid var(--line);color:#8f8a85}.su-chip.on{background:#788991;color:#fff;border-color:#788991}
+.su-x{min-height:26px;width:26px;padding:0;border-radius:7px;font-size:12px}
+.su-tk{width:26px;height:26px;border-radius:7px;border:1.5px solid #b8b4b0;background:#fff;min-height:0;padding:0;font-weight:700;color:transparent}.su-tk.on{background:#788991;border-color:#788991;color:#fff}
+.su-add{display:grid;grid-template-columns:minmax(0,1fr) 100px 100px 120px 50px auto;gap:6px;margin-top:10px;align-items:end}
+.su-add button{min-height:34px;border-radius:10px;background:var(--plum);color:#fff;border-color:var(--plum);padding:0 12px}
+.su-todo div.r{display:grid;grid-template-columns:26px minmax(0,1fr) 84px 26px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13px}.su-todo .done span{color:#b8b4b0;text-decoration:line-through}
+.su-todo .d{font-size:11.5px;color:#8e9ba2;text-align:right}.su-todo .d.due{color:#60524b;font-weight:700}
+.su-todo .f{display:flex;gap:6px;margin-top:10px}.su-todo .f input{min-height:36px;border-radius:10px;border:1px solid var(--line);padding:0 10px}
+.su-rep{display:none}
+.su-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 12px;align-items:center}.su-set input,.su-set textarea{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:34px;width:100%;font:inherit;font-size:14px}.su-set textarea{min-height:70px;resize:vertical;font-size:12.5px;line-height:1.5}
+.su-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--plum);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}.su-toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.su-stage,.su-grid{grid-template-columns:1fr}.su-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.su-case{padding:18px 12px 24px}.su-inner{grid-template-columns:1fr 1fr;min-height:260px;padding:10px;gap:8px}.su-comp{min-height:70px}.su-lib div.r{grid-template-columns:minmax(0,1fr) 80px 44px 26px}.su-lib div.r .h2{display:none}.su-add{grid-template-columns:1fr 1fr}.su-set{grid-template-columns:1fr}.su-trip input{width:56px}}
+@media print{html,body{background:#fff!important}body *{visibility:hidden!important}.su-toast{display:none!important}.su-rep{display:block!important;position:absolute;left:0;top:0;width:100%;padding-right:34px;box-sizing:border-box}.su-rep,.su-rep *{visibility:visible!important}
+ .su-rep{font:11px Lato,sans-serif;color:#60524b}.su-rep h2{font:400 26px "Playfair Display",serif;margin:0;border-top:2px solid #60524b;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.su-rep h2 span{font:400 28px "Mrs Saint Delafield",cursive;color:#8e9ba2}
+ .su-rep h3{font:700 10px Lato,sans-serif;letter-spacing:.14em;margin:12px 0 4px;background:#e6e0d9;padding:5px 6px}.su-rep .cols{columns:2;column-gap:24px}.su-rep .it{break-inside:avoid;padding:3px 0;border-bottom:1px solid #eee;display:flex;gap:8px}.su-rep .bx{display:inline-block;width:10px;height:10px;border:1px solid #60524b;border-radius:2px;margin-top:1px}
+ .su-rep .ft{margin-top:14px;font-size:9.5px;color:#8f8a85;font-style:italic;border-bottom:2px solid #60524b;padding-bottom:10px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/packing-list/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="su-top"><div><h1 style="margin:0">Pack your <span class="sig">case</span></h1><span class="lab" id="biz">tap a thing on the bed and it folds into the suitcase</span></div>
+  <button id="print" style="min-height:40px;border-radius:12px;padding:0 16px;background:var(--plum);color:#fff;border-color:var(--plum)">Print the checklist</button></div>
+ <div class="su-trip"><label>trip type<select id="t-type"></select></label><label>nights<input id="t-n" type="number" min="1" max="60"></label><label>travellers<input id="t-w" type="number" min="1" max="12"></label><label>most of one thing<input id="t-cap" type="number" min="1" max="30"></label><label>leaving<input id="t-l" type="date" style="width:auto"></label></div>
+ <div class="su-tabs" id="tabs"></div>
+ <div class="su-stage">
+  <div class="su-case"><div class="su-handle"></div><div class="su-inner" id="inner"></div><div class="su-zip"><i id="zipi"></i></div><div class="su-pull" id="pull"></div>
+   <div class="su-lid" id="lid"><b id="lidt">All packed</b><span>ready to go</span><button id="reopen">Open it again</button></div></div>
+  <div class="su-bed"><div class="sec"><h2>On the <span class="sig">bed</span></h2><span class="lab" id="bedl"></span></div><div id="bed"></div></div>
+ </div>
+ <div class="su-stats" id="stats"></div>
+ <div class="su-grid">
+  <div class="panel su-lib"><div class="sec"><h2>Item <span class="sig">library</span></h2><span class="lab">category · bag · how many · trip types</span></div><div id="lib"></div>
+   <div class="su-add"><input id="a-n" maxlength="40" placeholder="add a thing"><select id="a-c"></select><select id="a-b"></select><select id="a-r"><option>fixed</option><option>per night</option><option>per person</option><option>per person per night</option></select><input id="a-q" type="number" min="1" value="1"><button id="a-go">Add</button></div></div>
+  <div class="panel su-todo"><div class="sec"><h2>Before you <span class="sig">leave</span></h2><span class="lab" id="tdl"></span></div><div id="todo"></div>
+   <div class="f"><input id="d-t" maxlength="50" placeholder="a thing to do" style="flex:1"><input id="d-n" type="number" min="0" max="60" placeholder="days before" style="width:110px"><button id="d-go" style="min-height:36px;border-radius:10px;padding:0 12px">Add</button></div></div>
+ </div>
+</div>
+<div class="su-rep" id="rep"></div>
+<div class="su-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="shs"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="su-set">
+  <span class="lab">Trip name</span><input id="s-n" maxlength="50">
+  <span class="lab">Trip types, one per line</span><textarea id="s-y" spellcheck="false"></textarea>
+  <span class="lab">Bags, one per line</span><textarea id="s-g" spellcheck="false"></textarea>
+  <span class="lab">Categories, one per line</span><textarea id="s-c" spellcheck="false"></textarea>
+ </div>
+ <p class="foot">Write your library once, then change the trip type, nights and travellers for every trip. The example trip and items are invented.</p>
+ <div class="acts"><button id="unpack">Unpack all</button><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-packing-list";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};const dt=s=>s?new Date(s+"T12:00"):null;
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fd=d=>DAY[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()];
+const COLS=["#dde4e8","#e6e0d9","#c9d4da","#efe7de","#d5dde2","#e3d9ce","#e9ecee","#d8cfc6","#cfd8dd","#f0ebe5"];
+let uid=1;const nid=()=>"x"+Date.now().toString(36)+(uid++);
+function demo(){const I=(n,c,b,r,q,t,p)=>({id:nid(),n,c,b,r,q,t:t.split(""),p:!!p});
+ const T="bcmuwk";
+ const raw=[["passport or ID","documents","personal item","per person",1,"bcmuwk",1],["tickets and bookings","documents","personal item","fixed",1,"bcmuwk",1],["bank card and some cash","documents","personal item","fixed",1,"bcmuwk",1],["keys","documents","personal item","fixed",1,"bcmuwk",0],
+  ["t-shirts","clothes","checked bag","per person per night",1,"bcmk",1],["underwear","clothes","checked bag","per person per night",1,"bcmuwk",1],["socks","clothes","checked bag","per person per night",1,"bcmuwk",1],["trousers","clothes","checked bag","per person",2,"cmuwk",0],
+  ["warm jumper","clothes","checked bag","per person",1,"cmwk",0],["rain jacket","clothes","backpack","per person",1,"cmk",1],["pyjamas","clothes","checked bag","per person",1,"bcmuwk",0],["swimsuit","clothes","carry-on","per person",1,"bm",0],
+  ["shirts","clothes","carry-on","per night",1,"u",0],["hat","clothes","backpack","per person",1,"bmwk",0],["walking shoes","shoes","checked bag","per person",1,"cmk",1],["sandals","shoes","checked bag","per person",1,"bc",0],["hiking boots","shoes","checked bag","per person",1,"mwk",0],
+  ["toothbrush and paste","toiletries","carry-on","per person",1,"bcmuwk",0],["shampoo, small bottle","toiletries","carry-on","fixed",1,"bcmuwk",0],["deodorant","toiletries","carry-on","per person",1,"bcmuwk",0],["sun cream","care","carry-on","fixed",1,"bmwk",0],
+  ["plasters","care","carry-on","fixed",1,"mwk",1],["phone charger","tech","personal item","per person",1,"bcmuwk",1],["power bank","tech","personal item","fixed",1,"cmuk",0],["plug adapter","tech","carry-on","fixed",1,"bcmuwk",1],["laptop","tech","personal item","fixed",1,"u",0],
+  ["head torch","outdoors","backpack","per person",1,"mk",1],["water bottle","outdoors","backpack","per person",1,"bcmk",1],["map, offline on phone","outdoors","personal item","fixed",1,"mk",0],["sunglasses","extras","personal item","per person",1,"bmw",0],
+  ["book","extras","carry-on","per person",1,"bcmk",0],["snacks for the journey","extras","backpack","fixed",2,"bcmuwk",0],["beach towel","extras","checked bag","per person",1,"b",0],["cards for the evenings","extras","backpack","fixed",1,"mk",0]];
+ const types=["beach","city","mountains","business","winter","camping"];
+ return {name:"Lake cabin week",types,bags:["carry-on","checked bag","backpack","personal item"],cats:["documents","clothes","shoes","toiletries","care","tech","outdoors","extras"],
+  type:"mountains",nights:6,who:2,cap:5,leave:iso(add(today(),12)),
+  items:raw.map(r=>I(r[0],r[1],r[2],r[3],r[4],r[5].split("").map(ch=>types[T.indexOf(ch)]).join("|"),r[6])).map(x=>(x.t=x.t.join("").split("|"),x)),
+  todo:[{t:"check the weather",n:2,d:1},{t:"charge everything",n:1,d:0},{t:"print or download tickets",n:3,d:1},{t:"water the plants",n:0,d:0},{t:"ask a neighbour to take the post",n:5,d:1},{t:"take the bins out",n:0,d:0}]}}
+function blank(){return {name:"",types:["beach","city","mountains","business"],bags:["carry-on","checked bag"],cats:["documents","clothes","toiletries","tech","extras"],type:"city",nights:3,who:1,cap:7,leave:iso(add(today(),14)),items:[],todo:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.items))S=demo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let BAG="all",DROP=null,LIDOFF=false,LIBALL=false;
+function qty(it){const q=Math.max(1,+it.q||1),n=Math.max(1,+S.nights||1),w=Math.max(1,+S.who||1),c=Math.max(1,+S.cap||99);
+ return it.r=="per night"?Math.min(c,q*n):it.r=="per person"?q*w:it.r=="per person per night"?Math.min(c,q*n)*w:q}
+const inTrip=()=>S.items.filter(i=>i.t.includes(S.type));
+function trip(){$("t-type").innerHTML=S.types.map(t=>`<option${t==S.type?" selected":""}>${esc(t)}</option>`).join("");$("t-n").value=S.nights;$("t-w").value=S.who;$("t-cap").value=S.cap;$("t-l").value=S.leave}
+function tabs(){const L=inTrip();$("tabs").innerHTML=[["all","everything"]].concat(S.bags.map(b=>[b,b])).map(([k,l])=>{const xs=k=="all"?L:L.filter(i=>i.b==k);return `<button class="su-tab${k==BAG?" on":""}" data-k="${esc(k)}">${esc(l)}<small>${xs.filter(i=>i.p).length}/${xs.length}</small></button>`}).join("");
+ $("tabs").querySelectorAll(".su-tab").forEach(b=>b.onclick=()=>{BAG=b.dataset.k;LIDOFF=false;render(false)})}
+function inner(){const L=inTrip().filter(i=>BAG=="all"||i.b==BAG),P=L.filter(i=>i.p);
+ const cats=S.cats.filter(c=>L.some(i=>i.c==c));const extra=[...new Set(L.map(i=>i.c))].filter(c=>!S.cats.includes(c));
+ $("inner").innerHTML=cats.concat(extra).map((c,ci)=>{const ps=P.filter(i=>i.c==c),all=L.filter(i=>i.c==c).length;
+  return `<div class="su-comp"><h4><span>${esc(c)}</span><span>${ps.length}/${all}</span></h4>${ps.map(i=>`<div class="su-fold${i.id==DROP?" drop":""}" style="--c:${COLS[Math.max(0,S.cats.indexOf(c))%COLS.length]}" data-id="${i.id}"><b>${qty(i)}</b><span>${esc(i.n)}</span></div>`).join("")}</div>`}).join("")||'<p class="foot" style="grid-column:1/-1;text-align:center;padding-top:60px">Nothing for this trip type yet: add things in the library below.</p>';
+ DROP=null;$("inner").querySelectorAll(".su-fold").forEach(f=>f.onclick=()=>{const i=S.items.find(x=>x.id==f.dataset.id);i.p=false;render(true);toast("Back on the bed")});
+ const f=L.length?P.length/L.length:0;$("zipi").style.width=(f*100)+"%";$("pull").style.left="calc("+(f*100)+"% * .94 + 6px)";
+ const done=L.length&&P.length==L.length&&!LIDOFF;$("lid").classList.toggle("on",!!done);$("lidt").textContent=BAG=="all"?"All packed":esc(BAG)+" packed"}
+function bed(){const L=inTrip().filter(i=>(BAG=="all"||i.b==BAG)&&!i.p);$("bedl").textContent=L.length?L.length+" things left":"nothing left";
+ $("bed").innerHTML=L.map(i=>`<div class="r" data-id="${i.id}"><span class="q">${qty(i)}</span><span class="n">${esc(i.n)}<small>${esc(i.c)} · ${esc(i.b)}</small></span><button class="go">pack</button></div>`).join("")||'<p class="foot">The bed is empty. Well done.</p>';
+ $("bed").querySelectorAll(".r").forEach(r=>r.onclick=()=>{const i=S.items.find(x=>x.id==r.dataset.id);i.p=true;DROP=i.id;render(true)})}
+function stats(){const L=inTrip(),P=L.filter(i=>i.p),pcs=L.reduce((a,i)=>a+qty(i),0),go=Math.max(0,Math.round((dt(S.leave)-today())/864e5));
+ $("stats").innerHTML=`<div class="su-stat a"><small>days to go</small><b>${go}</b></div><div class="su-stat"><small>things</small><b>${L.length}</b></div><div class="su-stat"><small>pieces</small><b>${pcs}</b></div><div class="su-stat"><small>packed</small><b>${L.length?Math.round(P.length/L.length*100):0}%</b></div>`}
+function lib(){const opt=(a,v)=>a.map(x=>`<option${x==v?" selected":""}>${esc(x)}</option>`).join("");
+ const LI=LIBALL?S.items:S.items.slice(-8);
+ $("lib").innerHTML=(S.items.length>8?`<button class="su-chip" id="liball" style="margin-bottom:6px">${LIBALL?"show the last 8":"show all "+S.items.length+" things"}</button>`:"")+LI.map(i=>`<div class="r" data-id="${i.id}"><input data-f="n" value="${esc(i.n)}" maxlength="40"><select class="h2" data-f="c">${opt(S.cats,i.c)}</select><select class="h2" data-f="b">${opt(S.bags,i.b)}</select><select class="h2" data-f="r">${opt(["fixed","per night","per person","per person per night"],i.r)}</select><input data-f="q" type="number" min="1" value="${i.q}"><button class="su-x" data-x="1" aria-label="delete">×</button>
+  <div class="t">${S.types.map(t=>`<button class="su-chip${i.t.includes(t)?" on":""}" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`).join("");
+ if($("liball"))$("liball").onclick=()=>{LIBALL=!LIBALL;lib()};
+ $("lib").querySelectorAll(".r").forEach(r=>{const i=S.items.find(x=>x.id==r.dataset.id);
+  r.querySelectorAll("[data-f]").forEach(e=>e.onchange=()=>{const f=e.dataset.f;i[f]=f=="q"?Math.max(1,+e.value||1):e.value;render(true)});
+  r.querySelector("[data-x]").onclick=()=>{S.items=S.items.filter(x=>x!==i);render(true)};
+  r.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.t;i.t=i.t.includes(t)?i.t.filter(x=>x!=t):i.t.concat(t);render(true)})});
+ $("a-c").innerHTML=opt(S.cats);$("a-b").innerHTML=opt(S.bags)}
+function todo(){const L=dt(S.leave),T=today();$("tdl").textContent=S.todo.filter(t=>t.d).length+" of "+S.todo.length+" done";
+ const o=S.todo.map((t,k)=>({t,k})).sort((a,b)=>b.t.n-a.t.n);
+ $("todo").innerHTML=o.map(({t,k})=>{const d=add(L,-(+t.n||0));return `<div class="r${t.d?" done":""}"><button class="su-tk${t.d?" on":""}" data-k="${k}" aria-label="done">✓</button><span>${esc(t.t)}</span><span class="d${!t.d&&d<=T?" due":""}">${fd(d)}</span><button class="su-x" data-x="${k}" aria-label="delete">×</button></div>`}).join("")||'<p class="foot">Things to sort before you go, with how many days before.</p>';
+ $("todo").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.todo[+b.dataset.k].d=!S.todo[+b.dataset.k].d;render(true)});$("todo").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{S.todo.splice(+b.dataset.x,1);render(true)})}
+function report(){const L=inTrip();let h=`<h2>Packing list <span>${esc(S.name||"my trip")}</span></h2><p>${esc(S.type)} · ${S.nights} nights · ${S.who} traveller${S.who>1?"s":""} · leaving ${fd(dt(S.leave))}</p>`;
+ S.bags.concat([...new Set(L.map(i=>i.b))].filter(b=>!S.bags.includes(b))).forEach(b=>{const xs=L.filter(i=>i.b==b);if(!xs.length)return;h+=`<h3>${esc(b).toUpperCase()} · ${xs.length} THINGS</h3><div class="cols">${xs.map(i=>`<div class="it"><span class="bx"></span><b>${qty(i)}</b> ${esc(i.n)} <span style="color:#8f8a85">· ${esc(i.c)}</span></div>`).join("")}</div>`});
+ if(S.todo.length)h+=`<h3>BEFORE YOU LEAVE</h3><div class="cols">${S.todo.slice().sort((a,b)=>b.n-a.n).map(t=>`<div class="it"><span class="bx"></span>${fd(add(dt(S.leave),-(+t.n||0)))} · ${esc(t.t)}</div>`).join("")}</div>`;
+ $("rep").innerHTML=h+'<p class="ft">Made with planbymee. Tick each box as it goes in the bag.</p>'}
+function render(sv=true){if(sv)save();if(BAG!="all"&&!S.bags.includes(BAG))BAG="all";$("biz").textContent=(S.name?S.name+" · ":"")+"tap a thing on the bed and it folds into the suitcase";trip();tabs();inner();bed();stats();lib();todo();report()}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+$("t-type").onchange=e=>{S.type=e.target.value;LIDOFF=false;render(true);toast("List for "+S.type)};
+$("t-n").onchange=e=>{S.nights=Math.max(1,+e.target.value||1);render(true)};$("t-w").onchange=e=>{S.who=Math.max(1,+e.target.value||1);render(true)};
+$("t-cap").onchange=e=>{S.cap=Math.max(1,+e.target.value||1);render(true)};$("t-l").onchange=e=>{if(e.target.value){S.leave=e.target.value;render(true)}};
+$("reopen").onclick=()=>{LIDOFF=true;render(false)};
+$("a-go").onclick=()=>{const n=$("a-n").value.trim();if(!n){toast("What's the thing?");return}S.items.push({id:nid(),n,c:$("a-c").value,b:$("a-b").value,r:$("a-r").value,q:Math.max(1,+$("a-q").value||1),t:[S.type],p:false});$("a-n").value="";render(true);toast("Added for "+S.type)};
+$("a-n").onkeydown=e=>{if(e.key=="Enter")$("a-go").click()};
+$("d-go").onclick=()=>{const t=$("d-t").value.trim();if(!t)return;S.todo.push({t,n:Math.max(0,+$("d-n").value||0),d:0});$("d-t").value="";$("d-n").value="";render(true)};
+$("print").onclick=()=>{report();window.print()};
+const lines=v=>v.split("\n").map(x=>x.trim()).filter(Boolean);
+$("openset").onclick=()=>{$("s-n").value=S.name||"";$("s-y").value=S.types.join("\n");$("s-g").value=S.bags.join("\n");$("s-c").value=S.cats.join("\n");$("shs").classList.add("on")};
+function close(){S.name=$("s-n").value.trim();const y=lines($("s-y").value),g=lines($("s-g").value),c=lines($("s-c").value);
+ if(y.length){const old=S.types;S.items.forEach(i=>i.t=i.t.map(t=>old.indexOf(t)>-1&&y[old.indexOf(t)]?y[old.indexOf(t)]:t).filter(t=>y.includes(t)));S.type=y[Math.max(0,old.indexOf(S.type))]||y[0];S.types=y}
+ if(g.length){const old=S.bags;S.items.forEach(i=>{const k=old.indexOf(i.b);if(k>-1&&g[k])i.b=g[k]});S.bags=g}
+ if(c.length){const old=S.cats;S.items.forEach(i=>{const k=old.indexOf(i.c);if(k>-1&&c[k])i.c=c[k]});S.cats=c}
+ $("shs").classList.remove("on");render(true)}
+$("s-x").onclick=close;$("shs").onclick=e=>{if(e.target.id=="shs")close()};
+$("unpack").onclick=()=>{S.items.forEach(i=>i.p=false);LIDOFF=false;$("shs").classList.remove("on");render(true);toast("Everything back on the bed")};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.items))throw 0;S=Object.assign(blank(),o);$("shs").classList.remove("on");render(true)}catch(e){alert("That doesn't look like packing data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and build your own library?")){S=blank();BAG="all";$("shs").classList.remove("on");render(true)}};
+$("demo").onclick=()=>{S=demo();BAG="all";$("shs").classList.remove("on");render(true)};
+render(true);
+</script>
+</body></html>

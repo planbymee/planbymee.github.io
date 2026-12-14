@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savings Challenges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--check:#788991}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+input,select,button{font:inherit;color:inherit}
+input,select{font-size:16px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 4px;min-height:40px;border-radius:10px 10px 0 0}
+input:focus,select:focus{outline:none;border-color:var(--blue);background:#fff}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 18px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button.solid{background:var(--plum);color:var(--bg)}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.lab{font-size:13px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.sig{font-family:"Mrs Saint Delafield",cursive;font-weight:400;font-style:normal;color:var(--blue)}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+header .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:8px}
+header h1{font-size:clamp(40px,7vw,64px)}
+header h1 .sig{font-size:1.3em;margin-left:.08em;position:relative;top:.12em}
+.intro{color:var(--mute);max-width:50ch;margin:14px 0 0}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:24px}
+.tabs button{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--soft);background:#fff;letter-spacing:.12em;text-transform:lowercase;box-shadow:0 6px 14px -12px rgba(96,82,75,.6);transition:transform .2s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button.on{background:var(--mist);border-color:#cfd8dd;font-weight:700}
+.hero{background:linear-gradient(180deg,#efebe6 0%,var(--bg) 100%);border-radius:28px;padding:clamp(22px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:center;margin-bottom:18px}
+.hero .big{font:400 clamp(44px,7vw,78px)/1 "Playfair Display",serif;font-variant-numeric:tabular-nums}
+.hero .sub{margin-top:10px;color:var(--mute)}
+.hero .sub b{color:var(--plum)}
+.hero .chg{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:99px;background:var(--mist);font-weight:700;font-size:14px}
+.hero .chg.down{background:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--soft);border-radius:18px;padding:14px 18px;box-shadow:0 14px 30px -26px rgba(96,82,75,.55)}
+.kpi .lab{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700}
+.kpi b{display:block;font:400 clamp(24px,3vw,32px)/1.15 "Playfair Display",serif;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi small{font-size:13px;color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--soft);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -34px rgba(96,82,75,.6)}
+.card .hd{background:linear-gradient(180deg,#efebe6,#e9e4de);border-bottom:1px solid var(--soft);padding:12px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.card .hd h2{font:700 12px Aileron,sans-serif;letter-spacing:.28em;text-transform:uppercase}
+.card .hd .sig{font-size:28px}
+.card .bd{padding:16px 20px 20px}
+svg text{font-family:Aileron,Arial,sans-serif;fill:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rows{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 7.5em;gap:12px;align-items:center;font-size:14px}
+.tr{height:12px;background:var(--soft);border-radius:99px;overflow:hidden}
+.tr span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9d4da,#7a8b93);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.tr.debt span{background:linear-gradient(90deg,#e3d9ce,#a99a8d)}
+.months{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px}
+.months button{flex:none;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--soft);background:#fff;font-size:14px;position:relative}
+.months button.on{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.months button.has::after{content:"";position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--deep)}
+.months button.on.has::after{background:var(--mist)}
+table{width:100%;border-collapse:collapse}
+td,th{padding:6px;border-bottom:1px solid #f0ece8;font-size:15px}
+th{font-size:12px;color:var(--mute);font-weight:400;text-align:left}
+td input{border:0;border-bottom:1px solid transparent;min-height:36px;background:#faf8f7}
+td input.n{text-align:right;font-variant-numeric:tabular-nums}
+td select{border:0;min-height:36px;font-size:14px;color:var(--mute)}
+tfoot td{background:var(--mist);font-weight:700}
+tfoot td:first-child{border-radius:12px 0 0 12px}tfoot td:last-child{border-radius:0 12px 12px 0}
+.del{min-height:32px;width:32px;padding:0;border:0;color:var(--line);font-size:18px}
+.del:hover{color:var(--plum)}
+.add{margin-top:12px;border-style:dashed;border-color:var(--line);width:100%}
+.prev{font-size:12px;color:var(--mute);white-space:nowrap}
+.copyprev{margin-top:10px;min-height:38px;font-size:14px}
+.nw{margin-top:18px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;justify-content:space-between;background:var(--card);border:1px solid var(--soft);border-radius:22px;padding:18px 22px}
+.nw b{font:400 34px "Playfair Display",serif}
+.goal{display:grid;grid-template-columns:minmax(0,1.4fr) 8em minmax(0,1.2fr) 32px;gap:10px;align-items:end;padding:10px 0;border-bottom:1px solid #f0ece8}
+.goal .bar{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:13px;color:var(--mute)}
+.goal .bar .tr{flex:1}
+.goal.done .tr span{background:var(--check)}
+.miles{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5em,1fr));gap:10px}
+.mile{border:1px solid var(--soft);border-radius:16px;padding:10px 14px;background:#fff;min-width:8.5em}
+.mile b{display:block;font:400 22px "Playfair Display",serif}
+.mile small{color:var(--mute);font-size:12px}
+.mile.ok{background:var(--mist);border-color:#cfd8dd}
+.mile.ok small{color:var(--plum);font-weight:700}
+.mile input{min-height:30px;font:400 20px "Playfair Display",serif;padding:0;border:0}
+.dn{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:center}.card .bd{overflow-x:auto}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.sample{font-size:14px;color:var(--mute);margin:0 0 14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer p{flex-basis:100%;font-size:13px;color:var(--mute);margin:6px 0 0}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.enter .hero,.enter .kpi,.enter .card,.enter .nw{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.enter .kpi:nth-child(2){animation-delay:.05s}.enter .kpi:nth-child(3){animation-delay:.1s}.enter .kpi:nth-child(4){animation-delay:.15s}
+.enter .card{animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.hero,.grid2{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.dn{grid-template-columns:1fr;justify-items:center}.dn svg{max-width:240px}.dn .legend{flex-direction:row!important}td,th{padding:4px}.prev{display:none}table th:nth-child(2),table td:nth-child(2):not([colspan]){display:none}tfoot td[colspan='2']{display:table-cell}header .top{grid-template-columns:1fr}.row{grid-template-columns:7em minmax(0,1fr) 6.5em}.goal{grid-template-columns:minmax(0,1fr) 6.5em 32px}.goal select{grid-column:1/3}}
+@media print{footer,.tabs,.del,.add,.copyprev{display:none!important}}
+header{position:relative}.howto{position:absolute;top:14px;right:max(5vw,16px);font-size:14px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:color-mix(in srgb,var(--card) 70%,transparent);z-index:2}.howto:hover{background:var(--card)}@media print{.howto{display:none}}
+.ring{width:100%;max-width:240px;justify-self:center}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.6em,1fr));gap:8px}
+.tile{min-height:64px;border-radius:14px;border:1px solid var(--soft);background:#fff;padding:6px 8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;font-size:12px;color:var(--mute);transition:transform .15s,background .2s}
+.tile b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.tile:hover{transform:translateY(-2px)}
+.tile.on{background:var(--check);border-color:var(--check);color:#eef2f4}
+.tile.on b{color:#fff}
+.tile.next{border:2px solid var(--plum)}
+.tile.pick{animation:pulse 1s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 0 6px var(--mist)}}
+.env{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.env .tile{min-height:52px;padding:4px 6px;align-items:center;justify-content:center}
+.env .tile b{font-size:16px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:520px}
+.cal .h{font-size:12px;color:var(--mute);text-align:center}
+.cal button{min-height:48px;padding:0;border-radius:12px;border:1px solid var(--soft);background:#fff;font-variant-numeric:tabular-nums}
+.cal button.on{background:var(--check);border-color:var(--check);color:#fff;font-weight:700}
+.cal button.today{border:2px solid var(--plum)}
+.inl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;margin-bottom:14px}
+.inl label{width:auto;min-width:9em}
+.fund{display:grid;grid-template-columns:minmax(0,1.4fr) 7em 6em 7em 32px;gap:10px;align-items:end;padding:10px 0;border-bottom:1px solid #f0ece8}
+.fund .bar{grid-column:1/-1;display:flex;gap:12px;align-items:center;font-size:13px;color:var(--mute)}
+.fund .bar .tr{flex:1}
+.fund.done .tr span{background:var(--check)}
+@media(max-width:700px){.env{grid-template-columns:repeat(5,minmax(0,1fr))}.fund{grid-template-columns:minmax(0,1fr) 6em 32px}.fund .hide{display:none}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><a class="howto" href="https://planbymee.github.io/savings/guide.html">How to use</a>
+ <div class="wrap"><span class="logo">planbymee</span></div>
+ <div class="wrap top">
+  <div>
+   <h1>Savings <span class="sig">challenges</span></h1>
+   <p class="intro">Four ways to save, one place to watch them add up: the 52-week challenge, 100 envelopes, no-spend days and sinking funds. Tap, tick, done.</p>
+  </div>
+  <div class="set">
+   <label><span class="lab">Your name</span><input id="who" maxlength="20" autocomplete="off"></label>
+   <label><span class="lab">Year</span><select id="year"></select></label>
+   <label><span class="lab">Currency</span><select id="cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+   <label><span class="lab">Savings goal</span><input id="goal" inputmode="decimal" autocomplete="off"></label>
+  </div>
+ </div>
+ <div class="wrap"><nav class="tabs" id="tabs" aria-label="Views">
+  <button data-v="ov" class="on">overview</button><button data-v="wk">52 weeks</button><button data-v="env">100 envelopes</button><button data-v="ns">no-spend</button><button data-v="fd">sinking funds</button>
+ </nav></div>
+</header>
+
+<main class="band" style="padding-top:8px"><div class="wrap" id="view"></div></main>
+
+<footer class="band" style="padding-top:0"><div class="wrap">
+ <button class="solid" id="copy">Copy my data</button>
+ <button id="load">Load data</button>
+ <button id="fresh">Start fresh</button>
+ <button id="demo">Show example</button>
+ <p>Saved on this device only. To move your numbers to another phone or computer: Copy my data, then Load data on the other device. A tool for organising, not financial advice. · planbymee</p>
+</div></footer>
+
+<script>
+const KEY="aibymee-savings-v1";
+const MON=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"];
+const DOW=["mon","tue","wed","thu","fri","sat","sun"];
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const firstMon=y=>{const d=new Date(y,0,1);while(d.getDay()!==1)d.setDate(d.getDate()+1);return iso(d)};
+function demo(){
+  const y=new Date().getFullYear();let s=3;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+  const weeks=Array.from({length:52},(_,i)=>i<25&&i!==8&&i!==16);
+  const env={};const opened=new Set();while(opened.size<42)opened.add(1+Math.floor(r()*100));
+  opened.forEach(n=>{const d=new Date(y,0,4+Math.floor(r()*175));env[n]=iso(d)});
+  const ns={};for(let m=0;m<6;m++){const dim=new Date(y,m+1,0).getDate();for(let d=1;d<=dim;d++)if(r()<.3)ns[m+"-"+d]=1}
+  const F=[["Christmas gifts",600,11],["Summer holiday",1800,7],["Car insurance",720,8],["Birthdays",300,11],["Pet & vet",400,11],["New laptop",1200,10]];
+  return {who:"Sofia",year:y,cur:"€",goal:12000,start:firstMon(y),step:2,order:"up",unit:1,daily:15,nsgoal:100,sample:true,weeks,env,ns,
+   funds:F.map(f=>({name:f[0],target:f[1],due:f[2],v:MON.map((_,m)=>m<6?Math.round(f[1]/(f[2]+1)/5)*5:null)}))};
+}
+function blank(){const y=new Date().getFullYear();return {who:"",year:y,cur:"€",goal:0,start:firstMon(y),step:1,order:"up",unit:1,daily:10,nsgoal:100,sample:false,
+  weeks:Array(52).fill(false),env:{},ns:{},funds:[{name:"Christmas gifts",target:null,due:11,v:Array(12).fill(null)},{name:"Holiday",target:null,due:7,v:Array(12).fill(null)}]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.weeks)S=demo();
+let view="ov",mon=null,nsm=null,picked=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{if(v===""||v==null)return null;const x=parseFloat(String(v).replace(/[^\d.,-]/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."));return isNaN(x)?null:x};
+const fmt=v=>v==null||isNaN(v)?"–":(v<0?"−":"")+S.cur+" "+Math.abs(Math.round(v)).toLocaleString("en-US");
+const short=v=>{const a=Math.abs(v);return a>=1e3?(a/1e3).toFixed(a>=1e4?0:1).replace(/\.0$/,"")+"k":Math.round(a)};
+const dep=n=>(S.order=="down"?53-n:n)*(+S.step||0);
+const wdate=n=>{const d=new Date(S.start+"T12:00");d.setDate(d.getDate()+7*(n-1));return d};
+const dShort=d=>d.getDate()+" "+MON[d.getMonth()];
+const W=()=>{let s=0,t=0;for(let n=1;n<=52;n++){t+=dep(n);if(S.weeks[n-1])s+=dep(n)}return {s,t,done:S.weeks.filter(Boolean).length}};
+const E=()=>{const ks=Object.keys(S.env);return {s:ks.reduce((a,k)=>a+k*(+S.unit||0),0),t:5050*(+S.unit||0),done:ks.length}};
+const NS=()=>{const d=Object.keys(S.ns).length;return {days:d,s:d*(+S.daily||0),t:(+S.nsgoal||0)*(+S.daily||0)}};
+const fsaved=f=>f.v.reduce((a,v)=>a+(+v||0),0);
+const FD=()=>{const fs=S.funds.filter(f=>f.name);return {s:fs.reduce((a,f)=>a+fsaved(f),0),t:fs.reduce((a,f)=>a+(+f.target||0),0),ready:fs.filter(f=>f.target&&fsaved(f)>=f.target).length,n:fs.length}};
+function byMonth(){
+  const c=Array(12).fill(0),f=Array(12).fill(0);
+  for(let n=1;n<=52;n++)if(S.weeks[n-1]){const d=wdate(n);if(d.getFullYear()==S.year)c[d.getMonth()]+=dep(n)}
+  for(const k in S.env){const d=new Date(S.env[k]+"T12:00");if(d.getFullYear()==S.year)c[d.getMonth()]+=k*(+S.unit||0)}
+  for(const k in S.ns)c[+k.split("-")[0]]+=(+S.daily||0);
+  S.funds.forEach(x=>x.v.forEach((v,m)=>f[m]+=(+v||0)));
+  return {c,f};
+}
+function settings(){
+  const y=$("year");y.innerHTML="";const cy=new Date().getFullYear();
+  for(let k=cy-3;k<=cy+3;k++)y.add(new Option(k,k));y.value=S.year;
+  $("who").value=S.who||"";$("cur").value=S.cur;$("goal").value=S.goal?Math.round(S.goal).toLocaleString("en-US"):"";
+}
+$("who").oninput=e=>{S.who=e.target.value;save()};
+$("year").onchange=e=>{S.year=+e.target.value;save();render()};
+$("cur").onchange=e=>{S.cur=e.target.value;save();render()};
+$("goal").onchange=e=>{S.goal=num(e.target.value)||0;save();settings();render()};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;[...$("tabs").children].forEach(x=>x.classList.toggle("on",x===b));render(true)};
+
+function ring(p,label){
+  const R=86,C=2*Math.PI*R,v=Math.max(0,Math.min(1,p||0));
+  return `<svg class="ring" viewBox="0 0 220 220" role="img" aria-label="${label}"><circle cx="110" cy="110" r="${R}" fill="none" stroke="#e6e0d9" stroke-width="18"/><circle cx="110" cy="110" r="${R}" fill="none" stroke="#7a8b93" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 110 110)"/><text x="110" y="108" text-anchor="middle" style="font:400 38px 'Playfair Display',serif;fill:#60524b">${Math.round(v*100)}%</text><text x="110" y="134" text-anchor="middle" font-size="12">${label}</text></svg>`;
+}
+function chartMonths(){
+  const {c,f}=byMonth(),Wd=640,H=240,P={l:42,r:8,t:12,b:28},hi=Math.max(1,...c.map((v,m)=>v+f[m]))*1.1;
+  if(c.every(v=>!v)&&f.every(v=>!v))return `<p class="note">Tick your first week, envelope or no-spend day to see your months fill up.</p>`;
+  const bw=(Wd-P.l-P.r)/12,y=v=>P.t+(hi-v)*(H-P.t-P.b)/hi;let g="";
+  for(let k=0;k<=3;k++){const v=hi*k/3;g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="#efebe6"/><text x="${P.l-8}" y="${y(v)+4}" font-size="11" text-anchor="end">${short(v)}</text>`}
+  MON.forEach((t,m)=>{const x0=P.l+m*bw+bw*.2,w=bw*.6;g+=`<text x="${x0+w/2}" y="${H-8}" font-size="11" text-anchor="middle">${t}</text>`;
+   if(c[m])g+=`<rect x="${x0}" y="${y(c[m])}" width="${w}" height="${H-P.b-y(c[m])}" rx="3" fill="#7a8b93"><title>${t} challenges ${fmt(c[m])}</title></rect>`;
+   if(f[m])g+=`<rect x="${x0}" y="${y(c[m]+f[m])}" width="${w}" height="${y(c[m])-y(c[m]+f[m])}" rx="3" fill="#e3d9ce"><title>${t} funds ${fmt(f[m])}</title></rect>`});
+  return `<svg viewBox="0 0 ${Wd} ${H}" width="100%" role="img" aria-label="Saved each month">${g}</svg><div class="legend"><span><i style="background:#7a8b93"></i>challenges</span><span><i style="background:#e3d9ce"></i>funds</span></div>`;
+}
+function ov(){
+  const w=W(),e=E(),n=NS(),f=FD(),tot=w.s+e.s+n.s+f.s,gp=S.goal?tot/S.goal:null;
+  const rows=[["52 weeks",w.s,w.t,w.done+" of 52 weeks"],["100 envelopes",e.s,e.t,e.done+" of 100 open"],["no-spend days",n.s,n.t,n.days+" days"],["sinking funds",f.s,f.t,f.ready+" of "+f.n+" ready"]];
+  return `${S.sample?'<p class="sample">These are example numbers so you can see it working. Press Start fresh at the bottom to make it yours.</p>':""}
+  <div class="hero"><div><div class="lab">${S.who?esc(S.who)+"'s ":""}savings · ${S.year}</div>
+   <div class="big">${fmt(tot)}</div>
+   <div class="sub">${tot?`saved so far, across <b>${rows.filter(r=>r[1]).length}</b> challenges`:"Start with one challenge: tick a week, open an envelope or log a no-spend day."}</div>
+   ${S.goal?`<span class="chg">${fmt(Math.max(0,S.goal-tot))} to your goal</span>`:""}</div>
+   <div>${S.goal?ring(gp,"of your goal"):`<p class="note">Type a savings goal at the top to see how close you are.</p>`}</div></div>
+  <div class="kpis">${rows.map(r=>`<div class="kpi"><span class="lab">${r[0]}</span><b>${fmt(r[1])}</b><small>${r[3]}</small></div>`).join("")}</div>
+  <div class="grid2">
+   <div class="card"><div class="hd"><h2>saved each month</h2><span class="sig">month by month</span></div><div class="bd">${chartMonths()}</div></div>
+   <div class="card"><div class="hd"><h2>your challenges</h2><span class="sig">side by side</span></div><div class="bd rows">
+    ${rows.map(r=>`<div class="row"><span>${r[0]}</span><div class="tr"><span data-w="${r[2]?Math.round(Math.min(1,r[1]/r[2])*100):0}"></span></div><span class="num">${r[2]?Math.round(Math.min(1,r[1]/r[2])*100)+"%":"–"}</span></div>`).join("")}
+    <p class="note">Skip the challenges you don't do: they simply stay at zero.</p></div></div>
+  </div>`;
+}
+function wk(){
+  const w=W(),nx=S.weeks.indexOf(false);
+  return `<div class="inl"><label><span class="lab">one step</span><input id="step" inputmode="decimal" value="${S.step??""}"></label>
+   <label><span class="lab">order</span><select id="order"><option value="up" ${S.order=="up"?"selected":""}>low to high</option><option value="down" ${S.order=="down"?"selected":""}>high to low</option></select></label>
+   <label><span class="lab">first deposit</span><input id="start" type="date" value="${S.start}"></label></div>
+  <div class="kpis" style="margin-bottom:18px">
+   <div class="kpi"><span class="lab">saved</span><b>${fmt(w.s)}</b><small>of ${fmt(w.t)}</small></div>
+   <div class="kpi"><span class="lab">weeks done</span><b>${w.done}</b><small>of 52</small></div>
+   <div class="kpi"><span class="lab">next deposit</span><b>${nx<0?"done!":fmt(dep(nx+1))}</b><small>${nx<0?"all 52 weeks":"week "+(nx+1)+" · "+dShort(wdate(nx+1))}</small></div>
+   <div class="kpi"><span class="lab">to go</span><b>${fmt(w.t-w.s)}</b><small>${Math.round(w.t?w.s/w.t*100:0)}% done</small></div></div>
+  <div class="card"><div class="hd"><h2>52 weeks</h2><span class="sig">tap when it's saved</span></div><div class="bd"><div class="tiles">
+   ${S.weeks.map((on,i)=>`<button class="tile ${on?"on":""} ${i==nx?"next":""}" data-w="${i}" aria-pressed="${on}"><span>week ${i+1} · ${dShort(wdate(i+1))}</span><b>${fmt(dep(i+1))}</b></button>`).join("")}
+  </div><p class="note">Missed a week? Leave it open: the framed tile is always the first one still to do.</p></div></div>`;
+}
+function env(){
+  const e=E(),left=[];for(let n=1;n<=100;n++)if(!S.env[n])left.push(n);
+  return `<div class="inl"><label><span class="lab">envelope value</span><input id="unit" inputmode="decimal" value="${S.unit??""}"></label>
+   <button class="solid" id="pick" ${left.length?"":"disabled"}>Pick one for me</button></div>
+  <div class="kpis" style="margin-bottom:18px">
+   <div class="kpi"><span class="lab">saved</span><b>${fmt(e.s)}</b><small>of ${fmt(e.t)}</small></div>
+   <div class="kpi"><span class="lab">opened</span><b>${e.done}</b><small>${100-e.done} left</small></div>
+   <div class="kpi"><span class="lab">smallest left</span><b>${left.length?fmt(left[0]*S.unit):"–"}</b><small>${left.length?"envelope "+left[0]:"all open!"}</small></div>
+   <div class="kpi"><span class="lab">biggest left</span><b>${left.length?fmt(left[left.length-1]*S.unit):"–"}</b><small>${left.length?"envelope "+left[left.length-1]:"all open!"}</small></div></div>
+  <div class="card"><div class="hd"><h2>100 envelopes</h2><span class="sig">open one, save it</span></div><div class="bd"><div class="tiles env">
+   ${Array.from({length:100},(_,i)=>i+1).map(n=>`<button class="tile ${S.env[n]?"on":""} ${picked==n?"pick next":""}" data-e="${n}" aria-pressed="${!!S.env[n]}" title="${S.env[n]?"opened "+S.env[n]:fmt(n*S.unit)}"><b>${n}</b></button>`).join("")}
+  </div><p class="note">Tap an envelope when you've put its amount aside: today's date is saved with it. Tap again to close it.</p></div></div>`;
+}
+function ns(){
+  if(nsm==null){const ks=Object.keys(S.ns).map(k=>+k.split("-")[0]);nsm=ks.length?Math.max(...ks):(new Date().getFullYear()==S.year?new Date().getMonth():0)}
+  const m=nsm,dim=new Date(S.year,m+1,0).getDate(),off=(new Date(S.year,m,1).getDay()+6)%7,n=NS();
+  const cnt=k=>Object.keys(S.ns).filter(x=>+x.split("-")[0]==k).length,tm=cnt(m);
+  let best=-1,bv=0;for(let k=0;k<12;k++)if(cnt(k)>bv){bv=cnt(k);best=k}
+  const today=new Date();let cells=DOW.map(d=>`<div class="h">${d}</div>`).join("")+"<div></div>".repeat(off);
+  for(let d=1;d<=dim;d++){const k=m+"-"+d,t=today.getFullYear()==S.year&&today.getMonth()==m&&today.getDate()==d;cells+=`<button class="${S.ns[k]?"on":""} ${t?"today":""}" data-d="${d}" aria-pressed="${!!S.ns[k]}">${d}</button>`}
+  return `<div class="inl"><label><span class="lab">a no-spend day saves</span><input id="daily" inputmode="decimal" value="${S.daily??""}"></label>
+   <label><span class="lab">goal (days)</span><input id="nsgoal" inputmode="numeric" value="${S.nsgoal??""}"></label></div>
+  <div class="kpis" style="margin-bottom:18px">
+   <div class="kpi"><span class="lab">no-spend days</span><b>${n.days}</b><small>${S.nsgoal?"goal "+S.nsgoal+" days":"set a goal"}</small></div>
+   <div class="kpi"><span class="lab">saved</span><b>${fmt(n.s)}</b><small>at ${fmt(S.daily)} a day</small></div>
+   <div class="kpi"><span class="lab">in ${MON[m]}</span><b>${tm}</b><small>${fmt(tm*S.daily)}</small></div>
+   <div class="kpi"><span class="lab">best month</span><b>${bv}</b><small>${best<0?"–":MON[best]}</small></div></div>
+  <div class="months" id="months">${MON.map((t,k)=>`<button data-nm="${k}" class="${k==m?"on":""} ${cnt(k)?"has":""}">${t}</button>`).join("")}</div>
+  <div class="card"><div class="hd"><h2>${MON[m]} ${S.year}</h2><span class="sig">nothing bought today</span></div><div class="bd"><div class="cal">${cells}</div>
+  <p class="note">Tap a day when you bought nothing but the essentials. Tap again to undo.</p></div></div>`;
+}
+function fd(){
+  if(mon==null){let L=-1;S.funds.forEach(x=>x.v.forEach((v,m)=>{if(v!=null&&m>L)L=m}));mon=L>=0?L:(new Date().getFullYear()==S.year?new Date().getMonth():0)}
+  const m=mon,f=FD();
+  const rows=S.funds.map((x,i)=>{const sv=fsaved(x),p=x.target?Math.min(1,sv/x.target):0,pm=x.target&&x.due!=null?x.target/(+x.due+1):null;
+   return `<div class="fund ${p>=1?"done":""}"><label><span class="lab">fund</span><input value="${esc(x.name)}" data-f="${i}" data-k="name"></label>
+    <label class="hide"><span class="lab">target</span><input class="n" style="text-align:right" inputmode="decimal" value="${x.target?Math.round(x.target).toLocaleString("en-US"):""}" data-f="${i}" data-k="target"></label>
+    <label class="hide"><span class="lab">due</span><select data-f="${i}" data-k="due">${MON.map((t,k)=>`<option value="${k}" ${k==x.due?"selected":""}>${t}</option>`).join("")}</select></label>
+    <label><span class="lab">${MON[m]}</span><input class="n" style="text-align:right" inputmode="decimal" value="${x.v[m]!=null?Math.round(x.v[m]).toLocaleString("en-US"):""}" data-f="${i}" data-k="v"></label>
+    <button class="del" data-fdel="${i}" aria-label="Remove fund">×</button>
+    <div class="bar"><div class="tr"><span data-w="${Math.round(p*100)}"></span></div><span class="num">${fmt(sv)}${x.target?" of "+fmt(x.target):""}${pm?" · "+fmt(pm)+"/month":""}${p>=1?" ✓":""}</span></div></div>`}).join("");
+  return `<div class="kpis" style="margin-bottom:18px">
+   <div class="kpi"><span class="lab">saved in funds</span><b>${fmt(f.s)}</b><small>of ${fmt(f.t)}</small></div>
+   <div class="kpi"><span class="lab">progress</span><b>${f.t?Math.round(Math.min(1,f.s/f.t)*100)+"%":"–"}</b><small>${fmt(Math.max(0,f.t-f.s))} to go</small></div>
+   <div class="kpi"><span class="lab">in ${MON[m]}</span><b>${fmt(S.funds.reduce((a,x)=>a+(+x.v[m]||0),0))}</b><small>put aside</small></div>
+   <div class="kpi"><span class="lab">funds ready</span><b>${f.ready}</b><small>of ${f.n}</small></div></div>
+  <div class="months" id="months">${MON.map((t,k)=>`<button data-fm="${k}" class="${k==m?"on":""} ${S.funds.some(x=>x.v[k]!=null)?"has":""}">${t}</button>`).join("")}</div>
+  <div class="card"><div class="hd"><h2>sinking funds</h2><span class="sig">ready when you are</span></div><div class="bd">${rows}
+   <button class="add" id="addf">+ add a fund</button><p class="note">Pick a month, then type what you put aside for each fund. The per-month amount gets you to the target by the due month.</p></div></div>`;
+}
+function bars(){requestAnimationFrame(()=>document.querySelectorAll("[data-w]").forEach(s=>{if(s.tagName=="SPAN")s.style.width=s.dataset.w+"%"}))}
+function render(anim){
+  const v=$("view");v.innerHTML=view=="ov"?ov():view=="wk"?wk():view=="env"?env():view=="ns"?ns():fd();
+  if(anim){v.classList.remove("enter");void v.offsetWidth;v.classList.add("enter")}
+  bars();
+}
+const touch=()=>{S.sample=false;save()};
+$("view").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+  if(d.w!=null&&t.classList.contains("tile")){S.weeks[+d.w]=!S.weeks[+d.w];touch();render()}
+  else if(d.e!=null){const n=+d.e;if(S.env[n])delete S.env[n];else S.env[n]=iso(new Date());picked=null;touch();render()}
+  else if(t.id=="pick"){const left=[];for(let n=1;n<=100;n++)if(!S.env[n])left.push(n);picked=left[Math.floor(Math.random()*left.length)];render();
+    setTimeout(()=>{if(picked&&confirm("Envelope "+picked+": put "+fmt(picked*S.unit)+" aside, then press OK to open it.")){S.env[picked]=iso(new Date());touch()}picked=null;render()},350)}
+  else if(d.d!=null){const k=nsm+"-"+d.d;if(S.ns[k])delete S.ns[k];else S.ns[k]=1;touch();render()}
+  else if(d.nm!=null){nsm=+d.nm;render()}
+  else if(d.fm!=null){mon=+d.fm;render()}
+  else if(t.id=="addf"){S.funds.push({name:"",target:null,due:11,v:Array(12).fill(null)});save();render();const ins=$("view").querySelectorAll('input[data-k="name"]');ins[ins.length-1].focus()}
+  else if(d.fdel!=null){if(confirm("Remove this fund?")){S.funds.splice(+d.fdel,1);save();render()}}
+});
+$("view").addEventListener("change",e=>{
+  const t=e.target,d=t.dataset;
+  if(t.id=="step"){S.step=num(t.value)||0;save();render()}
+  else if(t.id=="order"){S.order=t.value;save();render()}
+  else if(t.id=="start"){if(t.value){S.start=t.value;save();render()}}
+  else if(t.id=="unit"){S.unit=num(t.value)||0;save();render()}
+  else if(t.id=="daily"){S.daily=num(t.value)||0;save();render()}
+  else if(t.id=="nsgoal"){S.nsgoal=num(t.value)||0;save();render()}
+  else if(d.f!=null){const x=S.funds[+d.f];if(d.k=="name")x.name=t.value;else if(d.k=="due")x.due=+t.value;else if(d.k=="target")x.target=num(t.value);else{x.v[mon]=num(t.value);S.sample=false}save();render()}
+});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1800)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!o.weeks)throw 0;S=o;save();settings();render(true)}catch(e){alert("That doesn't look like Savings Challenges data. Copy it again and paste the whole text.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own numbers?")){S=blank();mon=nsm=null;save();settings();render(true)}};
+$("demo").onclick=()=>{if(confirm("Replace your numbers with the example?")){S=demo();mon=nsm=null;save();settings();render(true)}};
+settings();render(true);
+</script>
+</body>
+</html>

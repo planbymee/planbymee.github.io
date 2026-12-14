@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleep Tracker · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.nw-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.nw-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.nw-panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 18px}
+.nw-win{position:relative;border:10px solid #e6e0d9;border-radius:120px 120px 18px 18px;box-shadow:inset 0 0 0 2px #c9b9a8,0 10px 24px rgba(79,67,61,.12);overflow:hidden;background:linear-gradient(180deg,#5c6d76 0%,#7a8b93 45%,#a9b6bd 100%)}
+.nw-win svg{display:block;width:100%;height:auto}
+.nw-sill{height:14px;margin:0 -6px;background:#d8cdbf;border-radius:0 0 8px 8px;box-shadow:0 5px 0 #c9b9a8}
+.nw-night{display:flex;align-items:center;gap:10px;margin:12px 0}.nw-night button{min-height:34px;border-radius:99px;padding:0 12px;font-size:12px}
+.nw-night b{flex:1;text-align:center;font:400 21px "Playfair Display",serif;color:#60524b}
+.nw-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nw-in label{display:block}.nw-in input{width:100%;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:400 18px "Playfair Display",serif;color:#60524b;background:#fdfcfb}
+.nw-hrs{text-align:center;margin:10px 0 2px;font-size:12.5px;color:#8f8a85}.nw-hrs b{font:400 34px "Playfair Display",serif;color:#60524b}
+.nw-rest{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap}.nw-rest button{min-height:30px;border-radius:99px;padding:0 11px;font-size:12px}.nw-rest button.on{background:#7a8b93;color:#fff;border-color:#7a8b93}
+.nw-note{width:100%;min-height:50px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:13.5px;color:#60524b;resize:vertical;background:#fdfcfb}
+.nw-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:6px}
+.nw-w{cursor:pointer;text-align:center;font-size:10.5px;color:#8f8a85}
+.nw-pane{position:relative;height:70px;border:3px solid #e6e0d9;border-radius:30px 30px 6px 6px;background:#eef2f4;overflow:hidden}
+.nw-pane i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#5c6d76,#a9b6bd)}
+.nw-pane s{position:absolute;top:6px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#f7f5f4;opacity:.9}
+.nw-w.sel .nw-pane{border-color:#60524b}.nw-w b{display:block;font:400 13px "Playfair Display",serif;color:#60524b}
+.nw-bars{display:flex;align-items:flex-end;gap:5px;height:100px;border-bottom:1px solid var(--line);margin:10px 0 22px;position:relative}
+.nw-bars div{flex:1;background:#e3d9ce;border-radius:6px 6px 0 0;position:relative;min-height:2px}.nw-bars div.now{background:#7a8b93}.nw-bars span{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:9px;color:#8f8a85;white-space:nowrap}
+.nw-bars .nw-tgt{position:absolute;left:0;right:0;flex:none;height:0;min-height:0;background:none;border-radius:0;border-top:1px dashed #8e9ba2;font-size:9px;color:#8e9ba2;text-align:right;line-height:1;padding-top:2px}
+.nw-pat div.r{display:grid;grid-template-columns:44px minmax(0,1fr) 40px 52px 52px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8;font-size:12.5px}
+.nw-pat i{display:block;height:8px;border-radius:99px;background:#efe7de;overflow:hidden}.nw-pat i u{display:block;height:100%;background:#a9b6bd}
+.nw-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.nw-stats div{background:#f7f5f4;border-radius:16px;padding:10px 12px}.nw-stats b{display:block;font:400 21px "Playfair Display",serif;color:#60524b}.nw-stats span{font-size:11px;color:#8f8a85}
+.nw-rep{display:none}
+.nw-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 12px;align-items:center}.nw-set input{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:34px;width:100%;font:inherit;font-size:14px}
+.nw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--plum);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}.nw-toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.nw-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.nw-set{grid-template-columns:1fr}.nw-pane{height:54px}.nw-stats b{font-size:17px}.nw-win{border-width:7px}}
+@media print{html,body{background:#fff!important}body *{visibility:hidden!important}.nw-toast{display:none!important}.nw-rep{display:block!important;position:absolute;left:0;top:0;width:100%;padding-right:34px;box-sizing:border-box}.nw-rep,.nw-rep *{visibility:visible!important}
+ .nw-rep{font:10.5px Lato,sans-serif;color:#60524b}.nw-rep h2{font:400 26px "Playfair Display",serif;margin:0;border-top:2px solid #60524b;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.nw-rep h2 span{font:400 28px "Mrs Saint Delafield",cursive;color:#8e9ba2}
+ .nw-rep table{width:100%;border-collapse:collapse;margin-top:10px}.nw-rep td,.nw-rep th{border-bottom:1px solid #e6e0d9;padding:3px 6px;text-align:center;height:16px}.nw-rep td:first-child,.nw-rep th:first-child{text-align:left}.nw-rep td:last-child{text-align:left;width:34%}
+ .nw-rep .ft{margin-top:12px;font-size:9.5px;color:#8f8a85;font-style:italic;border-bottom:2px solid #60524b;padding-bottom:10px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/sleep-tracker/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="nw-top"><div><h1 style="margin:0">The night <span class="sig">window</span></h1><span class="lab" id="biz">when you went to bed, when you woke up</span></div>
+  <button id="print" style="min-height:40px;border-radius:12px;padding:0 16px;background:var(--plum);color:#fff;border-color:var(--plum)">Print this month</button></div>
+ <div class="nw-grid">
+  <div class="nw-panel">
+   <div class="nw-win"><svg id="sky" viewBox="0 0 600 300" role="img" aria-label="night sky"></svg></div><div class="nw-sill"></div>
+   <div class="nw-night"><button id="nprev">‹</button><b id="nlab"></b><button id="nnext">›</button></div>
+   <div class="nw-in"><label><span class="lab">bedtime</span><input type="time" id="bed"></label><label><span class="lab">wake time</span><input type="time" id="wake"></label></div>
+   <div class="nw-hrs" id="hrs"></div>
+   <span class="lab">how rested you felt (optional, only for you)</span><div class="nw-rest" id="rest"></div>
+   <textarea class="nw-note" id="note" maxlength="160" placeholder="a short note"></textarea>
+   <div class="sec" style="margin-top:14px"><h2 style="font-size:20px">This <span class="sig">week</span></h2><span class="lab" id="wlab"></span></div>
+   <div class="nw-week" id="week"></div>
+  </div>
+  <div style="display:grid;gap:16px">
+   <div class="nw-panel"><div class="sec"><h2>Twelve <span class="sig">weeks</span></h2><span class="lab">average hours</span></div><div class="nw-bars" id="bars"></div>
+    <div class="nw-stats" id="stats"></div></div>
+   <div class="nw-panel nw-pat"><div class="sec"><h2>Your <span class="sig">pattern</span></h2><span class="lab">hours · bed · wake</span></div><div id="pat"></div></div>
+  </div>
+ </div>
+ <p class="foot" style="margin-top:14px">A simple log of your nights. It's not medical advice: for concerns about sleep or health, talk to a professional. The example person is invented.</p>
+</div>
+<div class="nw-rep" id="rep"></div>
+<div class="nw-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="shs"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="nw-set"><span class="lab">Your name</span><input id="s-n" maxlength="40">
+  <span class="lab">Your target hours (optional, your own number)</span><input id="s-t" type="number" min="0" max="16" step="0.25">
+  <span class="lab">Five words for how rested you felt, 1 to 5, separated by commas</span><input id="s-w" maxlength="120"></div>
+ <p class="foot">Missed nights are fine: they simply stay empty.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-sleep-tracker";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};const mon=d=>add(d,-((d.getDay()+6)%7));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DN=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const fd=d=>d.getDate()+" "+MON[d.getMonth()];
+const mins=t=>{if(!t)return null;const [h,m]=t.split(":").map(Number);return h*60+m};
+const hm=m=>{m=((Math.round(m)%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const hours=e=>e&&e.b&&e.w?(((mins(e.w)-mins(e.b))%1440+1440)%1440)/60:null;
+const bkey=e=>{const b=mins(e.b);return (b+720)%1440};
+function demo(){const n={};let s=113;const r=()=>{s=(s*9301+49297)%233280;return s/233280};const g=()=>(r()+r()+r()-1.5)*1.4;
+ for(let i=120;i>=1;i--){const d=add(today(),-i),wd=(d.getDay()+6)%7;if(r()<.05)continue;const late=wd==4||wd==5;
+  const b=23*60+10+(late?55:0)+Math.round(g()*28),w=(late?8*60+40:6*60+55)+Math.round(g()*18);const h=((w-b)%1440+1440)%1440/60;
+  n[iso(d)]={b:hm(b),w:hm(w),r:r()<.85?Math.max(1,Math.min(5,Math.round(1+(h-5.6)*1.1+g()*.6))):0,n:r()<.08?["late film","long walk in the day","noisy street","early train","read in bed"][Math.floor(r()*5)]:""}}
+ return {name:"Theo",target:7.5,words:["tired","a bit tired","okay","rested","very rested"],nights:n}}
+function blank(){return {name:"",target:0,words:["tired","a bit tired","okay","rested","very rested"],nights:{}}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.nights||!Array.isArray(S.words))S=demo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let NIGHT=add(today(),-1);
+const get=k=>S.nights[k]||null;
+function edit(f){const k=iso(NIGHT),o=S.nights[k]||{b:"",w:"",r:0,n:""};f(o);if(!o.b&&!o.w&&!o.r&&!o.n)delete S.nights[k];else S.nights[k]=o}
+function sky(){const e=get(iso(NIGHT));let h='<defs><radialGradient id="nwm" cx="40%" cy="40%"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f0e9de"/></radialGradient></defs>';
+ let s=7+NIGHT.getDate();const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+ for(let i=0;i<46;i++)h+=`<circle cx="${(r()*600).toFixed(0)}" cy="${(r()*210).toFixed(0)}" r="${(r()*1.6+.4).toFixed(1)}" fill="#f7f5f4" opacity="${(.35+r()*.6).toFixed(2)}"/>`;
+ h+='<path d="M0 262 Q 80 238 160 252 T 330 246 T 480 254 T 600 244 L600 300 L0 300Z" fill="#60524b" opacity=".55"/><path d="M0 280 Q 120 262 260 274 T 600 268 L600 300 L0 300Z" fill="#4f433d" opacity=".55"/>';
+ h+='<path d="M40 250 A 260 200 0 0 1 560 250" fill="none" stroke="#e6e0d9" stroke-width="1.5" stroke-dasharray="3 6" opacity=".7"/>';
+ const lab=(x,t,a)=>`<text x="${x}" y="292" font-family="Lato" font-size="13" fill="#f7f5f4" text-anchor="${a}">${t}</text>`;
+ if(e&&e.b&&e.w){const t0=bkey(e)-360,t1=(bkey({b:e.w}))-360;const ang=m=>Math.PI*(1-Math.max(0,Math.min(1,m/720)));
+  const P=m=>[300+260*Math.cos(ang(m)),250-200*Math.sin(ang(m))],[x0,y0]=P(t0),[x1,y1]=P(t1),[xm,ym]=P((t0+t1)/2);
+  h+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A 260 200 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="#f7f5f4" stroke-width="3" opacity=".85"/>`;
+  h+=`<circle cx="${x0.toFixed(1)}" cy="${y0.toFixed(1)}" r="5" fill="#e3d9ce"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="5" fill="#e3d9ce"/>`;
+  h+=`<g><circle cx="${xm.toFixed(1)}" cy="${ym.toFixed(1)}" r="26" fill="url(#nwm)"/><circle cx="${(xm+11).toFixed(1)}" cy="${(ym-8).toFixed(1)}" r="23" fill="#6b7c85" opacity=".9"/></g>`;
+  const tl=(x,y,t)=>`<text x="${Math.max(36,Math.min(564,x)).toFixed(0)}" y="${(y-14).toFixed(0)}" font-family="Lato" font-size="14" font-weight="700" fill="#f7f5f4" text-anchor="middle">${t}</text>`;h+=tl(x0,y0,e.b)+tl(x1,y1,e.w)}
+ else h+=`<text x="300" y="150" font-family="Playfair Display" font-size="22" fill="#f7f5f4" text-anchor="middle" opacity=".9">add a bedtime and a wake time</text>`;
+ h+=lab(40,"6 pm","start")+lab(300,"midnight","middle")+lab(560,"6 am","end");$("sky").innerHTML=h}
+function form(){const k=iso(NIGHT),e=get(k);$("nlab").textContent=(k==iso(add(today(),-1))?"Last night · ":"")+DN[(NIGHT.getDay()+6)%7]+" "+fd(NIGHT);
+ ["bed","wake"].forEach((id,i)=>{const el=$(id);if(document.activeElement!==el)el.value=e?(i?e.w:e.b)||"":"";el.onchange=()=>{edit(o=>{o[i?"w":"b"]=el.value});render(true)}});
+ const h=hours(e);$("hrs").innerHTML=h!=null?`<b>${h.toFixed(1)}</b> hours`+(S.target?` · ${h>=S.target?"at":"under"} your ${S.target} h`:""):"hours appear here";
+ $("rest").innerHTML=S.words.map((w,i)=>`<button class="${e&&e.r==i+1?"on":""}" data-r="${i+1}">${i+1} ${esc(w)}</button>`).join("");
+ $("rest").querySelectorAll("button").forEach(b=>b.onclick=()=>{edit(o=>{o.r=o.r==+b.dataset.r?0:+b.dataset.r});render(true)});
+ const n=$("note");if(document.activeElement!==n)n.value=e?e.n||"":"";n.oninput=()=>{edit(o=>{o.n=n.value});save()}}
+function week(){const M=mon(NIGHT);$("wlab").textContent=fd(M)+" – "+fd(add(M,6));const T=S.target||10;
+ $("week").innerHTML=DN.map((d,i)=>{const day=add(M,i),e=get(iso(day)),h=hours(e);return `<div class="nw-w${iso(day)==iso(NIGHT)?" sel":""}" data-k="${iso(day)}"><div class="nw-pane">${h!=null?`<i style="height:${Math.min(100,h/Math.max(T,h,10)*100)}%"></i><s></s>`:""}</div>${d}<b>${h!=null?h.toFixed(1):"·"}</b></div>`}).join("");
+ $("week").querySelectorAll(".nw-w").forEach(w=>w.onclick=()=>{NIGHT=new Date(w.dataset.k+"T12:00");render(false)})}
+function stats(){const M=mon(today()),W=[];for(let i=11;i>=0;i--){const s=add(M,-7*i),v=[];for(let j=0;j<7;j++){const h=hours(get(iso(add(s,j))));if(h!=null)v.push(h)}W.push({s,a:v.length?v.reduce((a,b)=>a+b,0)/v.length:0})}
+ const mx=Math.max(10,S.target||0,...W.map(x=>x.a));$("bars").innerHTML=W.map((x,i)=>`<div class="${i==11?"now":""}" style="height:${x.a/mx*100}%" title="${x.a.toFixed(1)}"><span>${i%3==0||i==11?fd(x.s):""}</span></div>`).join("")+(S.target?`<div class="nw-tgt" style="bottom:${S.target/mx*100}%">your ${S.target} h</div>`:"");
+ const E=Object.values(S.nights).filter(e=>hours(e)!=null),H=E.map(hours),av=H.length?(H.reduce((a,b)=>a+b,0)/H.length).toFixed(1):"·";
+ const bk=E.map(bkey),ab=bk.length?hm(bk.reduce((a,b)=>a+b,0)/bk.length-720):"·",aw=E.length?hm(E.map(e=>mins(e.w)).reduce((a,b)=>a+b,0)/E.length):"·";
+ $("stats").innerHTML=`<div><b>${av}</b><span>average hours</span></div><div><b>${ab}</b><span>average bedtime</span></div><div><b>${aw}</b><span>average wake</span></div>`;
+ $("pat").innerHTML=DN.map((d,i)=>{const v=Object.entries(S.nights).filter(([k,e])=>(new Date(k+"T12:00").getDay()+6)%7==i&&hours(e)!=null).map(([k,e])=>e);
+  if(!v.length)return `<div class="r"><span>${d}</span><i></i><span>·</span><span>·</span><span>·</span></div>`;const a=v.map(hours).reduce((x,y)=>x+y,0)/v.length;
+  return `<div class="r"><span>${d}</span><i><u style="width:${Math.min(100,a/12*100)}%"></u></i><span>${a.toFixed(1)}</span><span>${hm(v.map(bkey).reduce((x,y)=>x+y,0)/v.length-720)}</span><span>${hm(v.map(e=>mins(e.w)).reduce((x,y)=>x+y,0)/v.length)}</span></div>`}).join("")}
+function report(){const y=NIGHT.getFullYear(),m=NIGHT.getMonth(),len=new Date(y,m+1,0).getDate();let h=`<h2>My nights · ${MON[m]} ${y} <span>${esc(S.name||"sleep log")}</span></h2><table><tr><th>night of</th><th>bedtime</th><th>wake</th><th>hours</th><th>rested 1–5</th><th>note</th></tr>`;
+ for(let d=1;d<=len;d++){const dt=new Date(y,m,d,12),e=get(iso(dt)),hh=hours(e);h+=`<tr><td>${DN[(dt.getDay()+6)%7]} ${d}</td><td>${e&&e.b||""}</td><td>${e&&e.w||""}</td><td>${hh!=null?hh.toFixed(1):""}</td><td>${e&&e.r||""}</td><td>${esc(e&&e.n||"")}</td></tr>`}
+ h+=`</table><p class="ft">A simple log of your nights, not medical advice.</p>`;$("rep").innerHTML=h}
+function render(sv=true){if(sv)save();$("biz").textContent=(S.name?S.name+" · ":"")+"when you went to bed, when you woke up";sky();form();week();stats();report()}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1500)}
+$("nprev").onclick=()=>{NIGHT=add(NIGHT,-1);render(false)};$("nnext").onclick=()=>{if(iso(NIGHT)<iso(today())){NIGHT=add(NIGHT,1);render(false)}};
+$("print").onclick=()=>{report();window.print()};
+$("openset").onclick=()=>{$("s-n").value=S.name||"";$("s-t").value=S.target||"";$("s-w").value=S.words.join(", ");$("shs").classList.add("on")};
+function close(){S.name=$("s-n").value.trim();const t=parseFloat($("s-t").value);S.target=t>0&&t<=16?t:0;const w=$("s-w").value.split(",").map(x=>x.trim()).filter(Boolean);if(w.length==5)S.words=w;$("shs").classList.remove("on");render(true)}
+$("s-x").onclick=close;$("shs").onclick=e=>{if(e.target.id=="shs")close()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!o.nights)throw 0;S=Object.assign(blank(),o);$("shs").classList.remove("on");render(true)}catch(e){alert("That doesn't look like your sleep data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own log?")){S=blank();NIGHT=add(today(),-1);$("shs").classList.remove("on");render(true)}};
+$("demo").onclick=()=>{S=demo();NIGHT=add(today(),-1);$("shs").classList.remove("on");render(true)};
+render(true);
+</script>
+</body></html>

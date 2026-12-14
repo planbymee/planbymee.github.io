@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitness Tracker · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.tk-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tk-stage{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.tk-field{position:relative;background:#dde4e8;border-radius:28px;padding:16px;box-shadow:0 18px 34px rgba(79,67,61,.2)}
+.tk-field svg{display:block;width:100%;height:auto}
+.tk-in{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#60524b;pointer-events:none}
+.tk-in small{display:block;font:700 10px Lato,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8e9ba2}
+.tk-in b{display:block;font:400 40px "Playfair Display",serif;line-height:1}.tk-in span{font:400 22px "Mrs Saint Delafield",cursive;color:#8e9ba2;white-space:nowrap}
+.tk-nav{position:absolute;top:22px;left:26px;right:26px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.tk-nav button{pointer-events:auto;min-height:32px;border-radius:99px;padding:0 12px;font-size:12px;background:rgba(247,245,244,.92)}
+.tk-nav span{font:700 11px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#60524b;background:rgba(247,245,244,.85);padding:4px 10px;border-radius:99px}
+.tk-leg{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:#60524b}.tk-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-2px}
+.tk-runner{transition:transform .9s cubic-bezier(.3,.8,.3,1)}
+.tk-panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 18px}
+.tk-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.tk-form label{display:block}.tk-form .w2{grid-column:1/-1}
+.tk-form input,.tk-form select{width:100%;min-height:38px;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:14px;color:#60524b}
+.tk-eff{display:flex;gap:6px;margin-top:4px}.tk-eff button{flex:1;min-height:34px;border-radius:10px;padding:0;font-size:13px}.tk-eff button.on{background:#60524b;color:#fff;border-color:#60524b}
+.tk-go{grid-column:1/-1;min-height:42px;border-radius:12px;background:var(--plum);color:#fff;border-color:var(--plum)}
+.tk-plan{display:flex;gap:8px;align-items:center;font-size:12px;color:#8f8a85;grid-column:1/-1}
+.tk-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:16px 0}
+.tk-day{background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;min-height:110px}
+.tk-day.today{border-color:#8e9ba2;box-shadow:inset 0 0 0 1px #8e9ba2}
+.tk-day h4{margin:0 0 6px;font:700 9.5px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8e9ba2;display:flex;justify-content:space-between}
+.tk-chip{display:flex;align-items:center;gap:5px;border-radius:9px;padding:5px 7px;margin:4px 0;font-size:11.5px;color:#60524b;background:var(--c);cursor:pointer}
+.tk-chip.plan{background:transparent;border:1.5px dashed var(--c2,#a9b6bd);color:#8f8a85}.tk-chip b{font:400 13px "Playfair Display",serif;margin-left:auto}
+.tk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tk-stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px}.tk-stat small{display:block;font:700 9.5px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f8a85}
+.tk-stat b{font:400 26px "Playfair Display",serif;color:#60524b}.tk-stat.a{background:#dde4e8;border-color:#dde4e8}.tk-stat em{display:block;font-style:normal;font-size:11px;color:#8e9ba2}
+.tk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.tk-goal{padding:10px 0;border-bottom:1px solid #f0ece8}
+.tk-goal .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px}.tk-goal small{color:var(--mute);font-size:11px}
+.tk-lane{position:relative;height:16px;border-radius:99px;background:#e6e0d9;margin-top:6px;overflow:hidden;background-image:repeating-linear-gradient(90deg,transparent 0 24px,rgba(255,255,255,.7) 24px 26px)}
+.tk-lane i{position:absolute;inset:0 auto 0 0;background:#7a8b93;border-radius:99px;transition:width .8s}
+.tk-lane.won i{background:#60524b}.tk-flag{position:absolute;right:4px;top:-1px;font-size:12px}
+.tk-goal .x{min-height:24px;width:24px;padding:0;border-radius:7px;font-size:11px;margin-left:6px}
+.tk-gf{display:grid;grid-template-columns:minmax(0,1fr) 100px 92px 70px;gap:6px;margin-top:10px}.tk-gf input,.tk-gf select{min-height:34px;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:12.5px;width:100%}
+.tk-gf .d{grid-column:span 2}.tk-gf button{min-height:34px;border-radius:10px;background:var(--plum);color:#fff;border-color:var(--plum)}
+.tk-log div.r{display:grid;grid-template-columns:88px minmax(0,1fr) 56px 56px 26px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:12.5px}
+.tk-log .p{color:#8f8a85;font-style:italic}.tk-log .x{min-height:24px;width:24px;padding:0;border-radius:7px;font-size:11px}
+.tk-best{width:100%;border-collapse:collapse;font-size:12.5px}.tk-best th{font:700 9.5px Lato,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8f8a85;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}.tk-best th:first-child,.tk-best td:first-child{text-align:left}
+.tk-best td{padding:7px 4px;border-bottom:1px solid #f0ece8;text-align:right}.tk-best td:first-child i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.tk-rep{display:none}
+.tk-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 12px;align-items:center}.tk-set input,.tk-set textarea,.tk-set select{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:34px;width:100%;font:inherit;font-size:14px}.tk-set textarea{min-height:80px;resize:vertical;font-size:12.5px;line-height:1.5}
+.tk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--plum);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}.tk-toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.tk-stage,.tk-grid{grid-template-columns:1fr}.tk-days{grid-template-columns:repeat(4,minmax(0,1fr))}.tk-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tk-field{padding:10px;border-radius:22px}.tk-in b{font-size:24px}.tk-in span{font-size:15px}.tk-in small{font-size:8px;letter-spacing:.1em}.tk-in small:last-child{display:none}.tk-days{grid-template-columns:1fr 1fr}.tk-gf{grid-template-columns:1fr 1fr}.tk-set{grid-template-columns:1fr}.tk-log div.r{grid-template-columns:70px minmax(0,1fr) 46px 26px}.tk-log .dist{display:none}.tk-nav{top:14px;left:16px;right:16px}}
+@media print{html,body{background:#fff!important}body *{visibility:hidden!important}.tk-toast{display:none!important}.tk-rep{display:block!important;position:absolute;left:0;top:0;width:100%;padding-right:34px;box-sizing:border-box}.tk-rep,.tk-rep *{visibility:visible!important}
+ .tk-rep{font:11px Lato,sans-serif;color:#60524b}.tk-rep h2{font:400 26px "Playfair Display",serif;margin:0;border-top:2px solid #60524b;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.tk-rep h2 span{font:400 28px "Mrs Saint Delafield",cursive;color:#8e9ba2}
+ .tk-rep h3{font:700 10px Lato,sans-serif;letter-spacing:.14em;margin:14px 0 4px;background:#e6e0d9;padding:5px 6px}.tk-rep table{width:100%;border-collapse:collapse}.tk-rep td{padding:4px 6px;border-bottom:1px solid #eee}.tk-rep td:first-child{width:90px;font-weight:700}
+ .tk-rep .ft{margin-top:14px;font-size:9.5px;color:#8f8a85;font-style:italic;border-bottom:2px solid #60524b;padding-bottom:10px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/fitness-tracker/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="tk-top"><div><h1 style="margin:0">On your <span class="sig">track</span></h1><span class="lab" id="biz">every minute moves you round the lap</span></div>
+  <button id="print" style="min-height:40px;border-radius:12px;padding:0 16px;background:var(--plum);color:#fff;border-color:var(--plum)">Print this week</button></div>
+ <div class="tk-stage">
+  <div class="tk-field"><svg id="trk" viewBox="0 0 640 420" aria-label="weekly track"></svg>
+   <div class="tk-nav"><button id="prev">‹ week</button><span id="wk"></span><button id="next">week ›</button></div>
+   <div class="tk-in" id="inf"></div><div class="tk-leg" id="leg"></div></div>
+  <div class="tk-panel"><div class="sec"><h2>Log a <span class="sig">session</span></h2><span class="lab">ten seconds</span></div>
+   <div class="tk-form"><label><span class="lab">date</span><input id="f-d" type="date"></label><label><span class="lab">activity</span><select id="f-a"></select></label>
+    <label><span class="lab">minutes</span><input id="f-m" type="number" min="1" max="600" placeholder="30"></label><label><span class="lab" id="f-ul">distance</span><input id="f-k" type="number" min="0" step="0.1" placeholder="optional"></label>
+    <div class="w2"><span class="lab">effort, your own 1–5</span><div class="tk-eff" id="f-e"></div></div>
+    <label class="w2"><span class="lab">note</span><input id="f-n" maxlength="60" placeholder="optional"></label>
+    <label class="tk-plan"><input id="f-p" type="checkbox" style="width:auto;min-height:0"> it's a plan, not done yet</label>
+    <button class="tk-go" id="f-go">Add to the track</button></div></div>
+ </div>
+ <div class="tk-days" id="days"></div>
+ <div class="tk-stats" id="stats"></div>
+ <div class="tk-grid">
+  <div class="tk-panel"><div class="sec"><h2>Your <span class="sig">goals</span></h2><span class="lab" id="gl"></span></div><div id="goals"></div>
+   <div class="tk-gf"><input id="g-n" maxlength="40" placeholder="goal, e.g. run 100 km"><select id="g-a"></select><select id="g-m"><option>sessions</option><option>minutes</option><option>distance</option></select><input id="g-t" type="number" min="1" placeholder="target">
+    <input class="d" id="g-f" type="date"><input class="d" id="g-to" type="date"><button id="g-go" style="grid-column:1/-1">Add the goal</button></div></div>
+  <div class="tk-panel"><div class="sec"><h2>Your <span class="sig">bests</span></h2><span class="lab">compared with yourself</span></div><table class="tk-best" id="best"></table>
+   <div class="sec" style="margin-top:14px"><h2>Recent <span class="sig">sessions</span></h2><span class="lab">tap × to delete</span></div><div class="tk-log" id="log"></div></div>
+ </div>
+</div>
+<div class="tk-rep" id="rep"></div>
+<div class="tk-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="shs"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="tk-set">
+  <span class="lab">Your name</span><input id="s-n" maxlength="40">
+  <span class="lab">Weekly target: sessions</span><input id="s-s" type="number" min="0" max="30">
+  <span class="lab">Weekly target: minutes</span><input id="s-m" type="number" min="0" max="3000">
+  <span class="lab">Distance in</span><select id="s-u"><option>km</option><option>mi</option></select>
+  <span class="lab">Activities, one per line (up to 6 lanes)</span><textarea id="s-a" spellcheck="false"></textarea>
+ </div>
+ <p class="foot">A tracker for your workouts: the numbers and targets are the ones you choose. It's not health or training advice. The example person is invented.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-fitness-tracker";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};const dt=s=>s?new Date(s+"T12:00"):null;
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const mon=d=>add(d,-((d.getDay()+6)%7));
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DAY=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const fd=d=>d.getDate()+" "+MON[d.getMonth()];
+const LANE=["#7a8b93","#c9b9a8","#a9b6bd","#9c8b7e","#8e9ba2","#d8cfc6"],SOFT=["#dde4e8","#efe7de","#e3e9ec","#e6ddd5","#d5dde2","#f0ebe5"];
+let uid=1;const nid=()=>"x"+Date.now().toString(36)+(uid++);
+function demo(){const M=mon(today()),L=[];const P={0:[["run",32,5.2,3],["yoga",25,0,2]],2:[["strength",40,0,4]],3:[["swim",35,1.2,3]],5:[["cycling",75,24,3]],6:[["walk",50,4,1]]};
+ for(let w=-10;w<=0;w++)for(const k in P)P[k].forEach(([a,m,d,e])=>{const day=add(M,7*w+ +k);if((w*3+ +k)%7==0&&a!="run")return;const g=1+(w+10)*.025;
+  const mm=["run","cycling","swim"].includes(a)?Math.round(m*g):m,dd=d?Math.round(d*g*10)/10:0,done=day<=today();L.push({id:nid(),d:iso(day),a,m:mm,k:dd,e:done?e:0,done,n:""})});
+ const T=today();return {name:"Sam",ses:4,min:150,unit:"km",acts:["run","cycling","swim","strength","yoga","walk"],log:L,
+  goals:[{id:nid(),n:"run 100 km",a:"run",m:"distance",t:100,f:iso(add(T,-60)),to:iso(add(T,30))},{id:nid(),n:"3 sessions a week",a:"any",m:"sessions",t:36,f:iso(add(T,-60)),to:iso(add(T,24))},
+   {id:nid(),n:"yoga 600 minutes",a:"yoga",m:"minutes",t:600,f:iso(add(T,-70)),to:iso(add(T,40))},{id:nid(),n:"swim 10 times",a:"swim",m:"sessions",t:10,f:iso(add(T,-70)),to:iso(add(T,10))}]}}
+function blank(){return {name:"",ses:3,min:120,unit:"km",acts:["run","cycling","strength","walk"],log:[],goals:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.log))S=demo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let WK=mon(today()),EFF=3,LAST=null;
+const inWeek=(l,w)=>{const d=dt(l.d);return d>=w&&d<add(w,7)};
+const lanes=()=>S.acts.slice(0,6);
+function track(){const W=WK,done=S.log.filter(l=>l.done&&inWeek(l,W)),tot=done.reduce((a,l)=>a+(+l.m||0),0),tgt=Math.max(1,+S.min||1);
+ const ls=lanes(),n=ls.length,w=640,h=420,g=14,lw=Math.min(14,Math.max(8,84/Math.max(1,n+1)));
+ const rr=(i)=>{const inset=24+i*(lw+2);return {x:inset,y:inset,W:w-2*inset,H:h-2*inset,R:(h-2*inset)/2}};
+ const path=(i)=>{const b=rr(i),r=b.R;return `M ${b.x+r} ${b.y} H ${b.x+b.W-r} A ${r} ${r} 0 0 1 ${b.x+b.W-r} ${b.y+b.H} H ${b.x+r} A ${r} ${r} 0 0 1 ${b.x+r} ${b.y} Z`};
+ let svg=`<rect x="6" y="6" width="${w-12}" height="${h-12}" rx="${(h-12)/2}" fill="#c9b9a8"/>`;
+ const all=[{k:"all"}].concat(ls.map(a=>({k:a})));
+ all.forEach((o,i)=>{const p=path(i);svg+=`<path d="${p}" fill="none" stroke="#b49f8c" stroke-width="${lw}"/><path d="${p}" fill="none" stroke="rgba(247,245,244,.55)" stroke-width="1.2" stroke-dasharray="2 6" transform="translate(0,0)"/>`});
+ const ib=rr(all.length-1);svg+=`<rect x="${ib.x+lw/2+4}" y="${ib.y+lw/2+4}" width="${ib.W-lw-8}" height="${ib.H-lw-8}" rx="${(ib.H-lw-8)/2}" fill="#e6e0d9"/>`;
+ svg+=`<line x1="${w/2}" y1="14" x2="${w/2}" y2="${24+all.length*(lw+2)}" stroke="#f7f5f4" stroke-width="3"/>`;
+ all.forEach((o,i)=>{const mins=o.k=="all"?tot:done.filter(l=>l.a==o.k).reduce((a,l)=>a+(+l.m||0),0);const f=o.k=="all"?mins/tgt:mins/tgt;
+  svg+=`<path id="ln${i}" d="${path(i)}" fill="none" stroke="${o.k=="all"?"#60524b":LANE[(i-1)%6]}" stroke-width="${lw-4}" stroke-linecap="round" pathLength="1000" stroke-dasharray="${Math.min(1,f)*1000} 1000" style="transition:stroke-dasharray .9s"/>`});
+ svg+=`<g id="runner" class="tk-runner"><circle r="${lw/2+5}" fill="#f7f5f4" stroke="#60524b" stroke-width="3"/><circle r="4" fill="#60524b"/></g>`;
+ $("trk").innerHTML=svg;
+ const p0=$("ln0");const L=p0.getTotalLength();const ps=p0.getPointAtLength(Math.min(1,tot/tgt)*L*0.999);$("runner").setAttribute("transform",`translate(${ps.x},${ps.y})`);
+ const laps=Math.floor(tot/tgt);$("inf").innerHTML=`<small>week of ${fd(W)}</small><b>${tot}</b><span>of ${S.min} min${laps>=1?" · lap done":""}</span><small style="margin-top:6px">${done.length} of ${S.ses} sessions</small>`;
+ $("wk").textContent=+W==+mon(today())?"this week":fd(W)+" – "+fd(add(W,6));
+ $("leg").innerHTML=`<span><i style="background:#60524b"></i>all minutes</span>`+ls.map((a,i)=>`<span><i style="background:${LANE[i%6]}"></i>${esc(a)}</span>`).join("")}
+function days(){const T=iso(today());$("days").innerHTML=Array.from({length:7},(_,i)=>{const d=add(WK,i),k=iso(d),xs=S.log.filter(l=>l.d==k);
+  return `<div class="tk-day${k==T?" today":""}"><h4><span>${DAY[d.getDay()]} ${d.getDate()}</span><span>${xs.filter(l=>l.done).reduce((a,l)=>a+(+l.m||0),0)||""}</span></h4>${xs.map(l=>{const c=Math.max(0,S.acts.indexOf(l.a));return `<div class="tk-chip${l.done?"":" plan"}" style="--c:${SOFT[c%6]};--c2:${LANE[c%6]}" data-id="${l.id}" title="${l.done?"tap to mark as a plan":"tap to mark done"}">${esc(l.a)}<b>${l.m}</b></div>`}).join("")}</div>`}).join("");
+ $("days").querySelectorAll(".tk-chip").forEach(c=>c.onclick=()=>{const l=S.log.find(x=>x.id==c.dataset.id);l.done=!l.done;render(true);toast(l.done?"Done: round the track you go":"Back to a plan")})}
+function stats(){const D=S.log.filter(l=>l.done),T=today(),m1=new Date(T.getFullYear(),T.getMonth(),1);
+ const wk=[];for(let i=11;i>=0;i--){const w=add(mon(T),-7*i);wk.push(D.filter(l=>inWeek(l,w)).reduce((a,l)=>a+(+l.m||0),0))}
+ let streak=0;for(let i=1;i<=12;i++){const w=add(mon(T),-7*i),s=D.filter(l=>inWeek(l,w));if(s.length>=S.ses&&s.reduce((a,l)=>a+(+l.m||0),0)>=S.min)streak++;else break}
+ $("stats").innerHTML=`<div class="tk-stat a"><small>sessions done</small><b>${D.length}</b><em>${D.reduce((a,l)=>a+(+l.m||0),0)} minutes in all</em></div><div class="tk-stat"><small>this month</small><b>${D.filter(l=>dt(l.d)>=m1).reduce((a,l)=>a+(+l.m||0),0)}</b><em>minutes</em></div><div class="tk-stat"><small>best week</small><b>${Math.max(0,...wk)}</b><em>minutes, last 12 weeks</em></div><div class="tk-stat"><small>weeks on target</small><b>${streak}</b><em>in a row before this one</em></div>`}
+function goals(){const D=S.log.filter(l=>l.done);const val=g=>{const xs=D.filter(l=>(g.a=="any"||l.a==g.a)&&l.d>=g.f&&l.d<=g.to);return g.m=="sessions"?xs.length:g.m=="minutes"?xs.reduce((a,l)=>a+(+l.m||0),0):Math.round(xs.reduce((a,l)=>a+(+l.k||0),0)*10)/10};
+ $("gl").textContent=S.goals.filter(g=>val(g)>=g.t).length+" of "+S.goals.length+" reached";
+ $("goals").innerHTML=S.goals.map(g=>{const v=val(g),f=Math.min(1,v/Math.max(1,g.t)),won=v>=g.t;return `<div class="tk-goal"><div class="h"><span><b style="font-weight:400;font-family:'Playfair Display',serif;font-size:15px">${esc(g.n)}</b><small> · ${esc(g.a)} · until ${fd(dt(g.to))}</small></span><span>${v} / ${g.t}${g.m=="distance"?" "+esc(S.unit):g.m=="minutes"?" min":""}<button class="x" data-x="${g.id}">×</button></span></div><div class="tk-lane${won?" won":""}"><i style="width:${f*100}%"></i><span class="tk-flag">${won?"🏁":""}</span></div></div>`}).join("")||'<p class="foot">A number to reach between two dates.</p>';
+ $("goals").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{S.goals=S.goals.filter(g=>g.id!=b.dataset.x);render(true)})}
+function best(){const D=S.log.filter(l=>l.done);$("best").innerHTML=`<tr><th>activity</th><th>sessions</th><th>minutes</th><th>longest</th><th>${esc(S.unit)}</th></tr>`+S.acts.map((a,i)=>{const xs=D.filter(l=>l.a==a);
+  return `<tr><td><i style="background:${LANE[i%6]}"></i>${esc(a)}</td><td>${xs.length||"·"}</td><td>${xs.reduce((s,l)=>s+(+l.m||0),0)||"·"}</td><td>${xs.length?Math.max(...xs.map(l=>+l.m||0))+" min":"·"}</td><td>${Math.round(xs.reduce((s,l)=>s+(+l.k||0),0)*10)/10||"·"}</td></tr>`}).join("");
+ const R=S.log.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,8);
+ $("log").innerHTML=R.map(l=>`<div class="r"><span>${DAY[dt(l.d).getDay()]} ${fd(dt(l.d))}</span><span${l.done?"":' class="p"'}>${esc(l.a)}${l.done?"":" · planned"}${l.n?" · "+esc(l.n):""}</span><span>${l.m} min</span><span class="dist">${+l.k?l.k+" "+esc(S.unit):""}</span><button class="x" data-x="${l.id}">×</button></div>`).join("")||'<p class="foot">Nothing logged yet.</p>';
+ $("log").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{S.log=S.log.filter(l=>l.id!=b.dataset.x);render(true)})}
+function form(){const opt=(a,v)=>a.map(x=>`<option${x==v?" selected":""}>${esc(x)}</option>`).join("");const cur=$("f-a").value;$("f-a").innerHTML=opt(S.acts,cur||S.acts[0]);$("g-a").innerHTML=`<option>any</option>`+opt(S.acts);
+ if(!$("f-d").value)$("f-d").value=iso(today());if(!$("g-f").value){$("g-f").value=iso(today());$("g-to").value=iso(add(today(),60))}
+ $("f-ul").textContent="distance ("+S.unit+")";$("f-e").innerHTML=[1,2,3,4,5].map(n=>`<button class="${n==EFF?"on":""}" data-e="${n}">${n}</button>`).join("");$("f-e").querySelectorAll("button").forEach(b=>b.onclick=()=>{EFF=+b.dataset.e;form()})}
+function report(){const W=WK;let h=`<h2>Week of ${fd(W)} <span>${esc(S.name||"my week")}</span></h2><p>target ${S.ses} sessions · ${S.min} minutes</p><h3>DAY BY DAY</h3><table>`;
+ for(let i=0;i<7;i++){const d=add(W,i),xs=S.log.filter(l=>l.d==iso(d));h+=`<tr><td>${DAY[d.getDay()]} ${fd(d)}</td><td>${xs.map(l=>esc(l.a)+" "+l.m+" min"+(+l.k?" · "+l.k+" "+esc(S.unit):"")+(l.done?" ✓":" · planned")).join("  |  ")||"rest"}</td></tr>`}
+ const D=S.log.filter(l=>l.done&&inWeek(l,W));h+=`</table><h3>TOTAL</h3><table><tr><td>sessions</td><td>${D.length}</td></tr><tr><td>minutes</td><td>${D.reduce((a,l)=>a+(+l.m||0),0)}</td></tr></table><p class="ft">A tracker for your workouts, not health or training advice.</p>`;$("rep").innerHTML=h}
+function render(sv=true){if(sv)save();$("biz").textContent=(S.name?S.name+" · ":"")+"every minute moves you round the lap";track();days();stats();goals();best();form();report()}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1700)}
+$("prev").onclick=()=>{WK=add(WK,-7);render(false)};$("next").onclick=()=>{WK=add(WK,7);render(false)};
+$("f-go").onclick=()=>{const m=+$("f-m").value;if(!m){toast("How many minutes?");return}const d=$("f-d").value||iso(today()),pl=$("f-p").checked;
+ S.log.push({id:nid(),d,a:$("f-a").value,m,k:+$("f-k").value||0,e:pl?0:EFF,done:!pl,n:$("f-n").value.trim()});WK=mon(dt(d));["f-m","f-k","f-n"].forEach(i=>$(i).value="");$("f-p").checked=false;render(true);toast(pl?"Planned":"+"+m+" min round the track")};
+$("g-go").onclick=()=>{const n=$("g-n").value.trim(),t=+$("g-t").value;if(!n||!t){toast("A goal and a target");return}if($("g-to").value<$("g-f").value){toast("The end is before the start");return}S.goals.push({id:nid(),n,a:$("g-a").value,m:$("g-m").value,t,f:$("g-f").value,to:$("g-to").value});$("g-n").value="";$("g-t").value="";render(true)};
+$("print").onclick=()=>{report();window.print()};
+const lines=v=>v.split("\n").map(x=>x.trim()).filter(Boolean);
+$("openset").onclick=()=>{$("s-n").value=S.name||"";$("s-s").value=S.ses;$("s-m").value=S.min;$("s-u").value=S.unit;$("s-a").value=S.acts.join("\n");$("shs").classList.add("on")};
+function close(){S.name=$("s-n").value.trim();S.ses=Math.max(0,+$("s-s").value||0);S.min=Math.max(0,+$("s-m").value||0);S.unit=$("s-u").value;const a=lines($("s-a").value);
+ if(a.length){const old=S.acts;S.log.forEach(l=>{const k=old.indexOf(l.a);if(k>-1&&a[k])l.a=a[k]});S.goals.forEach(g=>{const k=old.indexOf(g.a);if(k>-1&&a[k])g.a=a[k]});S.acts=a}$("shs").classList.remove("on");render(true)}
+$("s-x").onclick=close;$("shs").onclick=e=>{if(e.target.id=="shs")close()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.log))throw 0;S=Object.assign(blank(),o);$("shs").classList.remove("on");render(true)}catch(e){alert("That doesn't look like tracker data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own track?")){S=blank();WK=mon(today());$("shs").classList.remove("on");render(true)}};
+$("demo").onclick=()=>{S=demo();WK=mon(today());$("shs").classList.remove("on");render(true)};
+render(true);
+</script>
+</body></html>

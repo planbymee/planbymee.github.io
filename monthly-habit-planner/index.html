@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monthly Habit Planner · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><body>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.wc-view{display:none}.wc-view.on{display:block}
+.wc-top{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:18px}.wc-tin{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.wc-tin h3{grid-column:1/-1;margin-bottom:0!important}
+.wc-paper{background:#fbf9f6;border-radius:6px;padding:22px 22px 16px;box-shadow:0 1px 0 #e6e0d9,0 14px 30px -18px rgba(96,82,75,.35);position:relative;background-image:radial-gradient(circle at 20% 10%,rgba(221,228,232,.35),transparent 40%),radial-gradient(circle at 85% 90%,rgba(227,217,206,.4),transparent 45%)}
+.wc-paper::after{content:"";position:absolute;top:-8px;left:50%;width:90px;height:18px;margin-left:-45px;background:rgba(201,212,218,.7);transform:rotate(-2deg)}
+.wc-ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.wc-ph h3{margin:0;font:400 italic 26px "Playfair Display",serif}
+.wc-nav{display:flex;gap:6px}.wc-nav button{min-height:34px;min-width:34px;border-radius:50%;padding:0;font-size:16px}
+.wc-grid{overflow-x:auto}.wc-grid svg{display:block;height:auto;width:100%;min-width:900px}
+.wc-cell{cursor:pointer}
+.wc-leg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:8px;align-items:center}
+.wc-leg svg{vertical-align:-4px;margin-right:4px}
+.wc-tin{background:linear-gradient(160deg,#6b5f58,#4a403b);border-radius:22px;padding:16px;color:#f7f5f4;box-shadow:inset 0 0 0 3px #7d716a}
+.wc-tin h3{margin:0 0 10px;font:700 11px Aileron;letter-spacing:.22em;text-transform:uppercase;color:#dde4e8}
+.wc-pans{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.wc-pan{background:#f7f5f4;border-radius:12px;padding:8px;color:#3f3632;cursor:pointer;border:2px solid transparent;text-align:left;min-height:0;display:block;width:100%}
+.wc-pan.sel{border-color:#dde4e8;box-shadow:0 0 0 2px #7a8b93}
+.wc-well{height:44px;border-radius:8px;background:#fff;box-shadow:inset 0 2px 4px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.wc-well i{position:absolute;left:0;right:0;bottom:0;border-radius:0 0 8px 8px;transition:height .5s}
+.wc-well i::before{content:"";position:absolute;left:8%;right:8%;top:-3px;height:6px;border-radius:50%;background:inherit;filter:brightness(1.08)}
+.wc-pan b{display:block;font:400 13.5px "Playfair Display",serif;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wc-pan small{font-size:11px;color:#8f8a85}
+.wc-brush{margin-top:0;background:#4a403b;border-radius:14px;padding:10px 12px}
+.wc-brush span{font:700 10px Aileron;letter-spacing:.16em;text-transform:uppercase;color:#a9b6bd}
+.wc-bl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wc-bl button{min-height:34px;border-radius:99px;padding:0 12px;font-size:12.5px;background:transparent;color:#f7f5f4;border:1px solid #7d716a;display:flex;align-items:center;gap:6px}
+.wc-bl button i{width:10px;height:10px;border-radius:50%}
+.wc-bl button.on{background:#f7f5f4;color:#3f3632;border-color:#f7f5f4}
+.wc-bl button.pl{border-style:dashed}
+.wc-c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.wc-c4 div{background:#fff;border:1px solid var(--soft);border-radius:16px;padding:12px 14px}.wc-c4 b{display:block;font:400 26px "Playfair Display",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wc-c4 small{font-size:12px;color:var(--mute)}
+.wc-c4 div.cool{background:#dde4e8;border-color:#dde4e8}
+.wc-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.wc-swc{background:#fbf9f6;border-radius:4px;padding:12px;box-shadow:0 1px 0 #e6e0d9,0 10px 20px -16px rgba(96,82,75,.4)}
+.wc-swc.now{outline:2px solid #60524b;outline-offset:3px}
+.wc-swc h4{margin:0;font:400 italic 17px "Playfair Display",serif}
+.wc-swc .sb{font-size:11.5px;color:var(--mute)}
+.wc-st{display:flex;flex-direction:column;gap:4px;margin:10px 0}
+.wc-st div{height:9px;border-radius:5px;background:#efe9e3;position:relative;overflow:hidden}
+.wc-st div i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;opacity:.85}
+.wc-swc .pc{font:400 26px "Playfair Display",serif}
+.wc-plan{width:100%;border-collapse:collapse}
+.wc-plan th{font:700 10px Aileron;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:6px 4px;border-bottom:2px solid #60524b;text-align:center}
+.wc-plan th:first-child,.wc-plan td:first-child{text-align:left}
+.wc-plan td{padding:6px 4px;border-bottom:1px solid #f0ece8;text-align:center}
+.wc-plan td.nm{font:400 15px "Playfair Display",serif;white-space:nowrap}
+.wc-plan td.nm span{display:inline-flex;align-items:center;gap:8px}.wc-plan td.nm i{width:12px;height:12px;border-radius:50%;flex:none}
+.wc-dy{min-height:36px;min-width:36px;border-radius:50%;padding:0;font:700 11px Aileron;background:transparent;border:1.5px dashed #b8b4b0;color:#8f8a85}
+.wc-dy.on{border-style:solid;color:#fff}
+.wc-plan td.k{font:400 16px "Playfair Display",serif}
+.wc-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.wc-toast.on{opacity:1}
+.wc-htn{font-size:12px;color:var(--mute);margin-top:10px}
+.wc-hrow{display:grid;grid-template-columns:minmax(0,1fr) 100px 100px 30px;gap:10px;align-items:end;padding-bottom:6px}
+.wc-hrow input,.wc-hrow select{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;min-height:32px;font-size:13.5px;color:#3f3632}
+.wc-xb{border:0;background:transparent;color:var(--mute);font-size:18px;min-height:30px;padding:0}
+@media (max-width:980px){.wc-tin{grid-template-columns:1fr}}
+@media (max-width:700px){.wc-c4{grid-template-columns:repeat(2,minmax(0,1fr))}.wc-pans{grid-template-columns:repeat(2,minmax(0,1fr))}.wc-hrow{grid-template-columns:minmax(0,1fr) 80px 80px 26px}.wc-paper{padding:18px 12px 12px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/monthly-habit-planner/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Monthly <span class="sig">habits</span></h1><span class="lab" id="when"></span></div>
+ <section class="wc-top">
+  <div class="wc-paper">
+   <div class="wc-ph"><h3 id="mlab"></h3><div class="wc-nav"><button id="mprev" aria-label="previous month">‹</button><button id="mnext" aria-label="next month">›</button></div></div>
+   <div class="wc-grid" id="grid"></div>
+   <div class="wc-leg"><span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="none" stroke="#9c8f86" stroke-width="1.2" stroke-dasharray="2 2"/></svg>planned, pencilled in</span><span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#7a8b93" opacity=".8"/></svg>painted: done as planned</span><span><svg width="16" height="16"><circle cx="8" cy="8" r="4" fill="#a9b6bd" opacity=".8"/><circle cx="14" cy="4" r="1.6" fill="#a9b6bd"/></svg>splash: a bonus day</span><span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#efe9e3" stroke="#c9bfb5" stroke-dasharray="2 2"/><line x1="5" y1="11" x2="11" y2="5" stroke="#b8a99a" stroke-width="1.2"/></svg>crossed: planned but missed</span></div>
+   <p class="wc-htn">Tap a day to paint it or wash it off. Days after today stay pencilled in.</p>
+  </div>
+   <div class="wc-tin"><h3>The palette · plan kept</h3><div class="wc-pans" id="pans"></div>
+    <div class="wc-brush"><span id="blab">today's brushstrokes</span><div class="wc-bl" id="brush"></div></div></div>
+ </section>
+ <div class="wc-c4" id="c4"></div>
+ <div class="seg" id="seg"><button data-v="weeks" class="on">Weeks</button><button data-v="plan">Plan</button></div>
+ <div class="wc-view on" id="v-weeks"><div class="panel"><div class="sec"><h2>Swatches, week by <span class="sig">week</span></h2><span class="lab" id="wsum"></span></div><div class="wc-sw" id="sw"></div><p class="wc-htn">Each stripe is a habit: its length is the share of its planned days you painted that week.</p></div></div>
+ <div class="wc-view" id="v-plan"><div class="panel"><div class="sec"><h2>The weekly <span class="sig">sketch</span></h2><span class="lab">tap a day to plan it</span></div><div style="overflow-x:auto"><table class="wc-plan" id="plan"></table></div><p class="wc-htn">Planned weekdays repeat every week of every month.</p></div></div>
+</div>
+<div class="wc-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2"><label style="grid-column:1/-1"><span class="lab">Name</span><input id="s-name" maxlength="40"></label></div>
+ <h3 style="margin:18px 0 8px;font-size:20px">Habits, area and colour</h3>
+ <div id="hlist"></div>
+ <div class="acts" style="margin-top:8px"><button id="h-add">Add a habit</button></div>
+ <p class="foot">Plan the weekdays of each habit in the Plan view. Up to 10 habits.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-monthly-habit-planner";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dt=s=>new Date(s+"T12:00");
+const addD=(s,n)=>iso(new Date(+dt(s)+n*864e5));
+const wd=s=>(dt(s).getDay()+6)%7;
+const PAL=["#7a8b93","#c9b9a6","#a9b6bd","#9c8f86","#8e9ba2","#d6c8b8","#60524b","#c9d4da","#b8a99a","#b8b4b0"];
+const PN=["slate","oat","mist","clay","steel","sand","cocoa","sky","linen","stone"];
+const AREAS=["health","home","people","mind","work","fun","learning","other"];
+const DN=["M","T","W","T","F","S","S"];
+let uid=1;const nid=()=>"h"+Date.now().toString(36)+(uid++);
+const mStart=s=>s.slice(0,8)+"01";
+const mDays=s=>{const d=dt(mStart(s));return new Date(d.getFullYear(),d.getMonth()+1,0).getDate()};
+const addM=(s,n)=>{const d=dt(mStart(s));return iso(new Date(d.getFullYear(),d.getMonth()+n,1,12))};
+function demo(){const H=[["gym session","health",0,[0,2,4],.78],["morning run","health",1,[1,3,5],.66],["read 20 minutes","mind",2,[0,1,2,3,4,5,6],.72],["no phone after 22:00","mind",3,[0,1,2,3,6],.6],["meal prep","home",4,[6],.85],["yoga","health",5,[1,5],.7],["journal","mind",6,[0,1,2,3,4],.64],["call a friend","people",7,[5],.8]];
+ const hs=H.map((h,i)=>({id:"x"+i,n:h[0],a:h[1],c:h[2],days:h[3]})),log={};let seed=11;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ const T=iso(today());for(let d=addM(T,-1);d<=T;d=addD(d,1)){H.forEach((h,i)=>{const p=h[3].includes(wd(d));if(rnd()<(p?h[4]:.07)){log[d]=log[d]||{};log[d]["x"+i]=1}})}
+ return {name:"",habits:hs,log}}
+function blank(){return {name:"",habits:[],log:{}}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.habits))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let VIEW="weeks",MON=mStart(iso(today())),SEL=null;
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1700)}
+const on=(d,id)=>!!(S.log[d]&&S.log[d][id]);
+const pl=(d,h)=>(h.days||[]).includes(wd(d));
+const col=h=>PAL[(h.c==null?0:h.c)%10];
+function stats(h,from,to){const T=iso(today());let p=0,k=0,b=0,pAll=0;for(let d=from;d<=to;d=addD(d,1)){const P=pl(d,h);if(P)pAll++;if(d>T)continue;if(P){p++;if(on(d,h.id))k++}else if(on(d,h.id))b++}return {p,k,b,pAll,r:p?k/p:null}}
+function blob(x,y,r,c,seed){const n=9,pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=r*(.84+.22*Math.abs(Math.sin(seed*7.3+i*2.1)));pts.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr])}
+ let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];d+=` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}return d+"Z"}
+function render(){save();
+ const H=S.habits,T=iso(today()),M0=MON,ND=mDays(M0),M1=addD(M0,ND-1),cur=M0==mStart(T);
+ $("when").textContent=(S.name?S.name+" · ":"")+H.length+" habits · "+H.reduce((a,h)=>a+stats(h,M0,M1).pAll,0)+" days planned";
+ $("mlab").textContent=dt(M0).toLocaleDateString("en-GB",{month:"long",year:"numeric"});
+ $("mnext").disabled=M0>=mStart(T);
+ // painting
+ const cw=34,ch=34,lx=160,top=42,W=lx+ND*cw+10,Hh=top+H.length*ch+14;
+ let g=`<defs><filter id="wcf"><feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter><filter id="wcs"><feGaussianBlur stdDeviation=".6"/></filter></defs>`;
+ for(let i=0;i<ND;i++){const d=addD(M0,i),x=lx+i*cw+cw/2,w=wd(d);
+  if(w==0)g+=`<line x1="${x-cw/2}" y1="${top-6}" x2="${x-cw/2}" y2="${Hh-8}" stroke="#e6e0d9" stroke-dasharray="2 3"/>`;
+  if(d==T)g+=`<rect x="${x-10}" y="${top-17}" width="20" height="15" rx="7.5" fill="#60524b"/>`;
+  g+=`<text x="${x}" y="${top-21}" text-anchor="middle" font-family="Aileron" font-size="9" font-weight="700" fill="${w>4?"#a9b6bd":"#8f8a85"}">${DN[w]}</text><text x="${x}" y="${top-6}" text-anchor="middle" font-family="Playfair Display" font-size="11" fill="${d==T?"#fff":"#60524b"}">${i+1}</text>`;
+  if(d==T)g+=`<line x1="${x}" y1="${top+2}" x2="${x}" y2="${Hh-8}" stroke="#60524b" stroke-width="1" stroke-dasharray="1 3" opacity=".6"/>`}
+ H.forEach((h,r)=>{const y=top+r*ch+ch/2,c=col(h),dim=SEL&&SEL!=h.id;
+  g+=`<g opacity="${dim?.25:1}"><text x="0" y="${y+4}" font-family="Playfair Display" font-size="14" fill="#3f3632">${esc(h.n.length>20?h.n.slice(0,19)+"…":h.n)}</text>`;
+  for(let i=0;i<ND;i++){const d=addD(M0,i),x=lx+i*cw+cw/2,P=pl(d,h),O=on(d,h.id),past=d<T,fut=d>T,sd=r*31+i+1;
+   g+=`<g class="wc-cell" data-k="${h.id}|${d}"><rect x="${x-cw/2}" y="${y-ch/2}" width="${cw}" height="${ch}" fill="transparent"/>`;
+   if(O&&P)g+=`<path d="${blob(x,y,13,c,sd)}" fill="${c}" opacity=".78" filter="url(#wcf)"/><path d="${blob(x,y,13,c,sd)}" fill="none" stroke="${c}" stroke-width="1.4" opacity=".9" filter="url(#wcs)"/>`;
+   else if(O)g+=`<path d="${blob(x,y,8,c,sd)}" fill="${c}" opacity=".75" filter="url(#wcf)"/><circle cx="${x+8}" cy="${y-8}" r="1.8" fill="${c}"/><circle cx="${x-7}" cy="${y+9}" r="1.2" fill="${c}"/>`;
+   else if(P&&past)g+=`<circle cx="${x}" cy="${y}" r="11" fill="#efe9e3" stroke="#c9bfb5" stroke-width="1" stroke-dasharray="2 2.2"/><line x1="${x-5}" y1="${y+5}" x2="${x+5}" y2="${y-5}" stroke="#b8a99a" stroke-width="1.2" stroke-linecap="round"/>`;
+   else if(P)g+=`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#9c8f86" stroke-width="1.1" stroke-dasharray="2 2.2"/>`;
+   else g+=`<circle cx="${x}" cy="${y}" r="1.4" fill="#d6cfc8"/>`;
+   g+=`<title>${esc(h.n)} · ${dt(d).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}${P?" · planned":""}${O?" · done":""}</title></g>`}
+  g+=`</g>`});
+ $("grid").innerHTML=H.length?`<svg viewBox="0 0 ${W} ${Hh}">${g}</svg>`:`<p class="lab" style="padding:30px 0">Add habits in Settings, then plan their days.</p>`;
+ // palette
+ $("pans").innerHTML=H.map(h=>{const s=stats(h,M0,M1),pct=s.r==null?0:s.r;return `<button class="wc-pan${SEL==h.id?" sel":""}" data-sel="${h.id}"><div class="wc-well"><i style="height:${Math.round(pct*100)}%;background:${col(h)}"></i></div><b>${esc(h.n)}</b><small>${s.r==null?"nothing planned yet":Math.round(pct*100)+"% · "+s.k+" of "+s.p}${s.b?" · +"+s.b:""}</small></button>`}).join("")||`<p style="color:#c9d4da">No paints yet.</p>`;
+ const BD=cur?T:M1;$("blab").textContent=cur?"today's brushstrokes":"last day of the month";
+ $("brush").innerHTML=H.map(h=>`<button class="${on(BD,h.id)?"on":""} ${pl(BD,h)?"pl":""}" data-k="${h.id}|${BD}"><i style="background:${col(h)}"></i>${esc(h.n)}</button>`).join("");
+ // cards
+ let P=0,K=0,B=0,bd=null,bv=-1;H.forEach(h=>{const s=stats(h,M0,M1);P+=s.p;K+=s.k;B+=s.b});
+ for(let i=0;i<ND;i++){const d=addD(M0,i);if(d>T)break;const v=H.filter(h=>on(d,h.id)).length;if(v>bv){bv=v;bd=d}}
+ const PA=H.reduce((a,h)=>a+stats(h,M0,M1).pAll,0);
+ $("c4").innerHTML=`<div class="cool"><b>${P?Math.round(K/P*100):0}%</b><small>plan kept · ${K} of ${P} days so far</small></div><div><b>${PA}</b><small>days planned this month</small></div><div><b>${B}</b><small>bonus days, done without a plan</small></div><div><b>${bd?dt(bd).toLocaleDateString("en-GB",{weekday:"short",day:"numeric"}):"–"}</b><small>most colourful day${bv>0?" · "+bv+" habits":""}</small></div>`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));
+ ["weeks","plan"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ // swatches
+ let wk=addD(M0,-wd(M0)),sw="",n=0;const TM=addD(T,-wd(T));
+ while(wk<=M1){const a=wk<M0?M0:wk,b=addD(wk,6)>M1?M1:addD(wk,6);let p=0,k=0;const rows=H.map(h=>{const s=stats(h,a,b);p+=s.p;k+=s.k;return `<div title="${esc(h.n)}"><i style="width:${s.r==null?0:Math.round(s.r*100)}%;background:${col(h)}"></i></div>`}).join("");
+  const fut=a>T;sw+=`<div class="wc-swc${wk==TM?" now":""}"><h4>${dt(a).toLocaleDateString("en-GB",{day:"numeric",month:"short"})} – ${dt(b).toLocaleDateString("en-GB",{day:"numeric"})}</h4><span class="sb">${fut?"still pencilled in":k+" of "+p+" planned days"}</span><div class="wc-st">${rows}</div><span class="pc">${fut||!p?"·":Math.round(k/p*100)+"%"}</span></div>`;wk=addD(wk,7);n++}
+ $("sw").innerHTML=H.length?sw:`<p class="lab">Add habits in Settings.</p>`;$("wsum").textContent=n+" weeks this month";
+ // plan
+ $("plan").innerHTML=`<thead><tr><th>habit</th>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<th>${d}</th>`).join("")}<th>a week</th></tr></thead><tbody>`+H.map((h,i)=>`<tr><td class="nm"><span><i style="background:${col(h)}"></i>${esc(h.n)}</span></td>${[0,1,2,3,4,5,6].map(j=>{const o=(h.days||[]).includes(j);return `<td><button class="wc-dy${o?" on":""}" data-dy="${i}|${j}" style="${o?"background:"+col(h)+";border-color:"+col(h):""}" aria-label="${h.n} ${DN[j]}">${DN[j]}</button></td>`}).join("")}<td class="k">${(h.days||[]).length}</td></tr>`).join("")+"</tbody>";
+}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-k],[data-v],[data-sel],[data-dy],[data-hdel]");if(!g)return;const d=g.dataset;
+ if(d.k){const [id,day]=d.k.split("|");if(day>iso(today())){toast("Pencilled in: you can paint it on the day");return}S.log[day]=S.log[day]||{};const h=S.habits.find(x=>x.id==id);if(S.log[day][id])delete S.log[day][id];else{S.log[day][id]=1;if(h)toast(pl(day,h)?h.n+" · painted ✓":h.n+" · a bonus splash")}render();return}
+ if(d.v){VIEW=d.v;render();return}
+ if(d.sel){SEL=SEL==d.sel?null:d.sel;render();return}
+ if(d.dy){const [i,j]=d.dy.split("|").map(Number),h=S.habits[i];h.days=h.days||[];const p=h.days.indexOf(j);if(p>=0)h.days.splice(p,1);else h.days.push(j);h.days.sort();render();return}
+ if(d.hdel!=null){if(confirm("Remove this habit?")){S.habits.splice(+d.hdel,1);hlist()}return}
+});
+$("mprev").onclick=()=>{MON=addM(MON,-1);render()};$("mnext").onclick=()=>{if(MON<mStart(iso(today()))){MON=addM(MON,1);render()}};
+function hlist(){$("hlist").innerHTML=S.habits.map((h,i)=>`<div class="wc-hrow"><input data-hf="${i}|n" value="${esc(h.n)}" aria-label="habit"><select data-hf="${i}|a" aria-label="area">${AREAS.map(a=>`<option${a==h.a?" selected":""}>${a}</option>`).join("")}</select><select data-hf="${i}|c" aria-label="colour">${PN.map((p,j)=>`<option value="${j}"${j==h.c?" selected":""}>${p}</option>`).join("")}</select><button class="wc-xb" data-hdel="${i}" aria-label="remove">×</button></div>`).join("")||`<p class="lab">No habits yet.</p>`}
+$("hlist").addEventListener("change",e=>{const f=e.target.dataset.hf;if(!f)return;const [i,k]=f.split("|");S.habits[+i][k]=k=="c"?+e.target.value:e.target.value.trim();save()});
+$("h-add").onclick=()=>{if(S.habits.length>=10){toast("Up to 10 habits");return}S.habits.push({id:nid(),n:"new habit",a:"other",c:S.habits.length%10,days:[0,2,4]});hlist()};
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";hlist();$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.habits))throw 0;S=o;close()}catch(e){alert("That doesn't look like Monthly Habit Planner data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own habits?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>

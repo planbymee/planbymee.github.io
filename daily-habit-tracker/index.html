@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Habit Tracker · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><body>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.loom{background:linear-gradient(180deg,#f7f5f4,#efe9e3);border-radius:30px;padding:22px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-bottom:18px}
+.scarfw{display:flex;flex-direction:column;align-items:center}
+.scarfw .k2,.balls .k2{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);align-self:flex-start;margin-bottom:6px}
+.scarfw svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}#scarf{width:100%;max-width:520px}
+.st{cursor:pointer}.st:hover path{filter:brightness(.95)}
+.knit{display:grid;gap:6px;width:100%;max-width:520px;margin-top:6px}
+.knit button{min-height:40px;border-radius:12px;padding:0 4px;font-size:11.5px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;background:#fff}
+.knit button b{font:400 14px "Playfair Display",serif}
+.knit button.on{background:#7a8b93;border-color:#7a8b93;color:#fff}
+.balls{display:flex;flex-direction:column;gap:10px}
+.ballg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ball{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:12px;display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center}
+.ball svg{width:62px;height:62px;display:block}
+.ball h4{font:400 16px "Playfair Display",serif;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ball .sk{font-size:12px;color:var(--mute)}.ball .sk b{font:400 18px "Playfair Display",serif;color:#3f3632}
+.ball .wk{display:flex;gap:3px;margin-top:4px}.ball .wk i{width:10px;height:10px;border-radius:50%;background:#f0ece8}.ball .wk i.on{background:#7a8b93}.ball .wk i.goal{box-shadow:0 0 0 1.5px #b8b4b0 inset}
+.ball.best{background:#dde4e8;border-color:#dde4e8}
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.c4 div{background:#fff;border:1px solid var(--soft);border-radius:16px;padding:12px 14px}.c4 b{display:block;font:400 26px "Playfair Display",serif}.c4 small{font-size:12px;color:var(--mute)}
+.c4 div.cool{background:#dde4e8;border-color:#dde4e8}
+.whole{overflow-x:auto}.whole svg{display:block;min-width:860px;width:100%;height:auto}
+.wk12{width:100%;border-collapse:collapse;font-size:12.5px}
+.wk12 th{font:700 10px Aileron;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:6px 3px;text-align:center;border-bottom:2px solid #60524b}
+.wk12 th:first-child,.wk12 td:first-child{text-align:left;white-space:nowrap;padding-right:10px}
+.wk12 td{padding:5px 3px;border-bottom:1px solid #f0ece8;text-align:center}
+.pin{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.pin span{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:400 13px "Playfair Display",serif;background:#f7f5f4}
+.pin span.met{background:#7a8b93;color:#fff}.pin span.miss{background:#e3d9ce}.pin span.now{box-shadow:0 0 0 2px #60524b}.pin span.fu{background:transparent;color:#c9c4bf}
+.wk12 td.tot{font:400 16px "Playfair Display",serif;text-align:center}
+.rank{display:flex;flex-direction:column;gap:12px}
+.rk{display:grid;grid-template-columns:28px minmax(0,180px) minmax(0,1fr) 90px;gap:12px;align-items:center}
+.rk .n{font:400 22px "Mrs Saint Delafield",cursive;color:#a9b6bd}
+.rk .nm{font:400 16px "Playfair Display",serif}.rk .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.yarn{position:relative;height:26px}
+.yarn i{position:absolute;left:0;top:0;bottom:0;border-radius:13px}
+.yarn i.best{background:repeating-linear-gradient(115deg,#e6e0d9 0 6px,#efe9e3 6px 12px)}
+.yarn i.cur{background:repeating-linear-gradient(115deg,#7a8b93 0 6px,#8e9ba2 6px 12px);top:5px;bottom:5px}
+.rk .d{text-align:right;font:400 16px "Playfair Display",serif}.rk .d small{display:block;font:400 11px Aileron;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+.htn{font-size:12px;color:var(--mute);margin-top:12px}
+.hrow{display:grid;grid-template-columns:minmax(0,1fr) 110px 30px;gap:10px;align-items:end;padding-bottom:6px}
+.hrow input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;min-height:32px;font-size:13.5px;color:#3f3632}
+.xb{border:0;background:transparent;color:var(--mute);font-size:18px;min-height:30px;padding:0}
+@media (max-width:900px){.loom{grid-template-columns:1fr}}
+@media (max-width:700px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.ballg{grid-template-columns:1fr}.rk{grid-template-columns:22px minmax(0,1fr) 60px}.rk .yarn{grid-column:2/-1;grid-row:2}.knit button{font-size:10px;min-height:44px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/daily-habit-tracker/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Habit <span class="sig">tracker</span></h1><span class="lab" id="when"></span></div>
+ <section class="loom">
+  <div class="scarfw"><span class="k2">the scarf · one row a day, today on the needles</span><div id="scarf"></div><div class="knit" id="knit"></div></div>
+  <div class="balls"><span class="k2">a ball of yarn for every habit · it grows with the streak</span><div class="ballg" id="balls"></div></div>
+ </section>
+ <div class="c4" id="c4"></div>
+ <div class="seg" id="seg"><button data-v="whole" class="on">Whole scarf</button><button data-v="weeks">Weeks</button><button data-v="streaks">Streaks</button></div>
+ <div class="view on" id="v-whole"><div class="panel"><div class="sec"><h2>Twelve <span class="sig">weeks</span></h2><span class="lab" id="wsum"></span></div><div class="whole" id="whole"></div><p class="htn">Every stitch is a day. Tap one to knit it or unpick it: you can fix past days too.</p></div></div>
+ <div class="view" id="v-weeks"><div class="panel"><div class="sec"><h2>Week by <span class="sig">week</span></h2><span class="lab" id="ksum"></span></div><div style="overflow-x:auto"><table class="wk12" id="wk12"></table></div><p class="htn">Each pin shows the days done that week: blue when the weekly goal is reached, beige when the week ended short.</p></div></div>
+ <div class="view" id="v-streaks"><div class="panel"><div class="sec"><h2>The longest <span class="sig">threads</span></h2><span class="lab">current streak over your best</span></div><div class="rank" id="rank"></div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2"><label style="grid-column:1/-1"><span class="lab">Name</span><input id="s-name" maxlength="40"></label></div>
+ <h3 style="margin:18px 0 8px;font-size:20px">Habits and their goal a week</h3>
+ <div id="hlist"></div>
+ <div class="acts" style="margin-top:8px"><button id="h-add">Add a habit</button></div>
+ <p class="foot">A goal of 5 means any five days a week count as a win. Up to 10 habits.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-daily-habit-tracker";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dt=s=>new Date(s+"T12:00");
+const addD=(s,n)=>iso(new Date(+dt(s)+n*864e5));
+const YARN=["#7a8b93","#c9b9a6","#a9b6bd","#b8a99a","#8e9ba2","#d6c8b8","#60524b","#c9d4da","#9c8f86","#dde4e8"];
+let uid=1;const nid=()=>"h"+Date.now().toString(36)+(uid++);
+function demo(){const H=[["read 20 minutes",5,.72],["move 30 minutes",4,.62],["meditate",6,.8],["no sugar",5,.55],["journal",5,.6],["in bed by 23:00",5,.58],["learn Spanish",5,.66],["8000 steps",6,.7]];
+ const hs=H.map((h,i)=>({id:"x"+i,n:h[0],g:h[1]})),log={};let seed=5;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};const T=iso(today());
+ for(let k=83;k>=0;k--){const d=addD(T,-k);log[d]={};H.forEach((h,i)=>{let on=rnd()<h[2];if(i==2&&k<23)on=true;if(k==0&&[1,3,5].includes(i))on=false;if(on)log[d]["x"+i]=1})}
+ return {name:"",habits:hs,log}}
+function blank(){return {name:"",habits:[],log:{}}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.habits))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let VIEW="whole";
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+const on=(d,id)=>!!(S.log[d]&&S.log[d][id]);
+function cur(id){const T=iso(today());let d=on(T,id)?T:addD(T,-1),n=0;while(on(d,id)){n++;d=addD(d,-1)}return n}
+function best(id){const T=iso(today());let b=0,r=0;for(let k=180;k>=0;k--){if(on(addD(T,-k),id)){r++;b=Math.max(b,r)}else r=0}return b}
+const monday=s=>{const d=dt(s),w=(d.getDay()+6)%7;return addD(s,-w)};
+const weekCount=(id,m)=>{let c=0;for(let i=0;i<7;i++)if(on(addD(m,i),id))c++;return c};
+function stitch(x,y,w,h,col,done,id,d){const hw=w/2;
+ return `<g class="st" data-k="${id}|${d}"><path d="M${x} ${y} Q${x+hw*.35} ${y+h*.15} ${x+hw} ${y+h} Q${x+hw*.5} ${y+h*.95} ${x} ${y+h*.25}Z" fill="${done?col:"#fff"}" stroke="${done?col:"#e6e0d9"}" stroke-width="1"/><path d="M${x+w} ${y} Q${x+w-hw*.35} ${y+h*.15} ${x+hw} ${y+h} Q${x+hw*1.5} ${y+h*.95} ${x+w} ${y+h*.25}Z" fill="${done?col:"#fff"}" stroke="${done?col:"#e6e0d9"}" stroke-width="1" opacity="${done?.82:1}"/><title>${d}</title></g>`}
+function render(){save();
+ const T=iso(today()),H=S.habits,n=Math.max(1,H.length);
+ $("when").textContent=(S.name?S.name+" · ":"")+H.length+" habits · "+H.filter(h=>on(T,h.id)).length+" knitted today";
+ // scarf: last 21 days, today at bottom
+ const R=21,cw=Math.min(52,440/n),ch=16,W=cw*n+40,top=46,Hh=top+R*ch+40;
+ let s=`<rect x="20" y="${top-4}" width="${cw*n}" height="${R*ch+8}" rx="10" fill="#fbf9f7" stroke="#e6e0d9"/>`;
+ for(let i=0;i<n;i++)for(let f=0;f<3;f++){const fx=20+i*cw+cw*(f+1)/4;s+=`<path d="M${fx} ${top-4} q ${f%2?3:-3} 16 0 ${30-f*4}" stroke="${H[i]?YARN[i%10]:"#e6e0d9"}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>`}
+ for(let r=0;r<R;r++){const d=addD(T,-(R-1-r)),y=top+r*ch;H.forEach((h,i)=>{s+=stitch(20+i*cw+3,y+1,cw-6,ch-2,YARN[i%10],on(d,h.id),h.id,d)});
+  if(dt(d).getDay()==1)s+=`<text x="${20+cw*n+6}" y="${y+12}" font-family="Aileron" font-size="9" font-weight="700" fill="#8f8a85">${dt(d).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</text>`}
+ const ny=top+R*ch+10;s+=`<line x1="8" y1="${ny}" x2="${20+cw*n+14}" y2="${ny-6}" stroke="#b8a99a" stroke-width="5" stroke-linecap="round"/><circle cx="${20+cw*n+16}" cy="${ny-6}" r="5" fill="#9c8f86"/><line x1="8" y1="${ny+8}" x2="${20+cw*n+14}" y2="${ny+12}" stroke="#a9b6bd" stroke-width="5" stroke-linecap="round"/><circle cx="${20+cw*n+16}" cy="${ny+12}" r="5" fill="#8e9ba2"/><text x="20" y="${ny+30}" font-family="Aileron" font-size="10" font-weight="700" letter-spacing="1.5" fill="#60524b">TODAY ON THE NEEDLES</text>`;
+ $("scarf").innerHTML=H.length?`<svg viewBox="0 0 ${W+40} ${Hh}">${s}</svg>`:`<p class="lab" style="padding:30px 0">Add habits in Settings to cast on.</p>`;
+ $("knit").style.gridTemplateColumns=`repeat(${Math.min(n,5)},minmax(0,1fr))`;
+ $("knit").innerHTML=H.map(h=>`<button class="${on(T,h.id)?"on":""}" data-k="${h.id}|${T}"><b>${on(T,h.id)?"✓":"knit"}</b>${esc(h.n)}</button>`).join("");
+ // balls
+ const cs=H.map(h=>cur(h.id)),bs=H.map(h=>best(h.id)),mx=Math.max(1,...cs),m0=monday(T);
+ $("balls").innerHTML=H.map((h,i)=>{const c=cs[i],r=12+Math.min(18,c/mx*18),col=YARN[i%10],wc=weekCount(h.id,m0);
+  const lines=[0,1,2,3].map(j=>`<path d="M${31-r} ${31+(j-1.5)*r*.45} Q31 ${31+(j-1.5)*r*.45-r*.5} ${31+r} ${31+(j-1.5)*r*.45}" stroke="rgba(255,255,255,.55)" stroke-width="1.4" fill="none"/>`).join("");
+  return `<div class="ball${c&&c==mx?" best":""}"><svg viewBox="0 0 62 62"><circle cx="31" cy="31" r="${r}" fill="${col}"/>${lines}<path d="M${31+r*.7} ${31+r*.7} q 10 6 18 ${-4}" stroke="${col}" stroke-width="2" fill="none"/></svg><div><h4>${esc(h.n)}</h4><span class="sk"><b>${c}</b> days now · best ${bs[i]}</span><div class="wk">${[0,1,2,3,4,5,6].map(j=>`<i class="${on(addD(m0,j),h.id)?"on":""}${j<h.g?" goal":""}"></i>`).join("")}<span style="font-size:11px;color:#8f8a85;margin-left:4px">${wc}/${h.g}</span></div></div></div>`}).join("");
+ // cards
+ const total=Object.values(S.log).reduce((a,d)=>a+H.filter(h=>d[h.id]).length,0),bi=cs.indexOf(Math.max(...cs,0)),lw=addD(m0,-7),met=H.filter(h=>weekCount(h.id,lw)>=h.g).length;
+ $("c4").innerHTML=`<div><b>${total}</b><small>stitches knitted</small></div><div class="cool"><b>${H.length?cs[bi]:0} days</b><small>longest streak now${H.length&&cs[bi]?" · "+esc(H[bi].n):""}</small></div><div><b>${Math.max(0,...bs)} days</b><small>best streak ever</small></div><div><b>${met} of ${H.length}</b><small>goals reached last week</small></div>`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));
+ ["whole","weeks","streaks"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ // whole scarf horizontal: habits rows × 84 days
+ const D0=addD(m0,-77),sw=11,sh=20,lw2=150;let w2="";
+ H.forEach((h,i)=>{w2+=`<text x="0" y="${30+i*sh+14}" font-family="Aileron" font-size="11.5" fill="#3f3632">${esc(h.n.length>20?h.n.slice(0,19)+"…":h.n)}</text>`;for(let k=0;k<84;k++){const d=addD(D0,k);if(d>T)continue;w2+=stitch(lw2+k*sw,30+i*sh+3,sw-1,sh-6,YARN[i%10],on(d,h.id),h.id,d)}});
+ for(let wk=0;wk<12;wk++){const x=lw2+wk*7*sw;w2+=`<line x1="${x}" y1="22" x2="${x}" y2="${30+H.length*sh}" stroke="#e6e0d9"/><text x="${x+2}" y="16" font-family="Aileron" font-size="9" font-weight="700" fill="#8f8a85">${dt(addD(D0,wk*7)).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</text>`}
+ $("whole").innerHTML=`<svg viewBox="0 0 ${lw2+84*sw+10} ${40+H.length*sh}">${w2}</svg>`;
+ const dl=Object.keys(S.log).filter(d=>d>=D0&&d<=T).length;$("wsum").textContent=dl+" days on the scarf";
+ // weeks
+ let t=`<thead><tr><th>habit</th>${Array.from({length:12},(_,w)=>`<th>${dt(addD(D0,w*7)).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}</th>`).join("")}<th>goal weeks</th></tr></thead><tbody>`;
+ let gw=0;H.forEach(h=>{let ok=0;t+=`<tr><td>${esc(h.n)} <small style="color:#8f8a85">${h.g}/wk</small></td>`+Array.from({length:12},(_,w)=>{const m=addD(D0,w*7),c=weekCount(h.id,m),past=addD(m,7)<=T,nw=m==m0,fu=m>T;if(c>=h.g&&!fu)ok++;return `<td><span class="pin"><span class="${fu?"fu":c>=h.g?"met":past?"miss":""}${nw?" now":""}">${fu?"·":c}</span></span></td>`}).join("")+`<td class="tot">${ok}</td></tr>`;gw+=ok});
+ $("wk12").innerHTML=t+"</tbody>";$("ksum").textContent=gw+" weekly goals reached";
+ // streaks
+ const order=H.map((h,i)=>i).sort((a,b)=>cs[b]-cs[a]||bs[b]-bs[a]),bm=Math.max(1,...bs);
+ $("rank").innerHTML=order.map((i,j)=>`<div class="rk"><span class="n">${j+1}</span><span class="nm">${esc(H[i].n)}<small>goal ${H[i].g} a week</small></span><div class="yarn"><i class="best" style="width:${bs[i]/bm*100}%"></i><i class="cur" style="width:${cs[i]/bm*100}%"></i></div><span class="d">${cs[i]} d<small>best ${bs[i]} d</small></span></div>`).join("")||`<p class="lab">Add habits in Settings.</p>`;
+}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-k],button");if(!g)return;const d=g.dataset;
+ if(d.k){const [id,day]=d.k.split("|");if(day>iso(today()))return;S.log[day]=S.log[day]||{};if(S.log[day][id])delete S.log[day][id];else{S.log[day][id]=1;const h=S.habits.find(x=>x.id==id),c=cur(id);if(day==iso(today())&&h)toast(c>1?h.n+" · "+c+" days in a row":h.n+" knitted ✓")}render();return}
+ if(d.v){VIEW=d.v;render();return}
+ if(d.hdel!=null){if(confirm("Remove this habit?")){S.habits.splice(+d.hdel,1);hlist()}return}
+});
+function hlist(){$("hlist").innerHTML=S.habits.map((h,i)=>`<div class="hrow"><input data-hf="${i}|n" value="${esc(h.n)}" aria-label="habit"><input type="number" min="1" max="7" data-hf="${i}|g" value="${h.g}" aria-label="goal a week"><button class="xb" data-hdel="${i}" aria-label="remove">×</button></div>`).join("")||`<p class="lab">No habits yet.</p>`}
+$("hlist").addEventListener("change",e=>{const f=e.target.dataset.hf;if(!f)return;const [i,k]=f.split("|");S.habits[+i][k]=k=="g"?Math.min(7,Math.max(1,+e.target.value||1)):e.target.value.trim();save()});
+$("h-add").onclick=()=>{if(S.habits.length>=10){toast("Up to 10 habits");return}S.habits.push({id:nid(),n:"new habit",g:5});hlist()};
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";hlist();$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.habits))throw 0;S=o;close()}catch(e){alert("That doesn't look like Habit Tracker data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own habits?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>

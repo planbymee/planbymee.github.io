@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tenant and Lease Tracker · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><body>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.tt-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:16px;margin-bottom:18px}
+.icom{background:linear-gradient(160deg,#b8b4b0,#8f8a85);border-radius:30px;padding:18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 10px 22px rgba(63,54,50,.22);display:flex;flex-direction:column;gap:12px}
+.icom .grill{height:44px;border-radius:14px;background:repeating-radial-gradient(circle at 6px 6px,#3f3632 0 2px,transparent 2.5px 10px);background-size:10px 10px;background-color:#60524b;opacity:.9}
+.icom .lcd{background:#c9d4da;border-radius:10px;padding:8px 12px;font:700 12px Aileron;letter-spacing:.12em;text-transform:uppercase;color:#3f3632;box-shadow:inset 0 2px 5px rgba(0,0,0,.25);display:flex;justify-content:space-between;gap:8px}
+.icom .lcd span:last-child{color:#60524b}
+.bells{display:flex;flex-direction:column;gap:8px}
+.bell{display:grid;grid-template-columns:14px minmax(0,1fr) 46px;gap:10px;align-items:center;background:#f7f5f4;border:0;border-radius:12px;padding:6px 8px 6px 12px;min-height:46px;text-align:left;box-shadow:inset 0 -2px 0 #dcd5cd;cursor:pointer;color:#3f3632}
+.bell.sel{background:#fff;outline:2px solid #60524b}
+.bell .led{width:11px;height:11px;border-radius:50%;background:#a9b6bd;box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 8px #a9b6bd}
+.bell .led.warn{background:#e3d9ce;box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 9px #cdbfb1;animation:blink 1.4s infinite}
+.bell .led.off{background:#b8b4b0;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+@keyframes blink{50%{opacity:.35}}
+.bell .nm2{font:400 16px "Playfair Display",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bell .nm2 small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.bell .push{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#dde4e8 60%,#a9b6bd);box-shadow:0 3px 0 #7a8b93;justify-self:end}
+.bell:active .push{transform:translateY(2px);box-shadow:0 1px 0 #7a8b93}
+.dos{background:#fff;border:1px solid var(--soft);border-radius:26px;padding:18px 20px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:start}
+.dos .tab9{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px dashed #e6e0d9;padding-bottom:10px}
+.dos .tab9 h3{font-size:28px}.dos .tab9 .lab{text-align:right}
+.hg svg{width:100%;height:auto;display:block}
+.dfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dfacts div{background:#f7f5f4;border-radius:12px;padding:8px 11px}.dfacts b{display:block;font:400 19px "Playfair Display",serif}.dfacts small{font-size:11.5px;color:var(--mute)}
+.dfacts div.hot{background:#e3d9ce}.dfacts div.cool{background:#dde4e8}
+.docs{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.dchk{min-height:34px;border-radius:99px;padding:0 14px;font-size:13px;display:flex;align-items:center;gap:6px}
+.dchk.ok{background:#7a8b93;border-color:#7a8b93;color:#fff}.dchk.miss{background:#e3d9ce;border-color:#e3d9ce}
+.c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.c4 div{background:#fff;border:1px solid var(--soft);border-radius:16px;padding:12px 14px}.c4 b{display:block;font:400 26px "Playfair Display",serif}.c4 small{font-size:12px;color:var(--mute)}
+.c4 div.hot{background:#e3d9ce;border-color:#e3d9ce}.c4 div.cool{background:#dde4e8;border-color:#dde4e8}
+.hgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.hgc{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:12px;text-align:center;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.hgc h4{font:400 17px "Playfair Display",serif;margin:0}.hgc small{font-size:12px;color:var(--mute)}
+.hgc svg{width:100%;max-width:110px;height:auto;margin:0 auto;display:block}
+.hgc .st2{font:700 10px Aileron;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:3px 8px;align-self:center;background:#dde4e8}
+.hgc .st2.w{background:#e3d9ce}.hgc .st2.e{background:#f7f5f4;color:var(--mute)}
+.book{background:#f7f5f4;border-radius:22px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;box-shadow:0 2px 8px rgba(63,54,50,.1)}
+.pg{background:#fff;padding:16px 18px;min-height:300px;background-image:repeating-linear-gradient(#fff 0 31px,#e6e0d9 31px 32px)}
+.pg.l{border-radius:14px 0 0 14px;box-shadow:inset -10px 0 14px -10px rgba(63,54,50,.25)}.pg.r{border-radius:0 14px 14px 0;box-shadow:inset 10px 0 14px -10px rgba(63,54,50,.25)}
+.rbr{display:grid;grid-template-columns:minmax(0,1fr) repeat(12,22px);gap:3px;align-items:center;height:32px;font-size:13px}
+.rbr.hd{font:700 9.5px Aileron;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}.rbr.hd span{text-align:center}
+.rbr .tn{font:400 15px "Playfair Display",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt{width:22px;height:22px;border-radius:50%;border:1px solid #dcd5cd;background:transparent;padding:0;min-height:0;font-size:12px;color:#fff;line-height:1}
+.mt.ok{background:#7a8b93;border-color:#7a8b93}.mt.miss{background:#e3d9ce;border-color:#e3d9ce}.mt.out{border-style:dashed;opacity:.35;cursor:default}
+.pg.r .sums div{display:grid;grid-template-columns:minmax(0,1fr) 92px 90px;white-space:nowrap;gap:8px;height:32px;align-items:center;font-size:13px}
+.pg.r .sums b{font:400 15px "Playfair Display",serif;text-align:right}.pg.r .sums span:nth-child(2){text-align:center;color:var(--mute)}
+.pg.r .sums .m1{background:#e3d9ce;border-radius:99px;padding:0 6px;color:#3f3632}
+.cork{background:#e3d9ce;background-image:radial-gradient(#d6c8b8 1px,transparent 1.5px),radial-gradient(#ece3d8 1px,transparent 1.5px);background-size:9px 9px,13px 13px;background-position:0 0,4px 6px;border-radius:22px;padding:22px;border:10px solid #8f8a85;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}
+.pin{background:#fffaf2;padding:16px 12px 12px;position:relative;box-shadow:0 4px 8px rgba(63,54,50,.2);font-size:13px;display:flex;flex-direction:column;gap:4px;min-height:130px}
+.pin:nth-child(3n){transform:rotate(-2deg)}.pin:nth-child(3n+1){transform:rotate(1.5deg)}.pin:nth-child(4n+2){transform:rotate(-.6deg)}
+.pin::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#7a8b93);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.pin.over{background:#f7ece4}.pin.over::before{background:radial-gradient(circle at 35% 35%,#fff,#60524b)}
+.pin.done{opacity:.5}
+.pin .dd{font:700 10px Aileron;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.pin h4{font:400 17px "Playfair Display",serif;margin:0}.pin p{margin:0;color:#60524b}
+.pin .pa{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.pin .pa button{min-height:28px;font-size:12px;border-radius:99px;padding:0 10px}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:16px;grid-template-columns:140px minmax(0,1fr) 150px minmax(0,1.4fr) auto}
+.adds input,.adds select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.jar-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:16px}
+.jar{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.jar svg{width:90px;height:auto;margin:0 auto;display:block}.jar h4{font:400 17px "Playfair Display",serif;margin:0}.jar small{font-size:12px;color:var(--mute)}
+.jar input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:center;min-height:32px;font-size:14px}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+.ttn{font-size:12px;color:var(--mute);margin-top:12px}
+.tlist{display:flex;flex-direction:column;gap:10px}
+.trow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;align-items:end;padding:0 30px 12px 0;border-bottom:1px dashed #e6e0d9;position:relative}.trow .xb{position:absolute;right:0;top:14px}
+.trow label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mute)}
+.trow input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;min-height:32px;font-size:13.5px;color:#3f3632}
+.xb{border:0;background:transparent;color:var(--mute);font-size:18px;min-height:30px;padding:0}
+@media (max-width:900px){.tt-top{grid-template-columns:1fr}.book{grid-template-columns:1fr}.pg.l,.pg.r{border-radius:14px}.adds{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.trow{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.c4{grid-template-columns:repeat(2,minmax(0,1fr))}.dos{grid-template-columns:1fr}.dos .hg{max-width:150px;margin:0 auto}.pg{background-image:none}.rbr{grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;height:auto;padding:4px 0;justify-items:center}.rbr .tn{grid-column:1/-1;justify-self:start}.rbr.hd span:first-child{grid-column:1/-1;justify-self:start}.mt{width:20px;height:20px;font-size:10px}.pg.r .sums div{grid-template-columns:minmax(0,1fr) 78px 74px}.pg.r .sums .tn{overflow:hidden;text-overflow:ellipsis}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/tenant-lease-tracker/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Tenants <span class="sig">and leases</span></h1><span class="lab" id="when"></span></div>
+ <section class="tt-top">
+  <div class="icom"><div class="grill"></div><div class="lcd"><span id="lcd1"></span><span id="lcd2"></span></div><div class="bells" id="bells"></div></div>
+  <div class="dos" id="dos"></div>
+ </section>
+ <div class="c4" id="c4"></div>
+ <div class="seg" id="seg"><button data-v="hg" class="on">Hourglasses</button><button data-v="book">Rent book</button><button data-v="board">Notice board</button><button data-v="jars">Deposits</button></div>
+ <div class="view on" id="v-hg"><div class="panel"><div class="sec"><h2>Time left on <span class="sig">each lease</span></h2><span class="lab" id="hsum"></span></div><div class="hgs" id="hgs"></div><p class="ttn">The sand falls as the lease runs. A blinking light on the intercom means it's time to talk about renewal, or a document is missing.</p></div></div>
+ <div class="view" id="v-book"><div class="panel"><div class="sec"><h2>The rent <span class="sig">book</span></h2><span class="lab" id="bsum"></span></div><div class="scroll"><div class="book"><div class="pg l" id="pgl"></div><div class="pg r" id="pgr"></div></div></div><p class="ttn">Tap a month when the rent arrives. Beige means it was due inside the lease and is still missing; dashed months are outside the lease.</p></div></div>
+ <div class="view" id="v-board"><div class="panel"><div class="sec"><h2>The notice <span class="sig">board</span></h2><span class="lab" id="nsum"></span></div>
+  <div class="adds"><input type="date" id="e-d" aria-label="date"><select id="e-t" aria-label="tenant"></select><select id="e-y" aria-label="type"></select><input id="e-w" maxlength="60" placeholder="what has to happen"><button class="solid" id="e-add">Pin it</button></div>
+  <div class="cork" id="cork"></div></div></div>
+ <div class="view" id="v-jars"><div class="panel"><div class="sec"><h2>Deposit <span class="sig">jars</span></h2><span class="lab" id="jsum"></span></div><div class="jar-g" id="jars"></div><p class="ttn">Each jar holds the deposit you received. Type what you gave back when a tenant leaves; the rest stays in the jar. A planner, not legal advice.</p></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Name</span><input id="s-name" maxlength="40"></label>
+  <label><span class="lab">Currency</span><input id="s-cur" maxlength="4"></label>
+  <label style="grid-column:1/-1"><span class="lab">Talk about renewal this many days before the notice date</span><input id="s-ahead" type="number" min="0" max="180"></label>
+  <label style="grid-column:1/-1"><span class="lab">Event types (comma separated)</span><input id="s-ty" maxlength="300"></label>
+ </div>
+ <h3 style="margin:18px 0 8px;font-size:20px">Tenants</h3>
+ <div class="tlist" id="tlist"></div>
+ <div class="acts" style="margin-top:10px"><button id="t-add">Add a tenant</button></div>
+ <p class="foot">Dates: move-in, lease end and notice in days. A planner, not legal advice: check your contract and local rules.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-tenant-lease-tracker";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dt=s=>new Date(s+"T12:00");
+const fd=s=>s?dt(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit"}):"";
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DAY=864e5;
+function demo(){const t=today(),Y=t.getFullYear(),D=(y,m,d)=>iso(new Date(y,m-1,d,12)),add=n=>iso(new Date(+t+n*DAY));
+ const T=[
+  {n:"Giulia Neri",u:"Via Roma flat",c:"giulia.neri@mail.com",i:D(Y-2,3,1),e:D(Y+1,2,28),nd:60,r:950,dp:1900,ret:0,id:1,ct:1,inv:1},
+  {n:"Mark Evans",u:"Seaside studio",c:"+39 333 120 4455",i:D(Y-1,6,1),e:D(Y+2,5,31),nd:90,r:650,dp:1300,ret:0,id:1,ct:1,inv:0},
+  {n:"The Okafor family",u:"Garden house",c:"okafor.home@mail.com",i:D(Y-3,9,1),e:D(Y+1,8,31),nd:90,r:1400,dp:2800,ret:0,id:1,ct:1,inv:1},
+  {n:"Luca Bassi",u:"City garage",c:"+39 347 880 1290",i:D(Y-1,2,1),e:add(40),nd:30,r:120,dp:240,ret:0,id:1,ct:1,inv:1},
+  {n:"Anna Rossi",u:"Loft 3B",c:"anna.rossi@mail.com",i:D(Y-2,11,1),e:D(Y,10,31),nd:60,r:1100,dp:2200,ret:2000,id:1,ct:1,inv:1},
+  {n:"Tom Becker",u:"Room 2",c:"tom.becker@mail.com",i:D(Y,12,1)>iso(t)?D(Y,t.getMonth()+1,1):D(Y,12,1),e:D(Y+1,11,30),nd:30,r:480,dp:960,ret:0,id:1,ct:1,inv:1}];
+ const cm=t.getMonth(),pay={};T.forEach((x,k)=>{pay[k]={};for(let m=0;m<=cm;m++){const k2=Y+"-"+String(m+1).padStart(2,"0");if(due(x,k2)&&!((k==1||k==2)&&m==cm))pay[k][k2]=1}});
+ const ev=[[-276,2,"inspection","yearly check, all fine",1],[-100,2,"rent review","agreed same rent",1],[-43,4,"key handover","keys back, meter readings taken",1],[-23,4,"deposit return","returned 2,000, kept 200 for repairs",1],[-12,5,"key handover","two keys and the fob",1],[-5,1,"repair request","boiler makes noise",0],[7,0,"renewal talk","ask if she wants to renew",0],[10,3,"notice","confirm renewal or end",0],[12,1,"inspection","check the inventory and sign it",0],[33,2,"inspection","yearly check",0],[69,5,"other","smoke alarm test",0]].map(([o,k,y,w,d])=>({d:add(o),t:T[k].n,y,w,done:d}));
+ return {name:"Our tenants",cur:"€",ahead:30,types:["inspection","renewal talk","notice","repair request","rent review","deposit return","key handover","other"],ten:T,pay,ev}}
+function due(x,k){const s=x.i.slice(0,7),e=x.e.slice(0,7);return k>=s&&k<=e}
+function blank(){const d=demo();return {name:"",cur:"€",ahead:30,types:d.types,ten:[],pay:{},ev:[]}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.ten))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let VIEW="hg",SEL=0;
+const money=v=>(v<0?"-":"")+(S.cur||"")+Math.round(Math.abs(v)).toLocaleString("en-GB");
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+function info(x){const t=+today(),i=+dt(x.i),e=+dt(x.e),talk=e-(+x.nd||0)*DAY,docs=(x.id?1:0)+(x.ct?1:0)+(x.inv?1:0);
+ let st="active";if(e<t)st="ended";else if(i>t)st="starting";else if(talk-t<=(+S.ahead||0)*DAY)st="renewal due";else if(docs<3)st="docs missing";
+ const frac=e<=i?1:Math.min(1,Math.max(0,(t-i)/(e-i)));return {st,frac,left:Math.ceil((e-t)/DAY),talk:iso(new Date(talk)),docs}}
+function hourglass(f,w,warn){const top=1-f,H=150,W=100;const ty=10+60*(1-top),by=140-60*f;
+ const sand=warn?"#cdbfb1":"#a9b6bd";
+ return `<svg viewBox="0 0 ${W} ${H}"><defs><clipPath id="hc${w}"><path d="M14 10 H86 C86 48 56 62 52 75 C56 88 86 102 86 140 H14 C14 102 44 88 48 75 C44 62 14 48 14 10Z"/></clipPath></defs>
+ <rect x="6" y="2" width="88" height="8" rx="3" fill="#60524b"/><rect x="6" y="140" width="88" height="8" rx="3" fill="#60524b"/>
+ <path d="M14 10 H86 C86 48 56 62 52 75 C56 88 86 102 86 140 H14 C14 102 44 88 48 75 C44 62 14 48 14 10Z" fill="#f7f5f4" stroke="#b8b4b0" stroke-width="1.5"/>
+ <g clip-path="url(#hc${w})"><rect x="0" y="${ty}" width="100" height="${75-ty}" fill="${sand}"/><rect x="0" y="${by}" width="100" height="${140-by}" fill="${sand}"/>${f>0&&f<1?`<rect x="49.2" y="75" width="1.6" height="${by-75}" fill="${sand}"><animate attributeName="opacity" values="1;.4;1" dur="1.2s" repeatCount="indefinite"/></rect>`:""}</g></svg>`}
+function render(){save();
+ const t=today(),Y=t.getFullYear(),cm=t.getMonth(),ck=Y+"-"+String(cm+1).padStart(2,"0");
+ if(SEL>=S.ten.length)SEL=0;
+ const I=S.ten.map(info),cur=S.ten.map((x,k)=>[x,k]).filter(([x,k])=>I[k].st!="ended");
+ $("when").textContent=cur.length+" tenants · "+money(cur.reduce((s,[x])=>s+(+x.r||0),0))+" a month";
+ const att=I.filter(i=>i.st=="renewal due"||i.st=="docs missing").length;
+ $("lcd1").textContent=S.name||"the building";$("lcd2").textContent=att?att+" need attention":"all calm";
+ $("bells").innerHTML=S.ten.map((x,k)=>{const i=I[k],l=i.st=="ended"?"off":(i.st=="renewal due"||i.st=="docs missing")?"warn":"";return `<button class="bell${k==SEL?" sel":""}" data-bell="${k}"><span class="led ${l}"></span><span class="nm2">${esc(x.n)}<small>${esc(x.u)} · ${i.st}</small></span><span class="push"></span></button>`}).join("")||`<p class="lab">Add tenants in Settings.</p>`;
+ // dossier
+ const x=S.ten[SEL];
+ if(x){const i=I[SEL],paid=Object.keys(S.pay[SEL]||{}).filter(k=>k.startsWith(Y+"")).length,dm=MS.filter((_,m)=>m<=cm&&due(x,Y+"-"+String(m+1).padStart(2,"0"))).length;
+  $("dos").innerHTML=`<div class="tab9"><h3>${esc(x.n)}</h3><span class="lab">${esc(x.u)}<br>${esc(x.c)}</span></div>
+  <div class="hg">${hourglass(i.frac,"d",i.st=="renewal due")}</div>
+  <div class="dfacts"><div class="${i.st=="renewal due"?"hot":"cool"}"><b>${i.st=="ended"?"ended":i.left+" days"}</b><small>${i.st=="ended"?"lease ended "+fd(x.e):"left · lease ends "+fd(x.e)}</small></div>
+   <div><b>${fd(i.talk)}</b><small>talk by · ${x.nd} days' notice</small></div>
+   <div><b>${money(x.r)}</b><small>rent a month</small></div>
+   <div class="${dm-paid>0?"hot":""}"><b>${paid} of ${dm}</b><small>months paid this year</small></div></div>
+  <div class="docs">${[["id","ID"],["ct","contract"],["inv","inventory"]].map(([k2,l])=>`<button class="dchk ${x[k2]?"ok":"miss"}" data-doc="${k2}">${x[k2]?"✓":"○"} ${l}</button>`).join("")}<button class="dchk" data-call="1">✉ ${esc(x.c?"contact":"no contact")}</button></div>`}
+ else $("dos").innerHTML=`<div class="tab9"><h3>No tenants yet</h3></div><p class="lab" style="grid-column:1/-1">Open Settings to add your first tenant.</p>`;
+ // cards
+ const mDue=cur.filter(([x])=>due(x,ck)),mPaid=mDue.filter(([x,k])=>(S.pay[k]||{})[ck]).length;
+ const held=S.ten.reduce((s,x)=>s+Math.max(0,(+x.dp||0)-(+x.ret||0))*(+x.ret?0:1),0);
+ const over=S.ev.filter(e=>!e.done&&e.d<iso(t)).length;
+ $("c4").innerHTML=`<div class="cool"><b>${mPaid} of ${mDue.length}</b><small>paid this month</small></div><div><b>${money(held)}</b><small>deposits held</small></div><div class="${att?"hot":""}"><b>${att}</b><small>need attention</small></div><div class="${over?"hot":""}"><b>${S.ev.filter(e=>!e.done).length}</b><small>open events · ${over} overdue</small></div>`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));
+ ["hg","book","board","jars"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ // hourglasses
+ $("hsum").textContent=I.filter(i=>i.st=="renewal due").length+" renewals to talk about";
+ $("hgs").innerHTML=S.ten.map((x,k)=>{const i=I[k];return `<div class="hgc" data-bell="${k}">${hourglass(i.frac,k,i.st=="renewal due")}<h4>${esc(x.n)}</h4><small>${i.st=="ended"?"ended "+fd(x.e):i.st=="starting"?"starts "+fd(x.i):i.left+" days left"}</small><span class="st2 ${i.st=="renewal due"||i.st=="docs missing"?"w":i.st=="ended"?"e":""}">${i.st}</span></div>`}).join("");
+ // rent book
+ let L=`<div class="rbr hd"><span style="text-align:left">${Y}</span>${MS.map(m=>`<span>${m[0]}</span>`).join("")}</div>`,R=`<div class="sums"><div style="font:700 9.5px Aileron;letter-spacing:.06em;color:var(--mute);text-transform:uppercase"><span>tenant</span><span>paid / due</span><span style="text-align:right">collected</span></div>`;let tc=0,te=0,miss=0;
+ S.ten.forEach((x,k)=>{let p=0,d=0;L+=`<div class="rbr"><span class="tn">${esc(x.n)}</span>${MS.map((_,m)=>{const k2=Y+"-"+String(m+1).padStart(2,"0"),du=due(x,k2),pd=(S.pay[k]||{})[k2],ms=du&&!pd&&m<=cm;if(du&&m<=cm)d++;if(pd)p++;if(ms)miss++;return `<button class="mt ${pd?"ok":ms?"miss":du?"":"out"}" data-mt="${k}|${k2}" title="${MS[m]}">${pd?"✓":""}</button>`}).join("")}</div>`;
+  tc+=p*(+x.r||0);te+=d*(+x.r||0);R+=`<div><span class="tn" style="font:400 15px 'Playfair Display',serif">${esc(x.n)}</span><span>${p} / ${d}${d-p>0?` <span class="m1">${d-p}</span>`:""}</span><b>${money(p*(+x.r||0))}</b></div>`});
+ R+=`<div style="border-top:1px solid #60524b"><span><b style="text-align:left">total</b></span><span>${miss} missing</span><b>${money(tc)}</b></div></div>`;
+ $("pgl").innerHTML=L;$("pgr").innerHTML=R;$("bsum").textContent=money(tc)+" collected · "+money(te)+" expected so far";
+ // board
+ const et=$("e-t").value,ey=$("e-y").value;
+ $("e-t").innerHTML=S.ten.map(x=>`<option${x.n==et?" selected":""}>${esc(x.n)}</option>`).join("")||"<option value=''>add a tenant first</option>";
+ $("e-y").innerHTML=S.types.map(y=>`<option${y==ey?" selected":""}>${esc(y)}</option>`).join("");
+ if(!$("e-d").value)$("e-d").value=iso(t);
+ const T0=iso(t),soon=iso(new Date(+t+14*DAY));
+ const ev=S.ev.map((e,k)=>[e,k]).sort((a,b)=>(a[0].done-b[0].done)||a[0].d.localeCompare(b[0].d));
+ $("nsum").textContent=S.ev.filter(e=>!e.done).length+" open · "+over+" overdue · "+S.ev.filter(e=>!e.done&&e.d>=T0&&e.d<=soon).length+" in the next 14 days";
+ $("cork").innerHTML=ev.map(([e,k])=>{const o=!e.done&&e.d<T0;return `<div class="pin${o?" over":""}${e.done?" done":""}"><span class="dd">${fd(e.d)} · ${o?"overdue":e.done?"done":e.d<=soon?"soon":"planned"}</span><h4>${esc(e.y)}</h4><p>${esc(e.t)}</p><span>${esc(e.w)}</span><div class="pa"><button data-done="${k}">${e.done?"undo":"✓ done"}</button><button class="xb" data-edel="${k}" aria-label="remove">×</button></div></div>`}).join("")||`<p class="lab">Nothing pinned yet.</p>`;
+ // jars
+ $("jsum").textContent=money(held)+" held · "+money(S.ten.reduce((s,x)=>s+(+x.ret||0),0))+" given back";
+ $("jars").innerHTML=S.ten.map((x,k)=>{const dp=+x.dp||0,rt=+x.ret||0,lv=dp?Math.max(0,(dp-rt)/dp):0,fill=rt?lv*.7:1,h=Math.round(80*fill),kept=rt?dp-rt:0;
+  return `<div class="jar"><svg viewBox="0 0 90 120"><rect x="22" y="4" width="46" height="12" rx="4" fill="#60524b"/><path d="M18 22 Q18 16 26 16 H64 Q72 16 72 22 V108 Q72 116 62 116 H28 Q18 116 18 108Z" fill="#f7f5f4" stroke="#b8b4b0" stroke-width="2"/><clipPath id="jc${k}"><path d="M18 22 Q18 16 26 16 H64 Q72 16 72 22 V108 Q72 116 62 116 H28 Q18 116 18 108Z"/></clipPath><g clip-path="url(#jc${k})"><rect x="0" y="${116-h}" width="90" height="${h}" fill="${rt?"#e3d9ce":"#a9b6bd"}"/>${[...Array(Math.max(0,Math.round(h/12)))].map((_,c)=>`<ellipse cx="${30+(c%3)*15}" cy="${112-c*11}" rx="9" ry="3" fill="${rt?"#cdbfb1":"#7a8b93"}" opacity=".6"/>`).join("")}</g></svg><h4>${esc(x.n)}</h4><small>${money(dp)} received${rt?" · "+money(rt)+" back · "+money(kept)+" kept":" · held"}</small><input type="number" min="0" placeholder="given back" value="${rt||""}" data-ret="${k}" aria-label="given back"></div>`}).join("")||`<p class="lab">Add tenants in Settings.</p>`;
+}
+document.addEventListener("click",e=>{const t=e.target.closest("button,.hgc");if(!t)return;const d=t.dataset;
+ if(d.bell!=null){SEL=+d.bell;render();return}
+ if(d.v){VIEW=d.v;render();return}
+ if(d.doc){const x=S.ten[SEL];x[d.doc]=x[d.doc]?0:1;render();return}
+ if(d.call){const x=S.ten[SEL];if(x&&x.c){try{navigator.clipboard.writeText(x.c)}catch(e){}toast("Contact copied: "+x.c)}return}
+ if(d.mt){const [k,k2]=d.mt.split("|");if(t.classList.contains("out"))return;S.pay[k]=S.pay[k]||{};if(S.pay[k][k2])delete S.pay[k][k2];else S.pay[k][k2]=1;render();return}
+ if(d.done!=null){const ev=S.ev[+d.done];ev.done=ev.done?0:1;render();return}
+ if(d.edel!=null){if(confirm("Unpin this event?")){S.ev.splice(+d.edel,1);render()}return}
+ if(d.tdel!=null){if(confirm("Remove this tenant?")){const k=+d.tdel;S.ten.splice(k,1);const np={};Object.keys(S.pay).forEach(i=>{i=+i;if(i<k)np[i]=S.pay[i];else if(i>k)np[i-1]=S.pay[i]});S.pay=np;tlist()}return}
+});
+document.addEventListener("change",e=>{const r=e.target.dataset.ret;if(r!=null){S.ten[+r].ret=Math.max(0,+e.target.value||0);render()}});
+$("e-add").onclick=()=>{const w=$("e-w").value.trim(),tn=$("e-t").value;if(!tn){toast("Add a tenant in Settings first");return}if(!$("e-d").value){toast("Pick a date");return}S.ev.push({d:$("e-d").value,t:tn,y:$("e-y").value,w,done:0});$("e-w").value="";toast("Pinned · "+$("e-y").value);render()};
+function tlist(){$("tlist").innerHTML=S.ten.map((x,k)=>`<div class="trow">${[["n","tenant","text"],["u","unit","text"],["c","contact","text"],["r","rent a month","number"],["i","move-in","date"],["e","lease end","date"],["nd","notice (days)","number"],["dp","deposit","number"]].map(([f,l,ty])=>`<label>${l}<input type="${ty}" data-tf="${k}|${f}" value="${esc(x[f])}"></label>`).join("")}<button class="xb" data-tdel="${k}" aria-label="remove">×</button></div>`).join("")||`<p class="lab">No tenants yet.</p>`}
+$("tlist").addEventListener("change",e=>{const f=e.target.dataset.tf;if(!f)return;const [k,n]=f.split("|"),num=["r","nd","dp"].includes(n);S.ten[+k][n]=num?Math.max(0,+e.target.value||0):e.target.value.trim();save()});
+$("t-add").onclick=()=>{const t=today();S.ten.push({n:"New tenant",u:"",c:"",i:iso(t),e:iso(new Date(t.getFullYear()+1,t.getMonth(),t.getDate()-1,12)),nd:60,r:0,dp:0,ret:0,id:0,ct:0,inv:0});tlist()};
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-cur").value=S.cur||"";$("s-ahead").value=S.ahead;$("s-ty").value=S.types.join(", ");tlist();$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("s-cur").addEventListener("input",e=>{S.cur=e.target.value.trim();save()});
+$("s-ahead").addEventListener("change",e=>{S.ahead=Math.min(180,Math.max(0,+e.target.value||0));save()});
+$("s-ty").addEventListener("change",e=>{const r=e.target.value.split(",").map(x=>x.trim()).filter(Boolean);if(r.length)S.types=r.slice(0,12);save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.ten))throw 0;S=o;close()}catch(e){alert("That doesn't look like Tenant and Lease data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own tenants?")){S=blank();SEL=0;close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();SEL=0;close()}};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Application Tracker · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.pp-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.pp-sky{position:relative;border-radius:28px;background:linear-gradient(180deg,#dde4e8 0%,#eef2f4 60%,#f7f5f4 100%);padding:16px 16px 0;overflow:hidden;border:1px solid var(--line)}
+.pp-zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.pp-z{min-height:240px;border-right:1px dashed rgba(142,155,162,.45);padding:6px 8px 40px;position:relative}
+.pp-z:last-child{border-right:0}.pp-z h3{margin:0 0 8px;font:700 10px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8e9ba2;display:flex;justify-content:space-between}
+.pp-p{display:flex;align-items:center;gap:6px;margin:6px 0;cursor:pointer;background:none;border:0;padding:4px 6px;min-height:0;border-radius:12px;text-align:left;width:100%;transition:transform .3s}
+.pp-p:hover,.pp-p.sel{background:rgba(255,255,255,.75)}.pp-p.sel{box-shadow:0 0 0 1.5px #60524b}
+.pp-p svg{flex:none;width:30px;height:22px;animation:pp-bob 3s ease-in-out infinite alternate}.pp-p:nth-child(2n) svg{animation-delay:-1.4s}
+@keyframes pp-bob{from{transform:translateY(-2px) rotate(-3deg)}to{transform:translateY(2px) rotate(2deg)}}
+.pp-p b{display:block;font:400 13.5px "Playfair Display",serif;color:#60524b;line-height:1.15}.pp-p small{display:block;font-size:10.5px;color:#8f8a85}
+.pp-p.due small{color:#60524b;font-weight:700}
+.pp-string{display:none}
+.pp-tray{border-top:1.5px dotted #a9b6bd;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 -16px;padding:10px 16px;background:#e6e0d9;font-size:11.5px;color:#60524b}
+.pp-tray span{font:700 10px Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8f8a85;margin-right:6px}
+.pp-tray button{min-height:24px;border-radius:99px;padding:0 10px;font-size:11px;background:#f7f5f4}
+.pp-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.pp-panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 18px}
+.pp-f{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.pp-f label{display:block}.pp-f input,.pp-f select,.pp-f textarea{width:100%;min-height:36px;border:0;border-bottom:1px solid var(--line);background:transparent;font:inherit;font-size:14px;color:#60524b}
+.pp-f textarea{min-height:46px;resize:vertical;font-size:13px}.pp-f .w{grid-column:1/-1}
+.pp-stg{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pp-stg button{min-height:30px;border-radius:99px;padding:0 12px;font-size:12px}.pp-stg button.on{background:#7a8b93;color:#fff;border-color:#7a8b93}
+.pp-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pp-acts button{min-height:34px;border-radius:10px;padding:0 12px;font-size:12.5px}
+.pp-iv div.r{display:grid;grid-template-columns:80px minmax(0,1fr) 52px 52px 52px 26px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8;font-size:12.5px}
+.pp-iv button.t{min-height:24px;border-radius:99px;font-size:10.5px;padding:0 6px}.pp-iv button.t.on{background:#7a8b93;color:#fff;border-color:#7a8b93}.pp-iv .x{min-height:24px;width:24px;padding:0;border-radius:7px;font-size:11px}
+.pp-ivf{display:grid;grid-template-columns:120px 70px 1fr auto;gap:6px;margin-top:8px}.pp-ivf input,.pp-ivf select{min-height:32px;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:12.5px}.pp-ivf button{min-height:32px;border-radius:10px;padding:0 10px;font-size:12px}
+.pp-next div.r{display:grid;grid-template-columns:76px minmax(0,1fr) 90px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:12.5px;cursor:pointer}
+.pp-next .o{color:#60524b;font-weight:700}.pp-next small{color:#8f8a85}
+.pp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.pp-stats div{background:#f7f5f4;border-radius:14px;padding:8px 10px}.pp-stats b{display:block;font:400 21px "Playfair Display",serif;color:#60524b}.pp-stats span{font-size:10.5px;color:#8f8a85}
+.pp-rep{display:none}
+.pp-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 12px;align-items:center}.pp-set input{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:34px;width:100%;font:inherit;font-size:14px}
+.pp-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--plum);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}.pp-toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.pp-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.pp-zones{grid-template-columns:1fr 1fr}.pp-z{min-height:150px;border-bottom:1px dashed rgba(142,155,162,.45)}.pp-z:nth-child(2){border-right:0}.pp-f{grid-template-columns:1fr}.pp-stats{grid-template-columns:1fr 1fr}.pp-set{grid-template-columns:1fr}.pp-ivf{grid-template-columns:1fr 1fr}.pp-iv div.r{grid-template-columns:64px minmax(0,1fr) 44px 44px 44px 24px}}
+@media print{html,body{background:#fff!important}body *{visibility:hidden!important}.pp-toast{display:none!important}.pp-rep{display:block!important;position:absolute;left:0;top:0;width:100%;padding-right:34px;box-sizing:border-box}.pp-rep,.pp-rep *{visibility:visible!important}
+ .pp-rep{font:10.5px Lato,sans-serif;color:#60524b}.pp-rep h2{font:400 26px "Playfair Display",serif;margin:0;border-top:2px solid #60524b;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.pp-rep h2 span{font:400 28px "Mrs Saint Delafield",cursive;color:#8e9ba2}
+ .pp-rep h3{font:700 10px Lato,sans-serif;letter-spacing:.14em;margin:14px 0 4px;background:#e6e0d9;padding:5px 6px}.pp-rep table{width:100%;border-collapse:collapse}.pp-rep td,.pp-rep th{border-bottom:1px solid #e6e0d9;padding:4px 6px;text-align:left}
+ .pp-rep .ft{margin-top:12px;font-size:9.5px;color:#8f8a85;font-style:italic;border-bottom:2px solid #60524b;padding-bottom:10px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/job-application-tracker/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="pp-top"><div><h1 style="margin:0">Paper <span class="sig">planes</span></h1><span class="lab" id="biz">every application, on its way</span></div>
+  <div style="display:flex;gap:8px"><button id="new" style="min-height:40px;border-radius:12px;padding:0 16px">+ New plane</button><button id="print" style="min-height:40px;border-radius:12px;padding:0 16px;background:var(--plum);color:#fff;border-color:var(--plum)">Print my list</button></div></div>
+ <div class="pp-sky"><div class="pp-zones" id="zones"></div><div class="pp-string"></div><div class="pp-tray" id="tray"></div></div>
+ <div class="pp-grid">
+  <div class="pp-panel" id="det"></div>
+  <div style="display:grid;gap:16px">
+   <div class="pp-panel pp-next"><div class="sec"><h2>Next <span class="sig">steps</span></h2><span class="lab">by date</span></div><div class="pp-stats" id="stats"></div><div id="next"></div></div>
+  </div>
+ </div>
+ <p class="foot" style="margin-top:14px">A simple planner for your applications. It's not career, legal or salary advice. Every company and person in the example is invented.</p>
+</div>
+<div class="pp-rep" id="rep"></div>
+<div class="pp-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="shs"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="pp-set"><span class="lab">Your name</span><input id="s-n" maxlength="40">
+  <span class="lab">Your five stages, in order, separated by commas (the last one is for closed)</span><input id="s-s" maxlength="140">
+  <span class="lab">Kinds of interview, separated by commas</span><input id="s-k" maxlength="140"></div>
+ <p class="foot">A closed application lands in the tray but still counts.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-job-application-tracker";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const dt=s=>s?new Date(s+"T12:00"):null;const fd=s=>{const d=dt(s);return d?DN[d.getDay()]+" "+d.getDate()+" "+MON[d.getMonth()]:""};
+let uid=1;const nid=()=>"j"+Date.now().toString(36)+(uid++);
+function demo(){const T=today(),D=n=>iso(add(T,n));const A=(co,role,st,ap,nx,nd,who,notes)=>({id:nid(),co,role,st,ap:ap==null?"":D(ap),nx,nd:nd==null?"":D(nd),who,notes,iv:[]});
+ const L=[A("Oakline Studio","UX writer",3,-92,"reply",3,"Finn","liked the team page"),A("Tidewater Labs","marketing coordinator",2,-84,"prepare",-1,"Iris",""),A("Quill House","project assistant",1,-82,"check in",9,"Kira",""),
+  A("Foxglove Books","content designer",1,-78,"check in",-1,"","portfolio sent"),A("Kestrel Analytics","UX writer",2,-60,"prepare",6,"Hugo",""),A("Hollowell Architects","communications officer",1,-41,"check in",0,"Hugo","referral from Cleo"),
+  A("Sundial Coffee","content designer",1,-27,"check in",0,"Kira",""),A("Larchwood Games","UX writer",2,-24,"prepare",4,"Cleo",""),A("Clayfield Ceramics","UX writer",1,-12,"check in",-2,"Kira",""),
+  A("Westerly Bikes","UX writer",0,null,"apply",-3,"",""),A("Ferncliff Gardens","content designer",0,null,"apply",5,"",""),A("Bluefinch Design","product designer",4,-95,"","","",""),
+  A("Meadowlane Foods","project assistant",4,-74,"","","",""),A("Brightmoor Travel","UX writer",4,-70,"","","","asked about remote days"),A("Juniper Lane","content designer",1,-36,"check in",11,"",""),A("Marlow Print","communications officer",1,-30,"check in",7,"","")];
+ const I=(d,r,k,w,p,q,t)=>({id:nid(),d:D(d),r,k,w,p,q,t});
+ L[0].iv=[I(-80,1,"phone","Leo",1,1,1),I(-70,2,"video","Finn",1,1,1)];L[1].iv=[I(-60,1,"in person","Kira",1,1,1),I(3,2,"video","Dev",1,0,0)];L[4].iv=[I(-36,1,"video","Gaia",1,1,1),I(9,2,"video","Gaia",0,0,0)];L[7].iv=[I(5,1,"task","Ana",1,1,0)];
+ return {name:"Mira",stages:["saved","applied","interview","offer","closed"],kinds:["phone","video","in person","task"],apps:L}}
+function blank(){return {name:"",stages:["saved","applied","interview","offer","closed"],kinds:["phone","video","in person","task"],apps:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.apps)||!Array.isArray(S.stages))S=demo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let SEL=(S.apps.find(a=>a.st<4)||{}).id;
+const T0=iso(today());
+const plane=c=>`<svg viewBox="0 0 30 22"><path d="M1 11 L29 2 L19 21 L14 13 Z" fill="${c}" stroke="#60524b" stroke-width="1" stroke-linejoin="round"/><path d="M14 13 L29 2" stroke="#60524b" stroke-width="1"/></svg>`;
+const PC=["#f7f5f4","#e6e0d9","#dde4e8","#a9b6bd"];
+function zones(){$("zones").innerHTML=S.stages.slice(0,4).map((s,i)=>{const L=S.apps.filter(a=>a.st==i);
+ return `<div class="pp-z"><h3><span>${esc(s)}</span><span>${L.length}</span></h3>${L.map(a=>`<button class="pp-p${a.id==SEL?" sel":""}${a.nd&&a.nd<=T0?" due":""}" data-id="${a.id}">${plane(PC[i])}<span><b>${esc(a.co)}</b><small>${esc(a.role)}${a.nd?" · "+(a.nd<T0?"due "+fd(a.nd):a.nd==T0?"today":fd(a.nd)):""}</small></span></button>`).join("")}</div>`}).join("");
+ const C=S.apps.filter(a=>a.st==4);$("tray").innerHTML=`<span>${esc(S.stages[4])} · ${C.length}</span>`+C.map(a=>`<button data-id="${a.id}">${esc(a.co)}</button>`).join("");
+ document.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{SEL=b.dataset.id;render(false);$("det").scrollIntoView({behavior:"smooth",block:"nearest"})})}
+function det(){const a=S.apps.find(x=>x.id==SEL);if(!a){$("det").innerHTML='<div class="sec"><h2>Pick a <span class="sig">plane</span></h2></div><p class="foot">Tap an application above, or add a new plane.</p>';return}
+ $("det").innerHTML=`<div class="sec"><h2>${esc(a.co||"New application")}</h2><span class="lab">${a.ap?"applied "+fd(a.ap)+" · "+Math.round((today()-dt(a.ap))/864e5)+" days":"not applied yet"}</span></div>
+ <div class="pp-stg">${S.stages.map((s,i)=>`<button class="${a.st==i?"on":""}" data-s="${i}">${esc(s)}</button>`).join("")}</div>
+ <div class="pp-f"><label><span class="lab">company</span><input data-k="co" value="${esc(a.co)}" maxlength="60"></label><label><span class="lab">role</span><input data-k="role" value="${esc(a.role)}" maxlength="60"></label>
+ <label><span class="lab">date applied</span><input type="date" data-k="ap" value="${a.ap}"></label><label><span class="lab">contact</span><input data-k="who" value="${esc(a.who)}" maxlength="40"></label>
+ <label><span class="lab">next step</span><input data-k="nx" value="${esc(a.nx)}" maxlength="60"></label><label><span class="lab">by</span><input type="date" data-k="nd" value="${a.nd}"></label>
+ <label class="w"><span class="lab">notes</span><textarea data-k="notes" maxlength="300">${esc(a.notes)}</textarea></label></div>
+ <div class="sec" style="margin-top:12px"><h2 style="font-size:19px">Interviews</h2><span class="lab">prep · questions · thank-you</span></div>
+ <div class="pp-iv">${(a.iv||[]).map(v=>`<div class="r"><span>${fd(v.d)}</span><span>round ${v.r} · ${esc(v.k)}${v.w?" · "+esc(v.w):""}</span>${["p","q","t"].map(k=>`<button class="t${v[k]?" on":""}" data-v="${v.id}" data-t="${k}">${{p:"prep",q:"Qs",t:"thanks"}[k]}</button>`).join("")}<button class="x" data-xv="${v.id}">×</button></div>`).join("")||'<p class="foot">No interviews yet.</p>'}</div>
+ <div class="pp-ivf"><input type="date" id="iv-d"><select id="iv-r">${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join("")}</select><select id="iv-k">${S.kinds.map(k=>`<option>${esc(k)}</option>`).join("")}</select><button id="iv-go">Add</button></div>
+ <div class="pp-acts"><button id="del">Remove this application</button></div>`;
+ $("det").querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const n=+b.dataset.s;if(n>a.st&&n<4)toast("Off it flies to "+S.stages[n]);a.st=n;render(true)});
+ $("det").querySelectorAll("[data-k]").forEach(el=>{el.oninput=()=>{a[el.dataset.k]=el.value;save()};el.onchange=()=>{a[el.dataset.k]=el.value;render(true)}});
+ $("det").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const v=a.iv.find(x=>x.id==b.dataset.v);v[b.dataset.t]=v[b.dataset.t]?0:1;render(true)});
+ $("det").querySelectorAll("[data-xv]").forEach(b=>b.onclick=()=>{a.iv=a.iv.filter(x=>x.id!=b.dataset.xv);render(true)});
+ $("iv-go").onclick=()=>{const d=$("iv-d").value;if(!d){toast("Pick a date first");return}a.iv.push({id:nid(),d,r:+$("iv-r").value,k:$("iv-k").value,w:"",p:0,q:0,t:0});a.iv.sort((x,y)=>x.d<y.d?-1:1);if(a.st<2)a.st=2;render(true)};
+ $("del").onclick=()=>{if(confirm("Remove "+(a.co||"this application")+"?")){S.apps=S.apps.filter(x=>x.id!=a.id);SEL=null;render(true)}}}
+function next(){const open=S.apps.filter(a=>a.st<4),N=open.filter(a=>a.nd).sort((x,y)=>x.nd<y.nd?-1:1),IV=[];S.apps.forEach(a=>(a.iv||[]).forEach(v=>{if(v.d>=T0)IV.push({a,v})}));IV.sort((x,y)=>x.v.d<y.v.d?-1:1);
+ const tm=iso(new Date(today().getFullYear(),today().getMonth(),1,12));
+ $("stats").innerHTML=`<div><b>${open.length}</b><span>open</span></div><div><b>${S.apps.filter(a=>a.ap>=tm).length}</b><span>applied this month</span></div><div><b>${N.filter(a=>a.nd<=T0).length}</b><span>due now</span></div><div><b>${IV.length}</b><span>interviews ahead</span></div>`;
+ let h=N.slice(0,10).map(a=>`<div class="r" data-g="${a.id}"><span class="${a.nd<=T0?"o":""}">${fd(a.nd)}</span><span>${esc(a.nx||"next step")} · <b>${esc(a.co)}</b></span><small>${a.nd<T0?"overdue":a.nd==T0?"today":"in "+Math.round((dt(a.nd)-today())/864e5)+" d"}</small></div>`).join("")||'<p class="foot">Nothing due. Add a next step to any application.</p>';
+ h+=`<div class="sec" style="margin-top:14px"><h2 style="font-size:19px">Interviews <span class="sig">ahead</span></h2></div>`+(IV.slice(0,6).map(({a,v})=>`<div class="r" data-g="${a.id}"><span class="${v.d==T0?"o":""}">${fd(v.d)}</span><span>round ${v.r} · <b>${esc(a.co)}</b></span><small>${v.p&&v.q?"ready ✓":"to prepare"}</small></div>`).join("")||'<p class="foot">None booked.</p>');
+ $("next").innerHTML=h;$("next").querySelectorAll("[data-g]").forEach(r=>r.onclick=()=>{SEL=r.dataset.g;render(false)})}
+function report(){const open=S.apps.filter(a=>a.st<4).sort((x,y)=>(x.nd||"9")<(y.nd||"9")?-1:1);let h=`<h2>My applications <span>${esc(S.name||"")}</span></h2><h3>OPEN</h3><table><tr><th>company</th><th>role</th><th>stage</th><th>applied</th><th>next step</th><th>by</th></tr>`;
+ h+=open.map(a=>`<tr><td>${esc(a.co)}</td><td>${esc(a.role)}</td><td>${esc(S.stages[a.st])}</td><td>${fd(a.ap)}</td><td>${esc(a.nx)}</td><td>${fd(a.nd)}</td></tr>`).join("")+"</table>";
+ const IV=[];S.apps.forEach(a=>(a.iv||[]).forEach(v=>{if(v.d>=T0)IV.push({a,v})}));IV.sort((x,y)=>x.v.d<y.v.d?-1:1);
+ h+=`<h3>INTERVIEWS AHEAD</h3><table><tr><th>date</th><th>company</th><th>round</th><th>type</th><th>prep</th><th>questions</th></tr>`+IV.map(({a,v})=>`<tr><td>${fd(v.d)}</td><td>${esc(a.co)}</td><td>${v.r}</td><td>${esc(v.k)}</td><td>${v.p?"●":"○"}</td><td>${v.q?"●":"○"}</td></tr>`).join("")+`</table><p class="ft">A simple planner, not career or legal advice.</p>`;$("rep").innerHTML=h}
+function render(sv=true){if(sv)save();$("biz").textContent=(S.name?S.name+" · ":"")+"every application, on its way";zones();det();next();report()}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+$("new").onclick=()=>{const a={id:nid(),co:"",role:"",st:0,ap:"",nx:"apply",nd:"",who:"",notes:"",iv:[]};S.apps.unshift(a);SEL=a.id;render(true);setTimeout(()=>{const i=document.querySelector('[data-k="co"]');if(i)i.focus()},50)};
+$("print").onclick=()=>{report();window.print()};
+$("openset").onclick=()=>{$("s-n").value=S.name||"";$("s-s").value=S.stages.join(", ");$("s-k").value=S.kinds.join(", ");$("shs").classList.add("on")};
+function close(){S.name=$("s-n").value.trim();const s=$("s-s").value.split(",").map(x=>x.trim()).filter(Boolean);if(s.length==5)S.stages=s;const k=$("s-k").value.split(",").map(x=>x.trim()).filter(Boolean);if(k.length)S.kinds=k.slice(0,8);$("shs").classList.remove("on");render(true)}
+$("s-x").onclick=close;$("shs").onclick=e=>{if(e.target.id=="shs")close()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.apps))throw 0;S=Object.assign(blank(),o);$("shs").classList.remove("on");render(true)}catch(e){alert("That doesn't look like your application data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own list?")){S=blank();SEL=null;$("shs").classList.remove("on");render(true)}};
+$("demo").onclick=()=>{S=demo();SEL=S.apps[1].id;$("shs").classList.remove("on");render(true)};
+render(true);
+</script>
+</body></html>

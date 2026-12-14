@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.hero{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:14px 16px}
+.card.a{background:var(--mist);border-color:var(--mist2)}
+.card .k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.card b{display:block;font:400 30px/1.15 "Playfair Display",serif;margin:4px 0 0}
+.card small{font-size:12px;color:var(--mute)}
+.neg{color:var(--late)!important}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.nav{display:flex;align-items:center;gap:6px}.nav button{min-height:34px;padding:0 12px;border-color:var(--line)}
+.nav b{font:400 20px "Playfair Display",serif;min-width:150px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font:700 10px Aileron;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:center;padding-bottom:2px}
+.day{border:1px solid var(--soft);border-radius:12px;min-height:66px;padding:6px 7px;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;background:#fff;color:var(--ink);text-align:left}
+.day .d{font-size:11px;color:var(--mute)}
+.day .v{font:400 17px "Playfair Display",serif;text-align:right}
+.day.under{background:var(--mist);border-color:var(--mist2)}
+.day.over{background:var(--soft);border-color:#d9cfc4}.day.over .v{color:var(--late)}
+.day.out{visibility:hidden}
+.day.fut .v{color:var(--line)}
+.day.today{box-shadow:inset 0 0 0 2px var(--deep)}
+.day.sel{box-shadow:inset 0 0 0 2px var(--plum)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.form input,.form select{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;min-height:38px;padding:4px}
+.form .w{grid-column:1/-1}
+.line{display:grid;grid-template-columns:minmax(0,1fr) 84px 24px;gap:8px;align-items:center;border-bottom:1px solid #f0ece8;min-height:40px;font-size:14px}
+.line small{display:block;font-size:11px;color:var(--mute)}
+.r{text-align:right}
+.x{border:0;min-height:24px;padding:0;color:var(--line);font-size:15px}.x:hover{color:var(--late)}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:4px 12px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8}
+.cat .t{font-size:14px}.cat .n{font-size:12px;color:var(--mute);text-align:right}
+.track{grid-column:1/-1;height:7px;border-radius:99px;background:var(--bg);overflow:hidden}
+.track i{display:block;height:100%;background:var(--deep);border-radius:99px}
+.cat.over .track i{background:var(--late)}.cat.over .n{color:var(--late)}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}
+.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:15px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 100px 24px;gap:8px;align-items:center;border-bottom:1px solid var(--soft);min-height:38px}
+.pr input{border:0;background:transparent;min-height:34px;width:100%;padding:2px 4px;font-size:14px}.pr input:focus{outline:none;background:var(--mist);border-radius:6px}
+.pr.hd{font:700 10px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);min-height:26px}
+.addc{border:1px dashed var(--line);min-height:30px;font-size:12px;color:var(--mute);border-radius:9px;margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.foot{font-size:12px;color:var(--mute);margin-top:14px}
+footer{text-align:center;padding:0 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}.hero{grid-template-columns:repeat(3,minmax(0,1fr))}.hero .a{grid-column:1/-1}}
+@media(max-width:600px){.logo{font-size:36px}.card{padding:12px}.card b{font-size:21px}.card .k{font-size:9px;letter-spacing:.12em}.cal{gap:4px}.day{min-height:52px;padding:4px 5px;border-radius:9px}.day .v{font-size:13px}.dow{font-size:9px;letter-spacing:.08em}
+ .nav b{min-width:110px;font-size:17px}.panel{padding:14px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/expense-tracker/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Expense <span class="sig">tracker</span></h1><div class="nav"><button id="prev" aria-label="previous month">‹</button><b id="mlab"></b><button id="next" aria-label="next month">›</button></div></div>
+ <section class="hero" id="hero"></section>
+ <section class="cols">
+  <div class="panel"><div class="sec"><h2>Your <span class="sig">month</span></h2><span id="allow"></span></div>
+   <div class="cal" id="cal"></div>
+   <div class="legend"><span><i style="background:var(--mist)"></i>under your daily allowance</span><span><i style="background:var(--soft)"></i>over it</span><span>tap a day to see it</span></div>
+  </div>
+  <div>
+   <div class="panel"><div class="sec"><h2 id="dtitle"></h2><span id="dtot"></span></div>
+    <div id="dlist"></div>
+    <form class="form" id="f" autocomplete="off" style="margin-top:12px">
+     <label><span class="lab">category</span><select id="f-cat"></select></label>
+     <label><span class="lab">amount</span><input id="f-amt" inputmode="decimal" placeholder="0" required></label>
+     <label class="w"><span class="lab">what</span><input id="f-what" maxlength="40" placeholder="coffee"></label>
+     <button class="solid w" type="submit">Add to this day</button>
+    </form>
+   </div>
+   <div class="panel"><div class="sec"><h2>By <span class="sig">category</span></h2><span id="ctot"></span></div><div id="cats"></div></div>
+  </div>
+ </section>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2>Your <span class="sig">categories</span></h2>
+ <div id="plist"></div><button class="addc" id="addcat">+ category</button>
+ <div class="grid2" style="margin-top:16px">
+  <label><span class="lab">Your name</span><input id="s-who" maxlength="20" autocomplete="off"></label>
+  <label><span class="lab">Currency</span><select id="s-cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+ </div>
+ <div class="acts"><button class="solid" id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button id="s-x">Close</button></div>
+ <p class="foot">The monthly budget of every category adds up to your daily allowance: total ÷ days in the month. Saved on this device only. A tool for organising, not financial advice.</p>
+</div></div>
+
+<script>
+const KEY="planbymee-expense-tracker";
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOW=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const $=id=>document.getElementById(id);
+let uid=1;const nid=p=>p+Date.now().toString(36)+(uid++);
+const num=v=>{if(v==null||v==="")return null;const n=parseFloat(String(v).replace(/[^0-9,.\-]/g,"").replace(",","."));return isNaN(n)?null:n};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>{const n=Math.round(v||0);return (n<0?"-":"")+(S.cur||"€")+" "+Math.abs(n).toLocaleString("en-GB")};
+const k0=v=>Math.round(v||0).toLocaleString("en-GB");
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const TODAY=iso(new Date());
+const dim=(y,m)=>new Date(y,m+1,0).getDate();
+function demo(){let seed=24;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  const C=[["Groceries",450],["Eating out",150],["Coffee and snacks",50],["Transport",120],["Household",80],["Personal care",50],["Clothes",80],["Entertainment",70],["Health",40],["Gifts",60],["Pets",50],["Other",40]];
+  const cats=C.map(([n,b])=>({id:nid("c"),name:n,budget:b}));
+  const IT=[[0,["supermarket","market","bakery"],15,70,3],[1,["pizza with friends","lunch out"],12,45,1],[2,["coffee","croissant"],2,6,3],[3,["train ticket","fuel"],3,50,1.5],[4,["cleaning"],5,30,.6],[5,["shampoo"],5,35,.4],[6,["t-shirt"],20,70,.3],[7,["cinema","book"],8,40,.5],[8,["pharmacy"],5,20,.3],[9,["birthday present"],15,40,.25],[10,["cat food"],8,40,.35],[11,["stationery"],3,15,.3]];
+  const W=IT.reduce((a,x)=>a+x[4],0);const pick=()=>{let t=r()*W;for(const x of IT){t-=x[4];if(t<=0)return x}return IT[0]};
+  const log=[];const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-2);
+  while(iso(d)<=TODAY){if(r()>.16){const k=r()<.3?1:r()<.8?2:3;for(let i=0;i<k;i++){const x=pick();const a=x[3]<10?Math.round((x[2]+r()*(x[3]-x[2]))*100)/100:Math.round(x[2]+r()*(x[3]-x[2]));log.push({id:nid("e"),date:iso(d),cat:cats[x[0]].id,what:x[1][Math.floor(r()*x[1].length)],amt:a})}}d.setDate(d.getDate()+1)}
+  const t=new Date();return {v:1,who:"Sofia",cur:"€",cats,log,y:t.getFullYear(),m:t.getMonth(),day:TODAY,sample:true}}
+function blank(){const t=new Date();return {v:1,who:"",cur:"€",cats:[{id:nid("c"),name:"Groceries",budget:null},{id:nid("c"),name:"Other",budget:null}],log:[],y:t.getFullYear(),m:t.getMonth(),day:TODAY}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.cats||!S.log)S=demo();{const t=new Date();S.y=t.getFullYear();S.m=t.getMonth();S.day=TODAY}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const catName=id=>(S.cats.find(c=>c.id==id)||{}).name||"–";
+function render(){save();
+  const y=S.y,m=S.m,pre=y+"-"+pad(m+1),n=dim(y,m);
+  const L=S.log.filter(l=>l.date.slice(0,7)==pre);
+  const byDay={};L.forEach(l=>byDay[l.date]=(byDay[l.date]||0)+(+l.amt||0));
+  const budget=S.cats.reduce((a,c)=>a+(+c.budget||0),0),allow=budget/n;
+  const spent=L.reduce((a,l)=>a+(+l.amt||0),0);
+  const elapsed=TODAY<pre+"-01"?0:TODAY.slice(0,7)>pre?n:+TODAY.slice(8);
+  let nospend=0;for(let d=1;d<=elapsed;d++)if(!byDay[pre+"-"+pad(d)])nospend++;
+  $("mlab").textContent=MON[m]+" "+y;
+  $("hero").innerHTML=`<div class="card a"><span class="k">${esc(S.who?S.who+" · ":"")}spent in ${MON[m]}</span><b class="num">${money(spent)}</b><small>of ${k0(budget)} budget · ${budget?Math.round(spent/budget*100):0}%</small></div><div class="card"><span class="k">left</span><b class="num${spent>budget?" neg":""}">${money(budget-spent)}</b><small>${spent>budget?"over budget":"still to spend"}</small></div><div class="card"><span class="k">daily average</span><b class="num">${money(elapsed?spent/elapsed:0)}</b><small>allowance ${k0(allow)}</small></div><div class="card"><span class="k">no-spend days</span><b class="num">${nospend}</b><small>of ${elapsed} days so far</small></div>`;
+  $("allow").textContent="allowance "+money(allow)+" a day";
+  const first=(new Date(y,m,1).getDay()+6)%7;let h=DOW.map(d=>`<div class="dow">${d}</div>`).join("");
+  for(let i=0;i<first;i++)h+=`<div class="day out"></div>`;
+  for(let d=1;d<=n;d++){const k=pre+"-"+pad(d),v=byDay[k]||0,fut=k>TODAY;const cl=fut?"fut":v>allow?"over":v>0?"under":"";
+    h+=`<button class="day ${cl}${k==TODAY?" today":""}${k==S.day?" sel":""}" data-d="${k}" aria-label="${d} ${MON[m]}"><span class="d">${d}</span><span class="v num">${fut?"":v?k0(v):"–"}</span></button>`}
+  $("cal").innerHTML=h;
+  const day=S.day&&S.day.slice(0,7)==pre?S.day:(TODAY.slice(0,7)==pre?TODAY:pre+"-01");S.day=day;
+  const dd=new Date(day+"T12:00");$("dtitle").innerHTML=`${DOW[(dd.getDay()+6)%7]} <span class="sig">${dd.getDate()} ${MON[m]}</span>`;
+  const DL=S.log.filter(l=>l.date==day);$("dtot").textContent=DL.length?money(DL.reduce((a,l)=>a+(+l.amt||0),0)):"";
+  $("dlist").innerHTML=DL.length?DL.map(l=>`<div class="line"><span>${esc(l.what||catName(l.cat))}<small>${esc(catName(l.cat))}</small></span><span class="num r${l.amt<0?" neg":""}">${(+l.amt).toLocaleString("en-GB",{maximumFractionDigits:2})}</span><button class="x" data-rm="${l.id}" aria-label="remove">×</button></div>`).join(""):`<p class="lab">${day>TODAY?"Still to come.":"Nothing spent: a no-spend day ✓"}</p>`;
+  const sel=$("f-cat").value;$("f-cat").innerHTML=S.cats.map(c=>`<option value="${c.id}">${esc(c.name||"New category")}</option>`).join("");if(sel&&S.cats.some(c=>c.id==sel))$("f-cat").value=sel;
+  $("ctot").textContent=money(spent)+" of "+k0(budget);
+  $("cats").innerHTML=S.cats.map(c=>{const s=L.filter(l=>l.cat==c.id).reduce((a,l)=>a+(+l.amt||0),0),b=+c.budget||0,o=b&&s>b;return `<div class="cat${o?" over":""}"><span class="t">${esc(c.name||"New category")}</span><span class="n num">${o?"over by "+k0(s-b):k0(s)+(b?" / "+k0(b):"")}</span><span class="track"><i style="width:${b?Math.min(100,s/b*100):s?100:0}%"></i></span></div>`}).join("");
+  if($("sh").classList.contains("on"))plist()}
+function plist(){$("plist").innerHTML=`<div class="pr hd"><span>category</span><span class="r">monthly budget</span><span></span></div>`+S.cats.map((c,i)=>`<div class="pr" data-i="${i}"><input data-k="name" value="${esc(c.name)}" placeholder="name" aria-label="category name"><input class="r num" data-k="budget" inputmode="decimal" value="${c.budget??""}" placeholder="0" aria-label="monthly budget"><button class="x" data-rmc="${i}" aria-label="remove category">×</button></div>`).join("")}
+$("prev").onclick=()=>{S.m--;if(S.m<0){S.m=11;S.y--}S.day=null;render()};
+$("next").onclick=()=>{S.m++;if(S.m>11){S.m=0;S.y++}S.day=null;render()};
+$("cal").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;S.day=b.dataset.d;render()});
+$("f").addEventListener("submit",e=>{e.preventDefault();const a=num($("f-amt").value);if(a==null)return;S.log.push({id:nid("e"),date:S.day,cat:$("f-cat").value,what:$("f-what").value.trim(),amt:a});$("f-amt").value="";$("f-what").value="";S.sample=false;render();$("f-amt").focus()});
+$("dlist").addEventListener("click",e=>{const x=e.target.closest("[data-rm]");if(!x)return;S.log=S.log.filter(l=>l.id!=x.dataset.rm);render()});
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-cur").value=S.cur;plist();$("sh").classList.add("on")};
+$("plist").addEventListener("change",e=>{const t=e.target,r=t.closest("[data-i]");if(!r)return;const c=S.cats[+r.dataset.i];c[t.dataset.k]=t.dataset.k=="name"?t.value.trim():num(t.value);S.sample=false;save()});
+$("plist").addEventListener("click",e=>{const b=e.target.closest("[data-rmc]");if(!b)return;const c=S.cats[+b.dataset.rmc];const n=S.log.filter(l=>l.cat==c.id).length;if(n&&!confirm(`Remove ${c.name||"this category"} and its ${n} expenses?`))return;S.cats.splice(+b.dataset.rmc,1);S.log=S.log.filter(l=>l.cat!=c.id);save();plist()});
+$("addcat").onclick=()=>{S.cats.push({id:nid("c"),name:"",budget:null});save();plist();const r=[...$("plist").querySelectorAll("[data-i]")].pop();r&&r.querySelector("input").focus()};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-who").oninput=e=>{S.who=e.target.value.trim();save()};$("s-cur").onchange=e=>{S.cur=e.target.value;save()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1800)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!o.cats||!o.log)throw 0;S=o;close()}catch(e){alert("That doesn't look like Expense Tracker data. Copy it again and paste the whole text.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own categories?")){S=blank();plist();render()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();plist();render()}};
+render();
+</script>
+</body>
+</html>

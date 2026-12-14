@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Tracker · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.kt-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kt-kpi div{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:14px 16px}.kt-kpi div.on{background:var(--plum);color:#fff;border-color:var(--plum)}.kt-kpi div.on .k{color:#e6e0d9}
+.kt-kpi b{display:block;font:400 clamp(24px,3.2vw,34px)/1.1 "Playfair Display",serif;margin-top:2px}.kt-kpi small{font-size:12px;color:var(--mute)}.kt-kpi div.on small{color:#c9d4da}
+.kt-sky{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--soft);background:linear-gradient(180deg,#dde4e8 0%,#eef1f3 55%,#f7f5f4 100%);margin-bottom:16px}
+.kt-sky svg{display:block;width:100%;height:auto}
+.kt-cap{position:absolute;left:18px;top:14px;right:18px;display:flex;justify-content:space-between;align-items:baseline;pointer-events:none}
+.kt-cap h2{font-size:26px}.kt-cap .lab{background:rgba(247,245,244,.7);padding:2px 8px;border-radius:99px}
+.kt-chips{position:absolute;left:18px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap}.kt-chips button{min-height:28px;border-radius:99px;padding:0 11px;font-size:12px;background:rgba(255,255,255,.85);border-color:var(--soft)}.kt-chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.kt-k{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;animation:kt-sway 4.5s ease-in-out infinite}
+.kt-k:nth-of-type(2n){animation-duration:5.3s;animation-delay:-1s}.kt-k:nth-of-type(3n){animation-duration:3.9s;animation-delay:-2s}
+@keyframes kt-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.kt-tail{animation:kt-tail 1.6s ease-in-out infinite alternate}@keyframes kt-tail{to{transform:translateX(3px)}}
+.kt-cloud{animation:kt-drift 60s linear infinite}@keyframes kt-drift{from{transform:translateX(-120px)}to{transform:translateX(1100px)}}
+.kt-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+.kt-card{background:#fff;border:1px solid var(--soft);border-radius:26px;padding:16px 18px}
+.kt-card h3{font-size:26px}.kt-card .ct{font:700 10.5px Aileron;letter-spacing:.16em;color:var(--blue);text-transform:uppercase}
+.kt-big{display:flex;align-items:baseline;gap:10px;margin:8px 0 2px}.kt-big b{font:400 48px/1 "Playfair Display",serif}.kt-big span{color:var(--mute);font-size:13px}
+.kt-meter{height:10px;border-radius:99px;background:#f0ece8;margin:6px 0 14px;overflow:hidden}.kt-meter i{display:block;height:100%;background:#7a8b93;border-radius:99px;transition:width .8s}
+.kt-mini{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;align-items:end;height:70px;margin-bottom:4px}.kt-mini i{display:block;background:#c9d4da;border-radius:3px 3px 0 0}.kt-mini i.now{background:#60524b}
+.kt-ml{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-size:9.5px;color:var(--mute);text-align:center;margin-bottom:12px}
+.kt-f{display:grid;grid-template-columns:70px minmax(0,1fr) 90px;gap:8px;align-items:end}.kt-f input,.kt-f select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);min-height:36px;font-size:14px}
+.kt-go{width:100%;margin-top:10px;min-height:44px;border-radius:14px;background:var(--plum);color:#fff}
+.kt-log{margin-top:12px;max-height:170px;overflow:auto}.kt-log div{display:grid;grid-template-columns:54px minmax(0,1fr) auto 22px;gap:8px;padding:6px 0;border-bottom:1px dashed #e6e0d9;font-size:13px;align-items:center}.kt-log b{font:400 15px "Playfair Display",serif}
+.kt-x{border:0;background:transparent;color:var(--mute);min-height:22px;width:22px;padding:0}
+.kt-wind{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:180px;border-bottom:2px solid #e6e0d9;position:relative}
+.kt-wind div{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.kt-wind i{display:block;width:70%;background:#7a8b93;border-radius:5px 5px 0 0;transition:height .8s}.kt-wind div.hit i{background:#60524b}
+.kt-wind u{position:absolute;left:4%;right:4%;border-top:2px dashed #b8b4b0}
+.kt-wind div.fut i{background:#e6e0d9}
+.kt-rank div{display:grid;grid-template-columns:26px minmax(0,1fr) 54px 84px;gap:8px;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px;align-items:center;cursor:pointer}
+.kt-rank div>*:nth-child(n+3){text-align:right}.kt-rank em{font:italic 400 16px "Playfair Display",serif;color:var(--blue)}.kt-rank b{font:400 16px "Playfair Display",serif}
+.kt-chan{margin-top:16px}.kt-chan div{display:grid;grid-template-columns:110px minmax(0,1fr) 80px;gap:10px;align-items:center;font-size:13px;margin-bottom:8px}.kt-chan i{display:block;height:12px;border-radius:99px;background:#a9b6bd}.kt-chan b{text-align:right;font:400 15px "Playfair Display",serif}
+.kt-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.kt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}.kt-toast.on{opacity:1}
+.kt-pl{display:grid;grid-template-columns:minmax(0,1fr) 100px 70px 70px 26px;gap:6px;margin-bottom:6px}.kt-pl input{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:32px;font-size:13px;width:100%}
+.kt-mt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.kt-mt label{font-size:11px;color:var(--mute)}.kt-mt input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;min-height:30px;font-size:13px}
+@media (max-width:900px){.kt-main,.kt-two{grid-template-columns:1fr}.kt-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.kt-chips{position:static;padding:0 14px 12px}.kt-cap h2{font-size:20px}.kt-cap .lab{display:none}.kt-wind{height:130px;gap:3px}.kt-pl{grid-template-columns:minmax(0,1fr) 70px 54px 26px}.kt-pl input[data-k=cat]{display:none}.kt-mt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/sales-tracker/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Your sales, <span class="sig">flying high</span></h1><span class="lab" id="when"></span></div>
+ <div class="kt-kpi" id="kpi"></div>
+ <div class="kt-sky"><div class="kt-cap"><h2>The kite <span class="sig">festival</span></h2><span class="lab">one kite per product · height = share of its yearly target · tap one</span></div><svg id="sky" viewBox="0 0 1000 440" role="img" aria-label="kites showing product sales against targets"></svg><div class="kt-chips" id="chips"></div></div>
+ <div class="kt-main">
+  <div class="kt-card" id="card"></div>
+  <div class="panel"><div class="sec"><h2>Wind by <span class="sig">month</span></h2><span class="lab" id="wlab"></span></div><div class="kt-wind" id="wind"></div><div class="kt-ml" id="wml" style="margin-top:4px"></div><p class="foot">Bars: what you sold. Dashed line: your own monthly target. Dark: target reached.</p>
+   <div class="kt-chan" id="chan"></div></div>
+ </div>
+ <div class="panel"><div class="sec"><h2>Best <span class="sig">sellers</span></h2><span class="lab">this year · units · sales</span></div><div class="kt-rank" id="rank"></div></div>
+</div>
+<div class="kt-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2"><label><span class="lab">Shop name</span><input id="s-name" maxlength="40"></label><label><span class="lab">Currency sign</span><input id="s-cur" maxlength="4"></label></div>
+ <label style="display:block;margin-top:8px"><span class="lab">Channels (comma separated)</span><input id="s-ch" style="width:100%"></label>
+ <h3 style="margin:18px 0 4px;font-size:20px">Products</h3>
+ <p class="foot" style="margin-top:0">Name · category · price · yearly target in units (your own goal).</p>
+ <div id="plist"></div>
+ <div class="acts" style="margin-top:8px"><button id="p-add">Add a product</button></div>
+ <h3 style="margin:18px 0 4px;font-size:20px">Monthly targets</h3>
+ <div class="kt-mt" id="mts"></div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only. The example products and sales are invented. Targets are your own goals. Record keeping only: not accounting or tax advice.</p>
+</div></div>
+<script>
+const KEY="planbymee-sales-tracker";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dt=s=>new Date(s+"T12:00");
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const COLS=["#e3d9ce","#c9d4da","#a9b6bd","#e6e0d9","#dde4e8","#b8b4b0","#8e9ba2","#f0ece8"];
+let uid=1;const nid=()=>"k"+Date.now().toString(36)+(uid++);
+function demo(){const T=today(),Y=T.getFullYear();let seed=94;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ const P=[["botanical print A4","prints",18,160],["botanical print A3","prints",32,90],["city map print","prints",26,110],["birthday card","cards",4.5,600],["thank you card","cards",4,450],["card pack of 6","cards",18,140],["canvas tote","bags",24,180],["zip pouch","bags",16,150],["enamel pin","pins",10,300],["sticker sheet","pins",5,520],["wall calendar","calendars",22,160],["desk calendar","calendars",15,120]].map(p=>({id:nid(),n:p[0],cat:p[1],price:p[2],target:p[3]}));
+ const SE=[.6,.6,.75,.8,.85,.8,.75,.8,.95,1.15,1.6,2],CH=["online shop","marketplace","markets","wholesale","events"],S=[];
+ for(let d=new Date(Y,0,2,12);d<=T;d.setDate(d.getDate()+7))P.forEach(p=>{if(r()>.75)return;const m=d.getMonth(),cal=p.cat=="calendars"?(m>=9?2.2:m<8?.3:1):1;let q=Math.max(1,Math.round(p.target/52*SE[m]*cal*(.65+r()*.7)));const x=r(),ch=x<.45?CH[0]:x<.67?CH[1]:x<.85?CH[2]:x<.93?CH[3]:CH[4];if(ch=="wholesale")q*=3;const dd=new Date(d);dd.setDate(dd.getDate()+Math.floor(r()*7));if(dd>T)dd.setTime(T.getTime());S.push({id:nid(),d:iso(dd),pid:p.id,ch,qty:q,price:ch=="wholesale"?Math.round(p.price*60)/100:null})});
+ return {name:"Paper Kite Studio",cur:"€",channels:CH,products:P,sales:S,mt:[1300,1300,1500,1500,1600,1700,1500,1600,1800,2400,3600,4400]}}
+function blank(){return {name:"",cur:"€",channels:["online shop","marketplace","markets","wholesale","events"],products:[],sales:[],mt:Array(12).fill(null)}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.products)||!Array.isArray(S.sales))S=demo();if(!Array.isArray(S.mt))S.mt=Array(12).fill(null);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let SEL=null,CAT="all";
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1800)}
+const money=(v,d)=>(S.cur||"")+" "+(+v||0).toLocaleString("en-GB",{minimumFractionDigits:d?2:0,maximumFractionDigits:d?2:0});
+const Y=()=>today().getFullYear();
+const amt=s=>{const p=S.products.find(x=>x.id==s.pid);return (+s.qty||0)*(s.price!=null&&s.price!==""?+s.price:(p?+p.price||0:0))};
+const ySales=()=>S.sales.filter(s=>dt(s.d).getFullYear()==Y());
+const pstat=p=>{const L=ySales().filter(s=>s.pid==p.id);return {u:L.reduce((a,s)=>a+(+s.qty||0),0),v:L.reduce((a,s)=>a+amt(s),0)}};
+function kpi(){const L=ySales(),m=today().getMonth(),mo=L.filter(s=>dt(s.d).getMonth()==m),v=L.reduce((a,s)=>a+amt(s),0),mv=mo.reduce((a,s)=>a+amt(s),0),t=+S.mt[m]||0;
+ const best=S.products.map(p=>[p,pstat(p).v]).sort((a,b)=>b[1]-a[1])[0];
+ $("kpi").innerHTML=`<div class="on"><span class="k">sales this year</span><b class="num">${money(v)}</b><small>${L.reduce((a,s)=>a+(+s.qty||0),0).toLocaleString("en-GB")} units</small></div><div><span class="k">this month</span><b class="num">${money(mv)}</b><small>${t?Math.round(mv/t*100)+"% of your target":"no target set"}</small></div><div><span class="k">best seller</span><b class="num" style="font-size:clamp(20px,2.4vw,28px)">${best&&best[1]>0?esc(best[0].n):"–"}</b><small>${best&&best[1]>0?money(best[1])+" this year":"no sales yet"}</small></div><div><span class="k">kites at target</span><b class="num">${S.products.filter(p=>+p.target>0&&pstat(p).u>=+p.target).length}</b><small>of ${S.products.filter(p=>+p.target>0).length} with a target</small></div>`}
+function sky(){const L=S.products.filter(p=>CAT=="all"||p.cat==CAT),n=Math.max(1,L.length),mob=innerWidth<600,W=mob?420:1000,VH=mob?520:440,G=VH-20,top=mob?60:70,H=G-top-30;$("sky").setAttribute("viewBox","0 0 "+W+" "+VH);
+ let o=`<defs><linearGradient id="kt-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f5f4"/><stop offset="1" stop-color="#e6e0d9"/></linearGradient></defs>`;
+ o+=`<g class="kt-cloud" opacity=".9"><ellipse cx="120" cy="120" rx="54" ry="16" fill="#fff"/><ellipse cx="150" cy="110" rx="34" ry="14" fill="#fff"/></g><g class="kt-cloud" style="animation-duration:85s;animation-delay:-40s" opacity=".8"><ellipse cx="420" cy="80" rx="64" ry="15" fill="#fff"/><ellipse cx="455" cy="70" rx="30" ry="13" fill="#fff"/></g>`;
+ const ty=G-H;o+=`<line x1="0" x2="${W}" y1="${ty}" y2="${ty}" stroke="#8e9ba2" stroke-dasharray="6 6" stroke-width="1.2"/><text x="${W-8}" y="${ty-6}" text-anchor="end" font-family="Aileron,Lato,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#8e9ba2">TARGET</text>`;
+ o+=`<path d="M0 ${G} Q250 ${G-14} 500 ${G-4} T${W} ${G-8} V${VH} H0Z" fill="url(#kt-g)"/>`;
+ L.forEach((p,i)=>{const st=pstat(p),pct=+p.target>0?st.u/+p.target:(st.u>0?.5:0),x=(mob?24:60)+((W-(mob?48:120))/n)*(i+.5),ax=x+(i%2?-(mob?8:30):(mob?8:30)),y=Math.max(top,G-Math.min(1.12,pct)*H-26),sz=(mob?16:24)*(SEL==p.id?1.2:1),c=COLS[i%COLS.length],hit=pct>=1;
+  o+=`<path d="M${ax} ${G-6} Q${(ax+x)/2+(i%2?18:-18)} ${(G+y)/2} ${x} ${y+sz*1.3}" stroke="#60524b" stroke-width="1" fill="none" opacity=".55"/>`;
+  o+=`<g class="kt-k" data-p="${p.id}"><path d="M${x} ${y} L${x+sz*.7} ${y+sz*.6} L${x} ${y+sz*1.3} L${x-sz*.7} ${y+sz*.6}Z" fill="${c}" stroke="${SEL==p.id?"#60524b":"#8e9ba2"}" stroke-width="${SEL==p.id?2.4:1.2}"/><path d="M${x} ${y} L${x} ${y+sz*1.3} M${x-sz*.7} ${y+sz*.6} L${x+sz*.7} ${y+sz*.6}" stroke="#8e9ba2" stroke-width=".8"/>
+  <path class="kt-tail" d="M${x} ${y+sz*1.3} q-8 12 0 22 q8 10 0 22" stroke="#8e9ba2" stroke-width="1.2" fill="none"/>${hit?`<path class="kt-tail" d="M${x-4} ${y+sz*1.3+14} l8 4 l-8 4z M${x-4} ${y+sz*1.3+34} l8 4 l-8 4z" fill="#60524b"/>`:""}
+  <text x="${x}" y="${y-8}" text-anchor="middle" font-family="Playfair Display,serif" font-size="13" fill="#60524b">${+p.target>0?Math.round(pct*100)+"%":st.u}</text></g>`});
+ if(!L.length)o+=`<text x="${W/2}" y="${VH/2}" text-anchor="middle" font-family="Mrs Saint Delafield,cursive" font-size="40" fill="#8e9ba2">add your products in Settings</text>`;
+ $("sky").innerHTML=o;
+ const cats=[...new Set(S.products.map(p=>p.cat).filter(Boolean))];$("chips").innerHTML=["all",...cats].map(c=>`<button data-cat="${esc(c)}" class="${CAT==c?"on":""}">${esc(c)}</button>`).join("")}
+function card(){const p=S.products.find(x=>x.id==SEL);
+ if(!p){$("card").innerHTML=`<p class="lab" style="text-align:center;padding:40px 0"><span style="display:block;font:400 32px 'Mrs Saint Delafield',cursive;color:var(--blue)">tap a kite</span>to see a product and log a sale</p>`;return}
+ const st=pstat(p),pct=+p.target>0?st.u/+p.target:0,mu=[...Array(12)].map((_,m)=>ySales().filter(s=>s.pid==p.id&&dt(s.d).getMonth()==m).reduce((a,s)=>a+(+s.qty||0),0)),mx=Math.max(1,...mu),cm=today().getMonth();
+ const log=S.sales.filter(s=>s.pid==p.id).sort((a,b)=>a.d<b.d?1:-1).slice(0,10);
+ $("card").innerHTML=`<span class="ct">${esc(p.cat)} · ${money(p.price,1)}</span><h3>${esc(p.n)}</h3><div class="kt-big"><b class="num">${st.u}</b><span>sold this year${+p.target>0?` · target ${p.target}`:""} · ${money(st.v)}</span></div>
+ ${+p.target>0?`<div class="kt-meter"><i style="width:${Math.min(100,pct*100)}%"></i></div>`:`<p class="foot">No target: add one in Settings if you like.</p>`}
+ <div class="kt-mini">${mu.map((v,m)=>`<i class="${m==cm?"now":""}" style="height:${v/mx*100}%" title="${MON[m]}: ${v}"></i>`).join("")}</div><div class="kt-ml">${MON.map(m=>`<span>${m[0]}</span>`).join("")}</div>
+ <div class="kt-f"><label><span class="lab">qty</span><input id="l-q" type="number" min="1" value="1"></label><label><span class="lab">channel</span><select id="l-c">${(S.channels||[]).map(c=>`<option>${esc(c)}</option>`).join("")}</select></label><label><span class="lab">price (optional)</span><input id="l-p" type="number" min="0" step="any" placeholder="${p.price}"></label></div>
+ <button class="kt-go" id="l-go">Log a sale today</button>
+ <div class="kt-log">${log.map(s=>`<div><span class="lab">${dt(s.d).getDate()} ${MON[dt(s.d).getMonth()]}</span><span>${esc(s.ch)}</span><b>${s.qty} · ${money(amt(s))}</b><button class="kt-x" data-sdel="${s.id}" aria-label="delete">×</button></div>`).join("")||`<p class="lab">No sales yet.</p>`}</div>`;
+ $("l-go").onclick=()=>{const q=Math.max(1,Math.round(+$("l-q").value||1)),pr=$("l-p").value;S.sales.push({id:nid(),d:iso(today()),pid:p.id,ch:$("l-c").value,qty:q,price:pr===""?null:Math.max(0,+pr)});render();toast("+"+q+" "+p.n)}}
+function wind(){const L=ySales(),v=[...Array(12)].map((_,m)=>L.filter(s=>dt(s.d).getMonth()==m).reduce((a,s)=>a+amt(s),0)),t=S.mt.map(x=>+x||0),mx=Math.max(1,...v,...t),cm=today().getMonth();
+ $("wlab").textContent=Y();$("wind").innerHTML=v.map((x,m)=>`<div class="${m>cm?"fut":""} ${t[m]&&x>=t[m]?"hit":""}" title="${MON[m]}: ${money(x)}${t[m]?" / target "+money(t[m]):""}"><i style="height:${x/mx*100}%"></i>${t[m]?`<u style="bottom:${t[m]/mx*100}%"></u>`:""}</div>`).join("");
+ $("wml").innerHTML=MON.map((m,i)=>`<span style="${i==cm?"color:#60524b;font-weight:700":""}">${m}</span>`).join("");
+ const ch={};L.forEach(s=>{ch[s.ch]=(ch[s.ch]||0)+amt(s)});const E=Object.entries(ch).sort((a,b)=>b[1]-a[1]),cx=Math.max(1,...E.map(e=>e[1]));
+ $("chan").innerHTML=`<div class="lab" style="display:block;margin-bottom:8px">by channel this year</div>`+(E.map(([k,x])=>`<div><span>${esc(k)}</span><i style="width:${x/cx*100}%"></i><b>${money(x)}</b></div>`).join("")||`<p class="lab">No sales yet.</p>`)}
+function rank(){const R=S.products.map(p=>[p,pstat(p)]).filter(r=>r[1].u>0).sort((a,b)=>b[1].v-a[1].v).slice(0,10);
+ $("rank").innerHTML=R.length?R.map(([p,s],i)=>`<div data-p="${p.id}"><em>${i+1}</em><span>${esc(p.n)}</span><span class="num">${s.u}</span><b class="num">${money(s.v)}</b></div>`).join(""):`<p class="lab">Log a sale to see your best sellers.</p>`}
+let _w=innerWidth;addEventListener("resize",()=>{if((innerWidth<600)!=(_w<600)){_w=innerWidth;sky()}});
+function render(){save();$("when").textContent=(S.name?S.name+" · ":"")+today().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});kpi();sky();card();wind();rank()}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-cat],[data-p],[data-sdel],[data-pdel]");if(!g)return;const d=g.dataset;
+ if(d.cat){CAT=d.cat;render();return}
+ if(d.p){SEL=d.p;render();if(innerWidth<900)$("card").scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(d.sdel){S.sales=S.sales.filter(s=>s.id!=d.sdel);render();return}
+ if(d.pdel!=null){const p=S.products[+d.pdel];if(confirm("Remove "+(p.n||"this product")+" and its sales?")){S.sales=S.sales.filter(s=>s.pid!=p.id);S.products.splice(+d.pdel,1);plist()}}});
+function plist(){$("plist").innerHTML=S.products.map((p,i)=>`<div class="kt-pl"><input data-pf="${i}" data-k="n" value="${esc(p.n)}" placeholder="product"><input data-pf="${i}" data-k="cat" value="${esc(p.cat)}" placeholder="category"><input data-pf="${i}" data-k="price" type="number" min="0" step="any" value="${p.price==null?"":p.price}" placeholder="price"><input data-pf="${i}" data-k="target" type="number" min="0" value="${p.target==null?"":p.target}" placeholder="target"><button class="kt-x" data-pdel="${i}" aria-label="remove">×</button></div>`).join("");
+ $("mts").innerHTML=MON.map((m,i)=>`<label>${m}<input data-mt="${i}" type="number" min="0" value="${S.mt[i]==null?"":S.mt[i]}"></label>`).join("")}
+$("plist").addEventListener("change",e=>{const i=e.target.dataset.pf,k=e.target.dataset.k;if(i==null)return;const p=S.products[+i];p[k]=(k=="price"||k=="target")?(e.target.value===""?null:Math.max(0,+e.target.value)):e.target.value.trim();save()});
+$("mts").addEventListener("change",e=>{const i=e.target.dataset.mt;if(i==null)return;S.mt[+i]=e.target.value===""?null:Math.max(0,+e.target.value);save()});
+$("p-add").onclick=()=>{S.products.push({id:nid(),n:"new product",cat:"",price:null,target:null});plist()};
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-cur").value=S.cur||"";$("s-ch").value=(S.channels||[]).join(", ");plist();$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("s-cur").addEventListener("input",e=>{S.cur=e.target.value.trim();save()});
+$("s-ch").addEventListener("change",e=>{S.channels=e.target.value.split(",").map(x=>x.trim()).filter(Boolean);save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.products)||!Array.isArray(o.sales))throw 0;if(!Array.isArray(o.mt))o.mt=Array(12).fill(null);S=o;SEL=null;close()}catch(e){alert("That doesn't look like sales data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own sales?")){S=blank();SEL=null;close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();SEL=null;close()}};
+SEL=(S.products.map(p=>[p,pstat(p).v]).sort((a,b)=>b[1]-a[1])[0]||[{}])[0].id||null;render();
+</script>
+</body>
+</html>

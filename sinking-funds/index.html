@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinking Funds Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.card{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:14px 16px}
+.card.a{background:var(--mist);border-color:var(--mist2)}
+.card .k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.card b{display:block;font:400 30px/1.15 "Playfair Display",serif;margin:4px 0 0}
+.card small{font-size:12px;color:var(--mute)}
+.jars{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+.jar{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px;text-align:left;min-height:0;color:var(--ink);display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;width:100%}
+.jar.on{border-color:var(--plum);box-shadow:0 0 0 1px var(--plum)}
+.ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--deep) calc(var(--p)*1%),var(--soft) 0)}
+.ring span{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 17px "Playfair Display",serif}
+.jar.done .ring{background:conic-gradient(var(--deep) 100%,var(--soft) 0)}.jar.done .ring span{background:var(--mist)}
+.jar h3{font-size:19px;margin-bottom:3px}
+.jar small{display:block;font-size:12px;color:var(--mute);line-height:1.45}
+.tag{display:inline-block;font:700 10px Aileron;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:2px 8px;margin-top:4px;background:var(--mist);color:var(--deep)}
+.tag.behind{background:#f0ece8;color:var(--late)}.tag.done{background:var(--deep);color:#fff}
+.addj{border:1px dashed var(--line);border-radius:20px;min-height:108px;color:var(--mute);font-size:14px}
+.neg{color:var(--late)!important}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;align-items:start}
+.fset{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.fset input,.addf input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;min-height:38px;padding:4px}
+.lab{font-size:12px;color:var(--mute)}
+.addf{display:grid;grid-template-columns:130px minmax(0,1fr) 92px auto;gap:8px;align-items:end;margin-bottom:8px}
+.line{display:grid;grid-template-columns:86px minmax(0,1fr) 80px 24px;gap:8px;align-items:center;border-bottom:1px solid #f0ece8;min-height:34px;font-size:13px}
+.line .d{color:var(--mute)}
+.x{border:0;min-height:24px;padding:0;color:var(--line);font-size:15px}.x:hover{color:var(--late)}
+.r{text-align:right}
+.big{display:flex;justify-content:space-between;align-items:center;background:var(--mist);border-radius:14px;padding:12px 14px;margin:12px 0}
+.big b{font:400 26px "Playfair Display",serif}
+.track{height:7px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:6px}.track i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}
+.pane h2{font-size:28px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.grid3 input,.grid3 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.foot{font-size:12px;color:var(--mute);margin-top:14px}
+footer{text-align:center;padding:0 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.logo{font-size:36px}.card b{font-size:24px}.card{padding:12px}.jars{grid-template-columns:1fr}
+ .addf{grid-template-columns:1fr 1fr}.addf .w{grid-column:1/-1}.addf button{grid-column:1/-1}.line{grid-template-columns:70px minmax(0,1fr) 70px 22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/sinking-funds/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Sinking <span class="sig">funds</span></h1><span class="lab" id="today"></span></div>
+ <section class="cards" id="cards"></section>
+ <section class="jars" id="jars"></section>
+ <section class="cols" id="detail">
+  <div class="panel"><div class="sec"><h2 id="fh"></h2><span>edit the fund</span></div>
+   <div class="fset">
+    <label><span class="lab">name</span><input id="e-name" maxlength="30"></label>
+    <label><span class="lab">goal</span><input id="e-goal" inputmode="decimal"></label>
+    <label><span class="lab">start</span><input type="date" id="e-start"></label>
+    <label><span class="lab">target date</span><input type="date" id="e-target"></label>
+    <label><span class="lab">already in</span><input id="e-init" inputmode="decimal"></label>
+    <label><span class="lab">note</span><input id="e-note" maxlength="40"></label>
+   </div>
+   <div class="big"><div><span class="lab">put in each month</span><br><b class="num" id="per"></b></div><small class="lab" id="permsg"></small></div>
+   <div class="track"><i id="pbar"></i></div>
+   <div class="acts"><button id="delfund">Remove this fund</button></div>
+  </div>
+  <div class="panel"><div class="sec"><h2>Money <span class="sig">in and out</span></h2><span>a minus amount = spent from the fund</span></div>
+   <form class="addf" id="addf" autocomplete="off">
+    <label><span class="lab">date</span><input type="date" id="f-date" required></label>
+    <label class="w"><span class="lab">note</span><input id="f-note" maxlength="40" placeholder="monthly deposit"></label>
+    <label><span class="lab">amount</span><input id="f-amt" inputmode="decimal" placeholder="0" required></label>
+    <button class="solid" type="submit">Add</button>
+   </form>
+   <div id="lines"></div>
+  </div>
+ </section>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2>Your <span class="sig">settings</span></h2>
+ <div class="grid3">
+  <label><span class="lab">Your name</span><input id="s-who" maxlength="20" autocomplete="off"></label>
+  <label><span class="lab">Currency</span><select id="s-cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+ </div>
+ <div class="acts"><button class="solid" id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only. To move it to another phone or computer: Copy my data, then Load data on the other device. A tool for organising, not financial advice.</p>
+</div></div>
+
+<script>
+const KEY="planbymee-sinking-funds";
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=id=>document.getElementById(id);
+let uid=1;const nid=p=>p+Date.now().toString(36)+(uid++);
+const num=v=>{if(v==null||v==="")return null;const n=parseFloat(String(v).replace(/[^0-9,.\-]/g,"").replace(",","."));return isNaN(n)?null:n};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>{const n=Math.round(v||0);return (n<0?"-":"")+(S.cur||"€")+" "+Math.abs(n).toLocaleString("en-GB")};
+const k0=v=>Math.round(v||0).toLocaleString("en-GB");
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const shift=(k,day)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+k);d.setDate(day);return iso(d)};
+const dd=s=>s?(+s.slice(8))+" "+MON[+s.slice(5,7)-1]+" "+s.slice(0,4):"";
+const TODAY=iso(new Date());
+function demo(){let seed=22;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  const F=[["Car repairs",1200,200,-11,6,60],["Summer holiday",2400,0,-10,7,150],["Christmas gifts",500,0,-11,0,45],["Home insurance",480,0,-9,3,40],["New laptop",1500,0,-8,12,80],["Vet and pet",600,100,-7,9,35],["Birthdays",300,0,-6,2,25]];
+  const funds=F.map(([n,g,i0,a,b])=>({id:nid("f"),name:n,goal:g,init:i0||null,start:shift(a,1),target:shift(b,15),note:""}));const log=[];
+  F.forEach(([n,g,i0,a,b,dep],k)=>{for(let m=a;m<=0;m++){const d=shift(m,2+Math.floor(r()*4));if(d>TODAY||r()<.1)continue;log.push({id:nid("l"),fund:funds[k].id,date:d,amt:Math.round(dep*(r()<.2?1.5:1)),note:"monthly deposit"})}});
+  log.push({id:nid("l"),fund:funds[5].id,date:shift(-3,18),amt:-120,note:"vaccinations"});log.push({id:nid("l"),fund:funds[0].id,date:shift(-5,11),amt:-180,note:"new tyres"});
+  return {v:1,who:"Sofia",cur:"€",funds,log,sel:funds[1].id,sample:true}}
+function blank(){const f={id:nid("f"),name:"My first fund",goal:null,init:null,start:TODAY,target:shift(12,1),note:""};return {v:1,who:"",cur:"€",funds:[f],log:[],sel:f.id}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.funds||!S.log)S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const saved=f=>(+f.init||0)+S.log.filter(l=>l.fund==f.id).reduce((a,l)=>a+(+l.amt||0),0);
+const monthsLeft=f=>{if(!f.target)return null;const t=new Date(f.target+"T12:00:00"),n=new Date();return Math.max(0,(t.getFullYear()-n.getFullYear())*12+t.getMonth()-n.getMonth())};
+function info(f){const s=saved(f),g=+f.goal||0,left=Math.max(0,g-s),m=monthsLeft(f),per=left?(m?left/m:left):0;let st="";
+  if(g&&s>=g)st="done";else if(g&&f.start&&f.target){const a=new Date(f.start+"T12:00:00"),b=new Date(f.target+"T12:00:00"),n=new Date();const sh=Math.min(1,Math.max(0,(n-a)/Math.max(864e5,b-a)));const exp=(+f.init||0)+(g-(+f.init||0))*sh;st=s>=exp*.97?"on track":"behind"}
+  return {s,g,left,m,per,st,p:g?Math.min(100,Math.max(0,s/g*100)):0}}
+function render(){save();$("today").textContent="today · "+dd(TODAY);
+  let T=0,G=0,P=0,ok=0;S.funds.forEach(f=>{const i=info(f);T+=i.s;G+=i.g;P+=i.per;if(i.st=="on track"||i.st=="done")ok++});
+  $("cards").innerHTML=`<div class="card a"><span class="k">${esc(S.who?S.who+" · ":"")}per month</span><b class="num">${money(P)}</b><small>to put aside from now on</small></div><div class="card"><span class="k">saved</span><b class="num">${money(T)}</b><small>of ${k0(G)} in goals</small></div><div class="card"><span class="k">on track</span><b class="num">${ok}/${S.funds.length}</b><small>funds</small></div><div class="card"><span class="k">this month</span><b class="num">${money(S.log.filter(l=>l.date.slice(0,7)==TODAY.slice(0,7)).reduce((a,l)=>a+(+l.amt||0),0))}</b><small>put in so far</small></div>`;
+  $("jars").innerHTML=S.funds.map(f=>{const i=info(f);return `<button class="jar${S.sel==f.id?" on":""}${i.st=="done"?" done":""}" data-f="${f.id}"><span class="ring" style="--p:${i.p}"><span>${Math.round(i.p)}%</span></span><span><h3>${esc(f.name||"New fund")}</h3><small>${k0(i.s)} of ${k0(i.g)} · ${f.target?MON[+f.target.slice(5,7)-1]+" "+f.target.slice(0,4):"no date"}</small><small>${i.st=="done"?"complete":money(i.per)+" a month"}</small>${i.st?`<span class="tag ${i.st=="behind"?"behind":i.st=="done"?"done":""}">${i.st=="done"?"✓ done":i.st}</span>`:""}</span></button>`}).join("")+`<button class="addj" id="addfund">+ new fund</button>`;
+  const f=S.funds.find(x=>x.id==S.sel);$("detail").hidden=!f;if(!f)return;const i=info(f);
+  $("fh").innerHTML=esc(f.name||"New fund")+` <span class="sig">fund</span>`;
+  [["e-name","name"],["e-goal","goal"],["e-start","start"],["e-target","target"],["e-init","init"],["e-note","note"]].forEach(([id,k])=>{if(document.activeElement!==$(id))$(id).value=f[k]??""});
+  $("per").textContent=i.st=="done"?"✓ done":money(i.per);
+  $("permsg").textContent=i.st=="done"?"the goal is reached":i.m==null?"set a target date":`${k0(i.left)} left · ${i.m} month${i.m==1?"":"s"} to go`;
+  $("pbar").style.width=i.p+"%";
+  const L=S.log.filter(l=>l.fund==f.id).sort((a,b)=>a.date<b.date?1:-1);
+  $("lines").innerHTML=L.length?L.map(l=>`<div class="line"><span class="d num">${dd(l.date)}</span><span>${esc(l.note||"–")}</span><span class="num r${l.amt<0?" neg":""}">${l.amt>0?"+":""}${k0(l.amt)}</span><button class="x" data-rm="${l.id}" aria-label="remove line">×</button></div>`).join(""):`<p class="lab">No money in this fund yet.</p>`}
+$("jars").addEventListener("click",e=>{if(e.target.closest("#addfund")){const f={id:nid("f"),name:"",goal:null,init:null,start:TODAY,target:shift(12,1),note:""};S.funds.push(f);S.sel=f.id;render();$("e-name").focus();return}
+  const b=e.target.closest("[data-f]");if(!b)return;S.sel=b.dataset.f;render()});
+[["e-name","name",0],["e-goal","goal",1],["e-start","start",0],["e-target","target",0],["e-init","init",1],["e-note","note",0]].forEach(([id,k,n])=>$(id).addEventListener("change",e=>{const f=S.funds.find(x=>x.id==S.sel);if(!f)return;f[k]=n?num(e.target.value):e.target.value.trim();S.sample=false;render()}));
+$("delfund").onclick=()=>{const f=S.funds.find(x=>x.id==S.sel);if(!f||!confirm(`Remove ${f.name||"this fund"} and its history?`))return;S.funds=S.funds.filter(x=>x!==f);S.log=S.log.filter(l=>l.fund!=f.id);S.sel=S.funds[0]&&S.funds[0].id;render()};
+$("addf").addEventListener("submit",e=>{e.preventDefault();const a=num($("f-amt").value),d=$("f-date").value;if(!d||a==null||!S.sel)return;S.log.push({id:nid("l"),fund:S.sel,date:d,amt:a,note:$("f-note").value.trim()});$("f-amt").value="";$("f-note").value="";S.sample=false;render();$("f-amt").focus()});
+$("lines").addEventListener("click",e=>{const x=e.target.closest("[data-rm]");if(!x)return;S.log=S.log.filter(l=>l.id!=x.dataset.rm);render()});
+const close=()=>$("sh").classList.remove("on");
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-cur").value=S.cur;$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape")close()});
+$("s-who").oninput=e=>{S.who=e.target.value.trim();render()};$("s-cur").onchange=e=>{S.cur=e.target.value;render()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1800)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!o.funds||!o.log)throw 0;S=o;close();render()}catch(e){alert("That doesn't look like Sinking Funds data. Copy it again and paste the whole text.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own funds?")){S=blank();close();render()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close();render()}};
+$("f-date").value=TODAY;
+render();
+</script>
+</body>
+</html>

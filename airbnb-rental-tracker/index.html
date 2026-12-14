@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airbnb Rental Tracker · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><body>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.ar-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+.dusk{border-radius:26px;overflow:hidden;background:linear-gradient(#3f3632 0%,#60524b 55%,#8e9ba2 100%);color:#fff;padding:16px 18px 0;position:relative;display:flex;flex-direction:column}
+.dusk-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;position:relative;z-index:2}
+.dusk-hd h3{font:400 24px "Playfair Display",serif}.dusk-hd>span{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:#c9d4da}
+.dusk svg{display:block;width:100%;height:auto;margin-top:6px}
+.dusk .win{cursor:pointer}.dusk .win:hover rect.fr{stroke:#fff}
+.dusk .lg3{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#e6e0d9;padding:10px 0 14px;position:relative;z-index:2}
+.side{display:flex;flex-direction:column;gap:12px}
+.tags{background:#dde4e8;border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tags .k2{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.lug{display:grid;grid-template-columns:1fr;gap:12px;padding-left:22px}
+.lt{position:relative;background:#f4efea;border:1px solid #e3d9ce;border-radius:8px 18px 18px 8px;padding:12px 12px 12px 30px;transform:rotate(var(--r));box-shadow:0 4px 10px rgba(63,54,50,.12)}
+.lt:before{content:"";position:absolute;left:10px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#dde4e8;box-shadow:0 0 0 2px #b8b4b0}
+.lt:after{content:"";position:absolute;left:-26px;top:50%;width:30px;height:2px;background:#8f8a85;transform:rotate(-14deg);transform-origin:right}
+.lt small{display:block;font:700 9.5px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.lt b{display:block;font:400 18px "Playfair Display",serif;margin:3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lt span{font-size:12px;color:var(--mute)}
+.lt.now{background:#fff;border-color:#a9b6bd}.lt.now small{color:#60524b}
+.ct4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ct4 div{background:#fff;border:1px solid var(--soft);border-radius:14px;padding:9px 11px}.ct4 b{display:block;font:400 21px "Playfair Display",serif}.ct4 small{font-size:11.5px;color:var(--mute)}
+.ct4 div.hot{background:#e3d9ce;border-color:#e3d9ce}
+.mnav{display:flex;align-items:center;gap:10px}.mnav button{min-height:34px;width:34px;padding:0;border-radius:50%}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dh{font:700 10px Aileron;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:center;padding:4px 0}
+.cal .dd{min-height:62px;border-radius:10px;background:#f7f5f4;padding:5px 6px;font-size:12px;color:var(--mute);position:relative;display:flex;flex-direction:column;gap:3px}
+.cal .dd.out{opacity:.35}.cal .dd.tdy{box-shadow:inset 0 0 0 2px #60524b}.cal .dd.blk{background:repeating-linear-gradient(45deg,#f7f5f4 0 6px,#e6e0d9 6px 7px)}
+.cal .dd i{font-style:normal;font:700 10px Aileron;color:#3f3632;background:#c9d4da;border-radius:4px;padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal .dd i.in{background:#7a8b93;color:#fff}.cal .dd i.due{background:#e3d9ce}
+.gb{background:#fffefb;border:1px solid #e6e0d9;border-radius:6px;padding:8px 22px;background-image:repeating-linear-gradient(0deg,transparent 0 33px,#efe9e2 33px 34px)}
+.ge{display:grid;grid-template-columns:minmax(0,1fr) auto auto 26px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed #e6e0d9}
+.ge .sgn{font:400 30px/1 "Mrs Saint Delafield",cursive;color:#60524b}.ge .sgn small{display:block;font:400 12px Aileron;color:var(--mute);margin-top:2px}
+.ge .amt{font:400 17px "Playfair Display",serif;text-align:right}.ge .amt small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.ge .pd{min-height:30px;font-size:11px;padding:0 10px;border-radius:99px}.ge .pd.ok{background:#7a8b93;border-color:#7a8b93;color:#fff}.ge .pd.due{background:#e3d9ce;border-color:#e3d9ce;color:#3f3632}
+.ge .x{border:0;min-height:24px;padding:0 4px;color:var(--mute);font-size:15px;background:transparent}
+.rcp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;align-items:start}
+.rcp{background:#fff;padding:14px 14px 22px;font:400 12.5px/1.5 Aileron;color:#60524b;box-shadow:0 3px 10px rgba(63,54,50,.1);clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),95% 100%,90% calc(100% - 8px),85% 100%,80% calc(100% - 8px),75% 100%,70% calc(100% - 8px),65% 100%,60% calc(100% - 8px),55% 100%,50% calc(100% - 8px),45% 100%,40% calc(100% - 8px),35% 100%,30% calc(100% - 8px),25% 100%,20% calc(100% - 8px),15% 100%,10% calc(100% - 8px),5% 100%,0 calc(100% - 8px))}
+.rcp h4{margin:0 0 6px;font:700 10.5px Aileron;letter-spacing:.18em;text-transform:uppercase;text-align:center;border-bottom:1px dashed #b8b4b0;padding-bottom:8px}
+.rcp .ln{display:flex;justify-content:space-between;gap:8px;align-items:center}.rcp .ln span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.rcp .ln span+span{white-space:nowrap;flex:none}
+.rcp .ln .x{border:0;min-height:20px;width:18px;padding:0;color:var(--mute);font-size:13px;background:transparent}
+.rcp .tt{border-top:1px dashed #b8b4b0;margin-top:8px;padding-top:6px;display:flex;justify-content:space-between;font-weight:700}
+.yr{width:100%;border-collapse:collapse;font-size:13.5px}.yr th{font:700 10px Aileron;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:right;padding:6px 8px;border-bottom:2px solid #60524b}.yr th:first-child,.yr td:first-child{text-align:left}
+.yr td{padding:8px;border-bottom:1px solid #f0ece8;text-align:right}.yr tr.best td{background:#dde4e8}.yr tr.cur td:first-child{font-weight:700}.yr tfoot td{font-weight:700;border-top:2px solid #60524b;background:#f7f5f4}
+.yr .ob{display:inline-block;height:8px;border-radius:4px;background:#a9b6bd;vertical-align:middle;margin-right:6px}
+.yr input{width:56px;border:1px solid var(--soft);border-radius:8px;padding:4px 6px;text-align:right;background:var(--bg)}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:14px}
+.adds input,.adds select{width:100%;border:1px solid var(--soft);border-radius:10px;padding:8px 10px;background:var(--bg);min-height:40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+.arn{font-size:12px;color:var(--mute);margin-top:10px}
+.scroll{overflow-x:auto}
+@media (max-width:900px){.ar-top{grid-template-columns:1fr}.ct4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}.adds button{grid-column:1/-1}.cal .dd{min-height:46px;padding:3px}.cal .dd i{font-size:8.5px;padding:1px 3px}.ge{grid-template-columns:minmax(0,1fr) auto 26px}.ge .amt{display:none}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/airbnb-rental-tracker/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Rental <span class="sig">tracker</span></h1><span class="lab" id="when"></span></div>
+ <section class="ar-top">
+  <div class="dusk"><div class="dusk-hd"><h3 id="hname"></h3><span id="dnote">one window per month · the light is the occupancy</span></div><div id="house"></div>
+   <div class="lg3"><span>tap a window to open its month</span><span id="dlg"></span></div></div>
+  <div class="side"><div class="tags"><span class="k2">luggage tags · who's staying and who's next</span><div class="lug" id="lug"></div></div><div class="ct4" id="ct4"></div></div>
+ </section>
+ <div class="seg" id="seg"><button data-v="calendar" class="on">Calendar</button><button data-v="book">Guest book</button><button data-v="costs">Costs</button><button data-v="year">Year</button></div>
+ <div class="view on" id="v-calendar"><div class="panel"><div class="sec"><div class="mnav"><button id="mp" aria-label="previous month">‹</button><h2 id="mt"></h2><button id="mn" aria-label="next month">›</button></div><span class="lab" id="msum"></span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 140px 140px 90px 110px 100px auto"><label class="lab">guest<input id="b-g" maxlength="40"></label><label class="lab">platform<select id="b-p"></select></label><label class="lab">check-in<input id="b-i" type="date"></label><label class="lab">check-out<input id="b-o" type="date"></label><label class="lab">guests<input id="b-n" inputmode="numeric" value="2"></label><label class="lab">guest paid<input id="b-t" inputmode="decimal"></label><label class="lab">fee<input id="b-f" inputmode="decimal"></label><button class="solid" id="b-add">Add</button></div>
+  <div class="cal" id="cal"></div><p class="arn">Each stay counts in the month it starts. Payout = what the guest paid minus the platform fee.</p></div></div>
+ <div class="view" id="v-book"><div class="panel"><div class="sec"><h2>Guest <span class="sig">book</span></h2><span class="lab" id="gsum"></span></div><div class="gb" id="gb"></div></div></div>
+ <div class="view" id="v-costs"><div class="panel"><div class="sec"><h2>The <span class="sig">receipts</span></h2><span class="lab" id="csum"></span></div>
+  <div class="adds" style="grid-template-columns:140px minmax(0,1fr) minmax(0,1.6fr) 110px auto"><label class="lab">date<input id="c-d" type="date"></label><label class="lab">category<select id="c-c"><option>cleaning</option><option>laundry</option><option>supplies</option><option>utilities</option><option>internet</option><option>repairs</option><option>furnishing</option><option>software</option><option>local fees</option><option>other</option></select></label><label class="lab">what<input id="c-w" maxlength="50"></label><label class="lab">amount<input id="c-a" inputmode="decimal"></label><button class="solid" id="c-add">Add</button></div>
+  <div class="rcp-g" id="rcps"></div><p class="arn">A planner, not tax advice: keep your real receipts.</p></div></div>
+ <div class="view" id="v-year"><div class="panel"><div class="sec"><h2>The <span class="sig">year</span></h2><span class="lab">type the days you blocked for yourself; the best month is blue</span></div><div class="scroll"><table class="yr" id="yr"></table></div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Place name</span><input id="s-name" maxlength="40"></label>
+  <label><span class="lab">Currency</span><input id="s-cur" maxlength="4"></label>
+  <label style="grid-column:1/-1"><span class="lab">Platforms (comma separated)</span><input id="s-plats" maxlength="200"></label>
+ </div>
+ <p class="foot">The house lights one window per month: the fuller the month, the brighter it glows. Numbers are what you type; this is a planner, not tax advice.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-airbnb-rental-tracker";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<0?null:n};
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dt=s=>new Date(s+"T12:00");const plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const days=s=>Math.round((dt(s)-today())/864e5);
+const fd=s=>s?dt(s).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function demo(){const Y=today().getFullYear(),T=iso(today());
+ const R=[["Hannah & Tom","Airbnb",1,9,4,2,420],["Marco Bianchi","Booking.com",1,24,3,2,360],["Sophie Laurent","Airbnb",2,13,3,2,375],["The Novak family","direct",3,20,6,4,690],["Liam O'Connor","Airbnb",4,3,4,1,440],["Yuki Tanaka","Booking.com",4,24,5,2,610],["Emma & Lucas","Airbnb",5,15,3,2,390],["Carla Ruiz","Vrbo",6,5,7,3,940],["Ben Fischer","Airbnb",6,19,4,2,560],["The Moretti family","direct",7,3,10,5,1450],["Ava Johnson","Airbnb",7,20,6,2,860],["Noah Schmidt","Booking.com",8,7,7,4,1050],["Chloé Martin","Airbnb",8,21,5,2,720],["Jonas Berg","Airbnb",9,11,4,2,500],["Ines Costa","Vrbo",10,2,3,2,360],["Oliver & Mia","Airbnb",10,23,4,2,470],["Daniel Weber","Booking.com",11,13,3,1,330],["Sara Lindqvist","Airbnb",12,4,4,2,460],["Paul & Anna","Airbnb",12,11,4,2,520],["The Dubois family","direct",12,22,6,4,840],["Grace Miller","Airbnb",12,29,4,2,600]];
+ const FEE={"Airbnb":.03,"Booking.com":.15,"Vrbo":.08,"direct":0};
+ const stays=R.map(([g,p,m,d,n,gu,t])=>{const ci=iso(new Date(Y,m-1,d,12)),co=plus(ci,n);return {g,p,ci,co,n:gu,t,f:Math.round(t*FEE[p]),paid:days(co)<-7}});
+ const costs=[];for(let m=0;m<12;m++){const a=iso(new Date(Y,m,5,12));if(a<=T){costs.push({d:a,c:"utilities",w:"electricity, water, gas",a:85});costs.push({d:plus(a,1),c:"internet",w:"fibre",a:30})}}
+ stays.forEach(s=>{if(s.co<=T){costs.push({d:s.co,c:"cleaning",w:"clean after "+s.g.replace("The ","").split(" ")[0],a:45});costs.push({d:s.co,c:"laundry",w:"sheets and towels",a:15})}});
+ [[3,2,"supplies","coffee, soap, toilet paper",62],[4,18,"repairs","shower mixer",140],[5,30,"furnishing","new bedside lamps",79],[6,28,"supplies","summer restock",74],[9,1,"software","smart lock subscription",48],[10,12,"repairs","boiler service",110],[11,20,"local fees","tourist tax paid",96],[12,1,"supplies","winter restock",58]].forEach(([m,d,c,w,a])=>costs.push({d:iso(new Date(Y,m-1,d,12)),c,w,a}));
+ return {name:"Casa Lucia",cur:"€",plats:["Airbnb","Booking.com","Vrbo","direct","other"],stays,costs,blocked:{[Y+"-02"]:4,[Y+"-09"]:10,[Y+"-12"]:3}}}
+function blank(){return {name:"",cur:"€",plats:["Airbnb","Booking.com","Vrbo","direct","other"],stays:[],costs:[],blocked:{}}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.stays))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let VIEW="calendar",VM=today().getMonth(),VY=today().getFullYear();
+const money=v=>(v<0?"-":"")+(S.cur||"")+Math.round(Math.abs(v)).toLocaleString("en-GB");
+const nights=s=>Math.max(0,Math.round((dt(s.co)-dt(s.ci))/864e5));
+const pay=s=>(+s.t||0)-(+s.f||0);
+function status(s){const T=iso(today());return T<s.ci?"upcoming":T<s.co?"staying":s.paid?"done":"due"}
+const mk=(y,m)=>y+"-"+String(m+1).padStart(2,"0");
+function month(y,m){const k=mk(y,m),st=S.stays.filter(s=>s.ci.slice(0,7)==k),cs=S.costs.filter(c=>c.d.slice(0,7)==k);const dm=new Date(y,m+1,0).getDate(),bl=+(S.blocked||{})[k]||0;
+ const n=st.reduce((a,s)=>a+nights(s),0),p=st.reduce((a,s)=>a+pay(s),0),c=cs.reduce((a,x)=>a+(+x.a||0),0);return {k,st,cs,dm,bl,n,p,c,net:p-c,occ:dm-bl>0?Math.min(1,n/(dm-bl)):0}}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+function render(){save();
+ const Y=today().getFullYear(),M=[...Array(12)].map((_,m)=>month(Y,m)),tot={n:M.reduce((a,x)=>a+x.n,0),p:M.reduce((a,x)=>a+x.p,0),c:M.reduce((a,x)=>a+x.c,0),open:M.reduce((a,x)=>a+x.dm-x.bl,0)};
+ const due=S.stays.filter(s=>status(s)=="due"),now=S.stays.find(s=>status(s)=="staying");
+ $("when").textContent=S.stays.length+" stays · "+tot.n+" nights this year · "+money(tot.p-tot.c)+" net";
+ $("hname").innerHTML=(S.name?esc(S.name):"The house")+" <span class=\"sig\">at dusk</span>";
+ // house
+ const W=520,H=330;let wins="";
+ M.forEach((x,m)=>{const col=m%4,row=Math.floor(m/4),wx=78+col*96,wy=86+row*72,ww=58,wh=48,gl=Math.round(x.occ*wh),cur=m==today().getMonth(),sel=m==VM&&VY==Y;
+  wins+=`<g class="win" data-m="${m}"><title>${MN[m]} · ${Math.round(x.occ*100)}% · ${x.n} nights</title>${x.occ>0?`<rect x="${wx-10}" y="${wy-10}" width="${ww+20}" height="${wh+20}" fill="#fffaf2" opacity="${(x.occ*.5).toFixed(2)}" rx="12" filter="url(#glow)"/>`:""}<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="#3f3632"/><rect x="${wx}" y="${wy+wh-gl}" width="${ww}" height="${gl}" fill="#fffaf2"/><rect x="${wx}" y="${wy+wh-gl}" width="${ww}" height="${Math.min(gl,6)}" fill="#e6e0d9"/><line x1="${wx+ww/2}" y1="${wy}" x2="${wx+ww/2}" y2="${wy+wh}" stroke="#60524b" stroke-width="3"/><line x1="${wx}" y1="${wy+wh/2}" x2="${wx+ww}" y2="${wy+wh/2}" stroke="#60524b" stroke-width="3"/><rect class="fr" x="${wx}" y="${wy}" width="${ww}" height="${wh}" fill="none" stroke="${sel?"#fff":"#8f8a85"}" stroke-width="${sel?3:2.5}"/><rect x="${wx-4}" y="${wy+wh}" width="${ww+8}" height="5" fill="#b8b4b0"/><text x="${wx+ww/2}" y="${wy+wh+19}" text-anchor="middle" font-family="Aileron" font-size="10" font-weight="700" letter-spacing="1" fill="${cur?"#3f3632":"#60524b"}">${MN[m].slice(0,3).toUpperCase()} ${Math.round(x.occ*100)}%</text></g>`});
+ const lit=now?"#f7f5f4":"#2f2825";
+ $("house").innerHTML=`<svg viewBox="0 0 ${W} ${H}"><circle cx="452" cy="38" r="18" fill="#f7f5f4" opacity=".85"/><circle cx="460" cy="32" r="16" fill="#60524b" opacity=".9"/>${[[40,30],[120,18],[300,26],[380,12],[210,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#e6e0d9"/>`).join("")}
+  <path d="M40 70 L260 14 L480 70 Z" fill="#3f3632"/><rect x="52" y="70" width="416" height="250" fill="#e6e0d9"/><rect x="52" y="70" width="416" height="250" fill="url(#brick)"/><defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><pattern id="brick" width="24" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 H24 M12 0 V6 M0 6 H24 M0 0 V6" stroke="#d6cdc3" stroke-width="1" fill="none"/></pattern></defs>
+  <rect x="380" y="28" width="26" height="34" fill="#60524b"/>${wins}<rect x="24" y="314" width="472" height="16" fill="#60524b"/></svg>`;
+ $("dlg").textContent=now?"lights on: "+now.g+" is staying until "+fd(now.co):"no guest tonight";
+ // tags
+ const T=iso(today()),next=S.stays.filter(s=>s.co>T).sort((a,b)=>a.ci.localeCompare(b.ci)).slice(0,4);
+ $("lug").innerHTML=next.map((s,i)=>{const st=status(s);return `<div class="lt${st=="staying"?" now":""}" style="--r:${[-2,1.5,-1,2][i]}deg"><small>${st=="staying"?"staying now":days(s.ci)==0?"arrives today":"in "+days(s.ci)+" days"} · ${esc(s.p)}</small><b>${esc(s.g)}</b><span>${fd(s.ci)} → ${fd(s.co)} · ${nights(s)} nights · ${s.n||1} guests</span></div>`}).join("")||`<span class="lab">No arrivals booked. Add a stay in the calendar.</span>`;
+ $("ct4").innerHTML=`<div><b>${money(tot.p)}</b><small>payout this year</small></div><div><b>${money(tot.p-tot.c)}</b><small>net after costs</small></div><div><b>${tot.open?Math.round(tot.n/tot.open*100):0}%</b><small>occupancy</small></div><div class="${due.length?"hot":""}"><b>${money(due.reduce((a,s)=>a+pay(s),0))}</b><small>${due.length} payout${due.length==1?"":"s"} due</small></div>`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));
+ ["calendar","book","costs","year"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ const cp=$("b-p").value;$("b-p").innerHTML=S.plats.map(p=>`<option${p==cp?" selected":""}>${esc(p)}</option>`).join("");
+ // calendar
+ const cm=month(VY,VM);$("mt").innerHTML=MN[VM]+" <span class=\"sig\">"+VY+"</span>";
+ $("msum").textContent=cm.n+" nights · "+Math.round(cm.occ*100)+"% · "+money(cm.p)+" payout · "+money(cm.net)+" net";
+ const first=new Date(VY,VM,1),off=(first.getDay()+6)%7;let cells=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<span class="dh">${d}</span>`).join("");
+ for(let i=0;i<42;i++){const d=new Date(VY,VM,1-off+i,12),k=iso(d),inm=d.getMonth()==VM;if(i>=35&&!inm&&d.getDay()==1)break;
+  const here=S.stays.filter(s=>s.ci<=k&&k<s.co);cells+=`<div class="dd${inm?"":" out"}${k==T?" tdy":""}"><span>${d.getDate()}</span>${here.map(s=>`<i class="${status(s)=="staying"?"in":status(s)=="due"?"due":""}" title="${esc(s.g)}">${s.ci==k?esc(s.g):"·"}</i>`).join("")}</div>`}
+ $("cal").innerHTML=cells;
+ // guest book
+ const yl=S.stays.map((s,k)=>[s,k]).sort((a,b)=>b[0].ci.localeCompare(a[0].ci));
+ $("gsum").textContent=S.stays.length+" stays · "+money(S.stays.reduce((a,s)=>a+pay(s),0))+" payout";
+ $("gb").innerHTML=yl.map(([s,k])=>{const st=status(s);return `<div class="ge"><span class="sgn">${esc(s.g)}<small>${fd(s.ci)} → ${fd(s.co)} · ${nights(s)} nights · ${s.n||1} guests · ${esc(s.p)}</small></span><span class="amt">${money(pay(s))}<small>${s.f?money(s.t)+" − "+money(s.f)+" fee":"no fee"}</small></span>${st=="upcoming"||st=="staying"?`<button class="pd" disabled>${st}</button>`:`<button class="pd ${s.paid?"ok":"due"}" data-paid="${k}">${s.paid?"paid ✓":"payout due"}</button>`}<button class="x" data-sdel="${k}" aria-label="remove">×</button></div>`}).join("")||`<p class="lab" style="padding:14px 0">The guest book is empty.</p>`;
+ // receipts
+ const byM={};S.costs.map((c,k)=>[c,k]).forEach(([c,k])=>{(byM[c.d.slice(0,7)]=byM[c.d.slice(0,7)]||[]).push([c,k])});
+ $("csum").textContent=money(tot.c)+" this year · "+S.costs.length+" costs";
+ $("rcps").innerHTML=Object.keys(byM).sort().reverse().map(m=>{const L=byM[m].sort((a,b)=>a[0].d.localeCompare(b[0].d)),t=L.reduce((a,[c])=>a+(+c.a||0),0),d=dt(m+"-01");
+  return `<div class="rcp"><h4>${d.toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</h4>${L.map(([c,k])=>`<div class="ln"><span>${fd(c.d)} · ${esc(c.w||c.c)}</span><span>${money(c.a)} <button class="x" data-cdel="${k}" aria-label="remove">×</button></span></div>`).join("")}<div class="tt"><span>TOTAL</span><span>${money(t)}</span></div></div>`}).join("")||`<p class="lab">No receipts yet.</p>`;
+ // year
+ const best=Math.max(...M.map(x=>x.net)),mo=Math.max(.01,...M.map(x=>x.occ));
+ $("yr").innerHTML=`<thead><tr><th>month</th><th>nights</th><th>blocked</th><th>occupancy</th><th>payout</th><th>costs</th><th>net</th><th>per night</th></tr></thead><tbody>${M.map((x,m)=>`<tr class="${x.net==best&&best>0?"best":""}${m==today().getMonth()?" cur":""}"><td>${MN[m]}</td><td>${x.n||"·"}</td><td><input data-blk="${x.k}" inputmode="numeric" value="${x.bl||""}"></td><td><span class="ob" style="width:${Math.round(x.occ/mo*60)}px"></span>${Math.round(x.occ*100)}%</td><td>${money(x.p)}</td><td>${money(x.c)}</td><td>${money(x.net)}</td><td>${x.n?money(x.p/x.n):"·"}</td></tr>`).join("")}</tbody><tfoot><tr><td>year</td><td>${tot.n}</td><td>${M.reduce((a,x)=>a+x.bl,0)}</td><td>${tot.open?Math.round(tot.n/tot.open*100):0}%</td><td>${money(tot.p)}</td><td>${money(tot.c)}</td><td>${money(tot.p-tot.c)}</td><td>${tot.n?money(tot.p/tot.n):"·"}</td></tr></tfoot>`;
+}
+document.addEventListener("click",e=>{const w=e.target.closest("[data-m]");if(w){VM=+w.dataset.m;VY=today().getFullYear();VIEW="calendar";render();return}
+ const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.v){VIEW=d.v;render();return}
+ if(d.paid!=null){const s=S.stays[+d.paid];s.paid=!s.paid;toast(s.paid?"Payout from "+s.g+" received":"Marked as due");render();return}
+ if(d.sdel!=null){if(confirm("Remove this stay?")){S.stays.splice(+d.sdel,1);render()}return}
+ if(d.cdel!=null){if(confirm("Remove this cost?")){S.costs.splice(+d.cdel,1);render()}return}
+});
+document.addEventListener("change",e=>{const b=e.target.closest("[data-blk]");if(b){S.blocked=S.blocked||{};const v=num(b.value);if(v)S.blocked[b.dataset.blk]=Math.round(v);else delete S.blocked[b.dataset.blk];render()}});
+$("mp").onclick=()=>{VM--;if(VM<0){VM=11;VY--}render()};$("mn").onclick=()=>{VM++;if(VM>11){VM=0;VY++}render()};
+$("b-add").onclick=()=>{const g=$("b-g").value.trim(),ci=$("b-i").value,co=$("b-o").value;if(!g||!ci||!co||co<=ci){toast("Guest, check-in and a later check-out");return}
+ S.stays.push({g,p:$("b-p").value,ci,co,n:num($("b-n").value)||1,t:num($("b-t").value)||0,f:num($("b-f").value)||0,paid:false});["b-g","b-i","b-o","b-t","b-f"].forEach(id=>$(id).value="");const d=dt(ci);VM=d.getMonth();VY=d.getFullYear();toast("Booked: "+g);render()};
+$("c-add").onclick=()=>{const a=num($("c-a").value);if(!a)return;S.costs.push({d:$("c-d").value||iso(today()),c:$("c-c").value,w:$("c-w").value.trim(),a});["c-d","c-w","c-a"].forEach(id=>$(id).value="");render()};
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-cur").value=S.cur||"";$("s-plats").value=S.plats.join(", ");$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("s-cur").addEventListener("input",e=>{S.cur=e.target.value.trim();save()});
+$("s-plats").addEventListener("change",e=>{const r=e.target.value.split(",").map(x=>x.trim()).filter(Boolean);if(r.length){S.plats=r.slice(0,10);save()}});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.stays))throw 0;S=o;close()}catch(e){alert("That doesn't look like Rental Tracker data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own place?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>

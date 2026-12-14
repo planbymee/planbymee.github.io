@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year in Review · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.yr-reel{background:#3f3632;border-radius:22px;padding:30px 0;margin-bottom:16px;position:relative;overflow:hidden}
+.yr-reel::before,.yr-reel::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 10px,#f7f5f4 10px 24px,transparent 24px 34px);opacity:.9;border-radius:3px}
+.yr-reel::before{top:8px}.yr-reel::after{bottom:8px}
+.yr-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 22px 14px;color:#e6e0d9;flex-wrap:wrap}
+.yr-bar h3{font-size:24px;color:#fff}.yr-bar .k{color:#c9d4da}
+.yr-bar button{border-color:#e6e0d9;color:#fff;min-height:36px}.yr-bar button.solid{background:#e6e0d9;color:#3f3632}
+.yr-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 22px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#8e9ba2 transparent}
+.yr-fr{flex:0 0 210px;height:250px;border-radius:6px;border:0;padding:16px 16px 14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:center;position:relative;transition:transform .35s,box-shadow .35s,filter .9s;color:#3f3632;animation:yr-in .6s cubic-bezier(.2,1.2,.4,1) backwards;min-height:0}
+@keyframes yr-in{from{transform:translateX(60px);opacity:0}}
+.yr-fr:hover{transform:translateY(-4px)}
+.yr-fr.neg{background:#2f2825!important;color:#8e9ba2;border:1px dashed #8e9ba2}
+.yr-fr.on{box-shadow:0 0 0 3px #e6e0d9,0 0 60px 10px rgba(247,245,244,.35);transform:scale(1.04)}
+.yr-fr.dev{animation:yr-dev 1.4s ease-out}
+@keyframes yr-dev{0%{filter:invert(1) sepia(.4)}60%{filter:invert(.2)}100%{filter:none}}
+.yr-fr .mn{font:700 11px Aileron;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.yr-fr .wd{font:400 46px/1 "Mrs Saint Delafield",cursive;color:#60524b;margin:6px 0 2px}.yr-fr.neg .wd{color:#8e9ba2;font-size:34px}
+.yr-fr .hl{font:400 15px/1.3 "Playfair Display",serif;flex:1;margin-top:4px;overflow:hidden}
+.yr-fr .ft{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.yr-fr .md{letter-spacing:3px;color:#7a8b93}.yr-fr .gh{font:700 10.5px Aileron;letter-spacing:.12em;color:#7a8b93}
+.yr-fr .no{position:absolute;right:12px;top:12px;font:700 10px Aileron;opacity:.5}
+.yr-beam{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(247,245,244,.18),transparent 60%);opacity:0;transition:opacity .5s;pointer-events:none}.yr-reel.play .yr-beam{opacity:1}
+.yr-c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.yr-c4>div{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:14px 16px}.yr-c4>div.on{background:var(--mist)}
+.yr-c4 b{display:block;font:400 28px/1.1 "Playfair Display",serif;margin:6px 0 2px}.yr-c4 small{font-size:12px;color:var(--blue)}.yr-c4 .sg{font:400 26px "Mrs Saint Delafield",cursive;color:var(--plum)}
+.yr-two{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+.yr-tix{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;max-height:620px;overflow:auto;padding:2px}
+.yr-tk{display:grid;grid-template-columns:62px minmax(0,1fr);border-radius:10px;position:relative;min-height:112px;--bg:#e6e0d9;background:var(--bg)}
+.yr-tk.ls{--bg:#dde4e8}
+.yr-tk .stub{border-right:2px dashed rgba(96,82,75,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;text-align:center}
+.yr-tk .stub b{font:400 24px/1 "Playfair Display",serif}.yr-tk .stub span{font:700 9.5px Aileron;letter-spacing:.14em;text-transform:uppercase}
+.yr-tk::before,.yr-tk::after{content:"";position:absolute;left:53px;width:18px;height:18px;border-radius:50%;background:#fff}.yr-tk::before{top:-9px}.yr-tk::after{bottom:-9px}
+.yr-tk .bd{padding:10px 12px 10px 14px;display:flex;flex-direction:column;gap:3px}
+.yr-tk .ty{font:700 10px Aileron;letter-spacing:.18em;text-transform:uppercase;color:#7a8b93}
+.yr-tk h4{font:400 16px/1.2 "Playfair Display",serif;margin:0}.yr-tk p{margin:0;font:italic 400 13px/1.3 "Playfair Display",serif;color:#7a8b93}
+.yr-tk .x{position:absolute;right:6px;top:4px;border:0;background:transparent;min-height:24px;width:24px;padding:0;color:#8f8a85}
+.yr-flt{display:flex;gap:6px;flex-wrap:wrap}.yr-flt button{min-height:30px;padding:0 12px;border-radius:99px;font-size:12.5px;border-color:var(--soft)}.yr-flt button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.yr-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-bottom:12px}.yr-g .w{grid-column:1/-1}
+.yr-g input,.yr-g select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.yr-tg{display:flex;gap:6px;margin-bottom:10px}.yr-tg button{flex:1;min-height:36px}.yr-tg button.on{background:var(--plum);color:#fff}
+.yr-cred{background:#3f3632;color:#e6e0d9;border-radius:22px;height:420px;overflow:hidden;position:relative;margin-bottom:16px;mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.yr-roll{position:absolute;left:0;right:0;top:0;text-align:center;animation:yr-up 38s linear -9s infinite;padding:0 20px}
+.yr-cred:hover .yr-roll{animation-play-state:paused}
+@keyframes yr-up{from{transform:translateY(420px)}to{transform:translateY(-100%)}}
+.yr-roll h2{color:#fff;font-size:34px;margin:10px 0 4px}.yr-roll .sg{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.yr-roll .ln{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:560px;margin:0 auto;padding:7px 0;font-size:14px}
+.yr-roll .ln span:first-child{text-align:right;color:#c9d4da;letter-spacing:.08em;text-transform:uppercase;font-size:12px;padding-top:4px}
+.yr-roll .ln span:last-child{text-align:left;font:400 20px "Playfair Display",serif;color:#fff}.yr-roll .ln small{font:700 11px Aileron;color:#a9b6bd;margin-left:8px}
+.yr-roll .gap{height:40px}
+.yr-nums{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px 26px;gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid #f0ece8}
+.yr-nums input{width:100%;border:0;background:transparent;min-height:34px;font-size:14px}.yr-nums input[type=number]{text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum)}
+.yr-nums.h{font-size:11px;color:var(--mute);border:0}
+.yr-poster{background:linear-gradient(160deg,#dde4e8,#f7f5f4 60%,#e6e0d9);border-radius:22px;padding:22px;border:1px solid var(--soft);text-align:center}
+.yr-poster .k{display:block}.yr-poster h2{font-size:34px;margin:6px 0 2px}.yr-poster .sg{font:400 28px "Mrs Saint Delafield",cursive;color:#7a8b93}
+.yr-nx{display:grid;grid-template-columns:30px minmax(0,1fr) 26px;gap:8px;align-items:center;text-align:left;padding:7px 0;border-bottom:1px dashed #c9d4da}
+.yr-nx span{font:400 16px "Playfair Display",serif}.yr-nx.dn span{text-decoration:line-through;color:var(--line)}
+.yr-ck{min-height:28px;width:28px;padding:0;border-radius:50%;border:1px solid var(--line);font-size:13px;color:#7a8b93;background:#fff}.yr-ck.on{background:#788991;border-color:#788991;color:#fff}
+.yr-x{border:0;background:transparent;color:var(--mute);min-height:26px;width:26px;padding:0;font-size:16px}
+.yr-ov{position:fixed;inset:0;background:rgba(63,54,50,.55);display:none;align-items:center;justify-content:center;z-index:30;padding:14px}.yr-ov.on{display:flex}
+.yr-dlg{background:#fff;border-radius:22px;padding:22px;width:min(460px,100%);animation:yr-pop .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes yr-pop{from{transform:scale(.85);opacity:0}}
+.yr-dlg h3{font-size:30px;margin:4px 0 12px}
+.yr-mood{display:flex;gap:6px;margin:4px 0 12px}.yr-mood button{flex:1;min-height:40px;padding:0;font-size:15px}.yr-mood button.on{background:#7a8b93;color:#fff;border-color:#7a8b93}
+.yr-row{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+.yr-pl{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:8px;margin-bottom:6px}.yr-pl input{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:32px;font-size:13.5px;width:100%}
+.yr-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}.yr-toast.on{opacity:1}
+@media (max-width:860px){.yr-c4{grid-template-columns:1fr 1fr}.yr-two{grid-template-columns:1fr}.yr-fr{flex-basis:178px;height:230px}.yr-fr .wd{font-size:38px}.yr-cred{height:380px}.yr-roll .ln{gap:10px}.yr-roll .ln span:last-child{font-size:17px}.yr-nums{grid-template-columns:minmax(0,1fr) 64px 64px 26px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/year-in-review/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Year in <span class="sig">review</span></h1><span class="lab" id="when"></span></div>
+ <div class="yr-reel" id="reel"><div class="yr-beam"></div><div class="yr-bar"><div><span class="k" id="rk"></span><h3>The year, the film</h3></div><div style="display:flex;gap:8px"><button class="solid" id="play">▶ Play the year</button></div></div><div class="yr-strip" id="strip"></div></div>
+ <div class="yr-c4" id="c4"></div>
+ <div class="yr-two">
+  <div class="panel"><div class="sec"><h2>Wins &amp; <span class="sig">lessons</span></h2><div class="yr-flt" id="flt"></div></div><div class="yr-tix" id="tix"></div></div>
+  <div class="panel"><h3 style="font-size:22px;margin-bottom:8px">Add a ticket</h3>
+   <div class="yr-tg" id="ttype"><button data-tt="win" class="on">Win</button><button data-tt="lesson">Lesson</button></div>
+   <div class="yr-g"><label class="w"><span class="lab">what happened</span><input id="t-n" maxlength="70" placeholder="first 5 km run"></label><label class="w"><span class="lab">why it mattered</span><input id="t-y" maxlength="70" placeholder="never thought I'd say that"></label><label><span class="lab">day</span><input type="date" id="t-d"></label><label><span class="lab">area</span><select id="t-a"></select></label></div>
+   <button class="solid" id="t-go">Print the ticket</button></div>
+ </div>
+ <div class="yr-two" style="margin-top:0">
+  <div><div class="yr-cred" id="cred"><div class="yr-roll" id="roll"></div></div>
+   <div class="panel"><div class="sec"><h2>Your <span class="sig">numbers</span></h2><span class="lab">this year · last year</span></div><div class="yr-nums h"><span>what</span><span style="text-align:right">this year</span><span style="text-align:right">last year</span><span></span></div><div id="nums"></div><div class="acts" style="margin-top:10px"><button id="n-add">Add a number</button></div></div></div>
+  <div class="yr-poster"><span class="k">coming next year</span><h2>The <span class="sg">sequel</span></h2><p class="lab" style="margin:0 0 10px">What you'll carry on. Tick it when it happens.</p><div id="next"></div><div class="yr-g" style="margin-top:12px;grid-template-columns:minmax(0,1fr) auto"><input id="x-n" maxlength="60" placeholder="run a 10 km" aria-label="next year"><button id="x-go">Add</button></div></div>
+ </div>
+</div>
+<div class="yr-toast" id="toast"></div>
+<div class="yr-ov" id="ov"><div class="yr-dlg" role="dialog" aria-label="Month"><span class="k">develop this frame</span><h3 id="m-t"></h3>
+ <div class="yr-g"><label class="w"><span class="lab">highlight</span><input id="m-h" maxlength="70" placeholder="the moment to remember"></label><label class="w"><span class="lab">one word</span><input id="m-w" maxlength="20" placeholder="breathe"></label></div>
+ <span class="lab">mood</span><div class="yr-mood" id="m-m"></div>
+ <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="m-g"> goal hit this month</label>
+ <div class="yr-row"><button id="m-clr">Clear</button><button class="solid" id="m-go">Develop it</button></div></div></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2"><label><span class="lab">Name</span><input id="s-name" maxlength="40"></label><label><span class="lab">Year</span><input type="number" id="s-year" min="1990" max="2100"></label></div>
+ <h3 style="margin:18px 0 8px;font-size:20px">Areas of your life</h3>
+ <div id="plist"></div>
+ <div class="acts" style="margin-top:8px"><button id="p-add">Add an area</button></div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-year-in-review";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dt=s=>new Date(s+"T12:00");
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const EXP=["#2f2825","#a9b6bd","#c9d4da","#e3d9ce","#efebe6","#fffdfb"];
+let uid=1;const nid=()=>"i"+Date.now().toString(36)+(uid++);
+function demo(){const T=today(),Y=T.getFullYear(),cm=T.getMonth();
+ const M=[["a quiet start, long walks by the river","reset",3,0],["first pottery class with my sister","hands",4,1],["finished the big work project on time","proud",4,1],["weekend by the sea, phones off","breathe",5,1],["moved the desk by the window","light",3,0],["the garden finally grew tomatoes","patience",4,1],["two weeks in the mountains","far",5,1],["a slow month, lots of reading","slow",3,0],["started the morning runs","steady",4,1],["Dad's 70th, the whole family together","together",5,1],["a tired month, learned to say no","no",2,0],["lights, friends and a calm December","warm",4,1]];
+ const W=[[1,12,"health","win","walked every day for a month","it became a habit I kept"],[1,28,"growth","lesson","said yes to too much","now I check my week first"],[2,9,"fun","win","booked the pottery class","something just for me"],[3,15,"work","win","delivered the big project","first one I led start to finish"],[3,30,"work","lesson","asked for help too late","ask in week one"],[4,11,"fun","win","a weekend with no phone","I want one every season"],[5,22,"growth","lesson","skipped rest days and got sick","rest is part of the plan"],[6,14,"home","win","first tomatoes from the garden","patience pays"],[7,3,"fun","win","two weeks in the mountains","the best holiday in years"],[7,25,"people","lesson","forgot a friend's birthday","reminders for everyone"],[9,2,"health","win","first 5 km run","never thought I'd say that"],[9,21,"work","win","said no to a project that didn't fit","scary, then free"],[10,10,"people","win","organised Dad's 70th","everyone came"],[11,8,"growth","lesson","stretched myself too thin","fewer things, done well"],[12,5,"people","win","a dinner with old friends","every year now"]];
+ const d2=(m,d)=>Y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+ return {name:"",year:Y,areas:["work","health","home","people","growth","fun"],
+  months:M.map((x,i)=>i<=cm?{h:x[0],w:x[1],m:x[2],g:!!x[3]}:{h:"",w:"",m:0,g:false}),
+  items:W.filter(w=>dt(d2(w[0],w[1]))<=T).map(w=>({id:nid(),d:d2(w[0],w[1]),a:w[2],t:w[3],n:w[4],y:w[5]})),
+  nums:[["books read",20,14],["kilometres walked",1240,980],["trips",4,3],["new recipes",18,10],["runs",46,0],["films watched",31,40],["concerts and shows",5,2],["new places visited",9,6],["friends' dinners",14,9],["phone-free weekends",4,1]].map(x=>({id:nid(),n:x[0],v:x[1],l:x[2]})),
+  next:["one phone-free weekend every season","ask for help in week one","run a 10 km","Sunday calls with Nonna","finish the reading nook shelves"].map(n=>({id:nid(),n,done:false}))}}
+function blank(){return {name:"",year:today().getFullYear(),areas:["work","health","home","people","growth","fun"],months:[...Array(12)].map(()=>({h:"",w:"",m:0,g:false})),items:[],nums:[],next:[]}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.months)||S.months.length!=12)S=demo();["items","nums","next","areas"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let FLT="all",TT="win",CUR=null,MOOD=0,DEV=null,ANIM=true,PLAY=null;
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1800)}
+const dots=n=>"●".repeat(n)+"○".repeat(5-n);
+function render(){save();
+ $("when").textContent=(S.name?S.name+" · ":"")+dt(iso(today())).toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+ $("rk").textContent="a film in twelve frames · "+S.year;
+ $("strip").innerHTML=S.months.map((m,i)=>{const dev=!!(m.h||m.w||m.m);return `<button class="yr-fr${dev?"":" neg"}${DEV===i?" dev":""}" data-m="${i}" style="background:${EXP[m.m||3]};${ANIM?`animation-delay:${i*.06}s`:"animation:none"}" aria-label="${MN[i]}"><span class="no">${String(i+1).padStart(2,"0")}</span><span class="mn">${MN[i]}</span><span class="wd">${dev?esc(m.w||"·"):"undeveloped"}</span><span class="hl">${dev?esc(m.h):"tap to develop this frame"}</span><span class="ft"><span class="md">${m.m?dots(m.m):""}</span><span class="gh">${m.g?"GOAL HIT ✓":""}</span></span></button>`}).join("");
+ if(DEV!==null){const k=DEV;setTimeout(()=>{const f=document.querySelector(`.yr-fr[data-m="${k}"]`);if(f)f.classList.remove("dev")},1500)}DEV=null;ANIM=false;
+ const md=S.months.filter(m=>m.m),avg=md.length?md.reduce((a,m)=>a+m.m,0)/md.length:0,best=S.months.reduce((b,m,i)=>m.m>(S.months[b].m||0)?i:b,0),wins=S.items.filter(x=>x.t=="win").length,les=S.items.length-wins;
+ $("c4").innerHTML=`<div class="on"><span class="k">best month</span><b>${md.length?MN[best]:"–"}</b><span class="sg">${md.length?esc(S.months[best].w):""}</span></div><div><span class="k">average mood</span><b class="num">${avg?avg.toFixed(1):"–"}</b><small>${avg?dots(Math.round(avg)):"set a mood on each frame"}</small></div><div><span class="k">goals hit</span><b class="num">${S.months.filter(m=>m.g).length} months</b><small>of ${S.months.filter(m=>m.h||m.w).length} developed</small></div><div><span class="k">wins</span><b class="num">${wins}</b><small>${les} lessons</small></div>`;
+ $("flt").innerHTML=["all","win","lesson"].map(f=>`<button data-f="${f}" class="${f==FLT?"on":""}">${f=="all"?"all":f+"s"}</button>`).join("");
+ const its=S.items.filter(x=>FLT=="all"||x.t==FLT).sort((a,b)=>a.d<b.d?1:-1);
+ $("tix").innerHTML=its.length?its.map(x=>`<div class="yr-tk${x.t=="lesson"?" ls":""}"><div class="stub"><b>${dt(x.d).getDate()}</b><span>${dt(x.d).toLocaleDateString("en-GB",{month:"short"})}</span></div><div class="bd"><span class="ty">${x.t} · ${esc(x.a)}</span><h4>${esc(x.n)}</h4>${x.y?`<p>${esc(x.y)}</p>`:""}</div><button class="x" data-del="${x.id}" aria-label="delete">×</button></div>`).join(""):`<p class="lab">No tickets yet. Print your first one on the right.</p>`;
+ const v=$("t-a").value;$("t-a").innerHTML=S.areas.map(a=>`<option>${esc(a)}</option>`).join("");if(v&&S.areas.includes(v))$("t-a").value=v;
+ const ch=x=>{if(x.l==null||x.l===""||+x.l==0)return "";const d=x.v-x.l;return `<small>${d>0?"+":""}${d.toLocaleString("en-GB")}</small>`};
+ const lines=S.nums.filter(x=>x.n).map(x=>`<div class="ln"><span>${esc(x.n)}</span><span>${(+x.v||0).toLocaleString("en-GB")}${ch(x)}</span></div>`).join("");
+ const top=S.items.filter(x=>x.t=="win").slice(-3).reverse().map(x=>`<div class="ln"><span>starring</span><span>${esc(x.n)}</span></div>`).join("");
+ $("roll").innerHTML=`<div class="gap"></div><span class="sg">${esc(S.name||"you")}</span><h2>in ${S.year}</h2><div class="gap"></div>${top}<div class="gap"></div>${lines||'<div class="ln"><span>numbers</span><span>add them below</span></div>'}<div class="gap"></div><div class="ln"><span>wins</span><span>${wins}</span></div><div class="ln"><span>lessons</span><span>${les}</span></div><div class="gap"></div><span class="sg">the end</span><div class="gap"></div><div class="gap"></div>`;
+ $("nums").innerHTML=S.nums.map(x=>`<div class="yr-nums"><input data-nf="${x.id}|n" value="${esc(x.n)}" aria-label="what"><input type="number" data-nf="${x.id}|v" value="${x.v}" aria-label="this year"><input type="number" data-nf="${x.id}|l" value="${x.l==null?"":x.l}" aria-label="last year"><button class="yr-x" data-ndel="${x.id}" aria-label="remove">×</button></div>`).join("");
+ $("next").innerHTML=S.next.length?S.next.map(x=>`<div class="yr-nx${x.done?" dn":""}"><button class="yr-ck${x.done?" on":""}" data-nx="${x.id}" aria-label="done">✓</button><span>${esc(x.n)}</span><button class="yr-x" data-xdel="${x.id}" aria-label="remove">×</button></div>`).join(""):`<p class="lab">Write the first thing you'll carry on.</p>`;
+}
+function openM(i){CUR=i;const m=S.months[i];$("m-t").textContent=MN[i]+" "+S.year;$("m-h").value=m.h||"";$("m-w").value=m.w||"";MOOD=m.m||0;$("m-g").checked=!!m.g;moods();$("ov").classList.add("on");setTimeout(()=>$("m-h").focus(),50)}
+function moods(){$("m-m").innerHTML=[1,2,3,4,5].map(n=>`<button data-mood="${n}" class="${n==MOOD?"on":""}">${n}</button>`).join("")}
+function closeM(){CUR=null;$("ov").classList.remove("on")}
+$("m-go").onclick=()=>{if(CUR==null)return;S.months[CUR]={h:$("m-h").value.trim(),w:$("m-w").value.trim(),m:MOOD,g:$("m-g").checked};DEV=CUR;toast(MN[CUR]+" developed");closeM();render()};
+$("m-clr").onclick=()=>{if(CUR==null)return;S.months[CUR]={h:"",w:"",m:0,g:false};closeM();render()};
+$("ov").addEventListener("click",e=>{if(e.target==$("ov"))closeM()});
+function stop(){clearInterval(PLAY);PLAY=null;$("reel").classList.remove("play");$("play").textContent="▶ Play the year";document.querySelectorAll(".yr-fr.on").forEach(f=>f.classList.remove("on"))}
+$("play").onclick=()=>{if(PLAY){stop();return}let i=0;$("reel").classList.add("play");$("play").textContent="❚❚ Pause";const step=()=>{document.querySelectorAll(".yr-fr.on").forEach(f=>f.classList.remove("on"));if(i>11){stop();toast("That was "+S.year);return}const f=document.querySelector(`.yr-fr[data-m="${i}"]`);if(f){f.classList.add("on");$("strip").scrollTo({left:f.offsetLeft-$("strip").clientWidth/2+f.clientWidth/2,behavior:"smooth"})}i++};step();PLAY=setInterval(step,1500)};
+document.addEventListener("click",e=>{const g=e.target.closest("[data-m],[data-mood],[data-f],[data-tt],[data-del],[data-ndel],[data-nx],[data-xdel],[data-pdel]");if(!g)return;const d=g.dataset;
+ if(d.m!=null){if(PLAY)stop();openM(+d.m);return}
+ if(d.mood){MOOD=+d.mood;moods();return}
+ if(d.f){FLT=d.f;render();return}
+ if(d.tt){TT=d.tt;document.querySelectorAll("#ttype button").forEach(b=>b.classList.toggle("on",b.dataset.tt==TT));return}
+ if(d.del){if(confirm("Tear up this ticket?")){S.items=S.items.filter(x=>x.id!=d.del);render()}return}
+ if(d.ndel){S.nums=S.nums.filter(x=>x.id!=d.ndel);render();return}
+ if(d.nx){const x=S.next.find(y=>y.id==d.nx);if(x){x.done=!x.done;if(x.done)toast("Sequel scene done ✓")}render();return}
+ if(d.xdel){S.next=S.next.filter(x=>x.id!=d.xdel);render();return}
+ if(d.pdel!=null){if(S.areas.length<2){toast("Keep at least one area");return}S.areas.splice(+d.pdel,1);plist()}});
+$("t-d").value=iso(today());
+$("t-go").onclick=()=>{const n=$("t-n").value.trim();if(!n){$("t-n").focus();return}S.items.push({id:nid(),d:$("t-d").value||iso(today()),a:$("t-a").value,t:TT,n,y:$("t-y").value.trim()});$("t-n").value="";$("t-y").value="";FLT="all";toast(TT=="win"?"Win printed":"Lesson printed");render()};
+$("nums").addEventListener("change",e=>{const f=e.target.dataset.nf;if(!f)return;const [id,k]=f.split("|"),x=S.nums.find(y=>y.id==id);if(!x)return;x[k]=k=="n"?e.target.value.trim():(e.target.value===""?(k=="l"?null:0):+e.target.value);render()});
+$("n-add").onclick=()=>{if(S.nums.length>=20){toast("Up to 20 numbers");return}S.nums.push({id:nid(),n:"new number",v:0,l:null});render()};
+$("x-go").onclick=()=>{const n=$("x-n").value.trim();if(!n){$("x-n").focus();return}S.next.push({id:nid(),n,done:false});$("x-n").value="";render()};
+$("x-n").addEventListener("keydown",e=>{if(e.key=="Enter")$("x-go").click()});
+function plist(){$("plist").innerHTML=S.areas.map((a,i)=>`<div class="yr-pl"><input data-pf="${i}" value="${esc(a)}" aria-label="area"><button class="yr-x" data-pdel="${i}" aria-label="remove">×</button></div>`).join("")}
+$("plist").addEventListener("change",e=>{const i=e.target.dataset.pf;if(i==null)return;const old=S.areas[+i],nv=e.target.value.trim()||"area";S.areas[+i]=nv;S.items.forEach(x=>{if(x.a==old)x.a=nv});save()});
+$("p-add").onclick=()=>{if(S.areas.length>=10){toast("Up to 10 areas");return}S.areas.push("new area");plist()};
+function close(){$("sh").classList.remove("on");ANIM=true;render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-year").value=S.year;plist();$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){if($("ov").classList.contains("on"))closeM();else if($("sh").classList.contains("on"))close()}});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("s-year").addEventListener("change",e=>{const v=+e.target.value;if(v>1900){S.year=v;save()}});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.months)||o.months.length!=12)throw 0;S=o;["items","nums","next","areas"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});close()}catch(e){alert("That doesn't look like Year in Review data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own year?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>

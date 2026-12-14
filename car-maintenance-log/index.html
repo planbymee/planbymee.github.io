@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Maintenance Log · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.rd-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rd-land{border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#eef2f4}
+.rd-land svg{display:block;width:100%;height:auto}
+.rd-cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#f7f5f4;border-top:1px solid var(--line);font-size:12px;color:#8f8a85}.rd-cap b{font:400 18px "Playfair Display",serif;color:#60524b;margin-right:4px}
+.rd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.rd-panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 18px}
+.rd-tabs{display:flex;gap:6px;margin-bottom:10px}.rd-tabs button{min-height:32px;border-radius:99px;padding:0 14px;font-size:12.5px}.rd-tabs button.on{background:#60524b;color:#fff;border-color:#60524b}
+.rd-f{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.rd-f label{display:block}.rd-f input,.rd-f select{width:100%;min-height:36px;border:0;border-bottom:1px solid var(--line);background:transparent;font:inherit;font-size:14px;color:#60524b}.rd-f .w{grid-column:1/-1}
+.rd-f .ck{display:flex;align-items:center;gap:8px;font-size:13px;color:#60524b}.rd-f .ck input{width:auto;min-height:0}
+.rd-go{margin-top:12px;min-height:38px;border-radius:12px;padding:0 16px;background:var(--plum);color:#fff;border-color:var(--plum)}
+.rd-list div.r{display:grid;grid-template-columns:72px minmax(0,1fr) 80px 26px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8;font-size:12.5px}
+.rd-list small{color:#8f8a85}.rd-list .x{min-height:24px;width:24px;padding:0;border-radius:7px;font-size:11px}
+.rd-rem div.r{display:grid;grid-template-columns:minmax(0,1fr) 92px 84px 34px 26px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:12.5px}
+.rd-rem .st{font:700 10px Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8e9ba2}.rd-rem .st.o{color:#60524b;background:#e6e0d9;border-radius:99px;padding:2px 8px;text-align:center}.rd-rem .st.s{color:#60524b;background:#dde4e8;border-radius:99px;padding:2px 8px;text-align:center}
+.rd-rem button.t{min-height:26px;width:30px;padding:0;border-radius:8px;font-size:12px}.rd-rem button.t.on{background:#788991;color:#fff;border-color:#788991}.rd-rem .x{min-height:24px;width:24px;padding:0;border-radius:7px;font-size:11px}
+.rd-rf{display:grid;grid-template-columns:1fr 120px 90px auto;gap:6px;margin-top:8px}.rd-rf input{min-height:32px;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:12.5px}.rd-rf button{min-height:32px;border-radius:10px;padding:0 10px;font-size:12px}
+.rd-bars{display:flex;align-items:flex-end;gap:5px;height:110px;border-bottom:1px solid var(--line);margin:8px 0 22px}.rd-bars div{flex:1;display:flex;flex-direction:column-reverse;position:relative;height:100%}.rd-bars i{display:block;border-radius:0}.rd-bars i.f{background:#7a8b93}.rd-bars i.o{background:#e3d9ce;border-radius:5px 5px 0 0}
+.rd-bars span{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:9px;color:#8f8a85}
+.rd-key{display:flex;gap:14px;font-size:11.5px;color:#60524b}.rd-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.rd-stats div{background:#f7f5f4;border-radius:14px;padding:8px 10px}.rd-stats b{display:block;font:400 20px "Playfair Display",serif;color:#60524b}.rd-stats span{font-size:10.5px;color:#8f8a85}
+.rd-rep{display:none}
+.rd-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 12px;align-items:center}.rd-set input,.rd-set select{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:34px;width:100%;font:inherit;font-size:14px}
+.rd-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--plum);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}.rd-toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.rd-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.rd-f{grid-template-columns:1fr}.rd-set{grid-template-columns:1fr}.rd-rem div.r{grid-template-columns:minmax(0,1fr) 70px 64px 30px 24px;font-size:11.5px}.rd-rf{grid-template-columns:1fr 1fr}.rd-stats b{font-size:16px}}
+@media print{html,body{background:#fff!important}body *{visibility:hidden!important}.rd-toast{display:none!important}.rd-rep{display:block!important;position:absolute;left:0;top:0;width:100%;padding-right:34px;box-sizing:border-box}.rd-rep,.rd-rep *{visibility:visible!important}
+ .rd-rep{font:10.5px Lato,sans-serif;color:#60524b}.rd-rep h2{font:400 26px "Playfair Display",serif;margin:0;border-top:2px solid #60524b;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.rd-rep h2 span{font:400 28px "Mrs Saint Delafield",cursive;color:#8e9ba2}
+ .rd-rep h3{font:700 10px Lato,sans-serif;letter-spacing:.14em;margin:14px 0 4px;background:#e6e0d9;padding:5px 6px}.rd-rep table{width:100%;border-collapse:collapse}.rd-rep td,.rd-rep th{border-bottom:1px solid #e6e0d9;padding:3px 6px;text-align:left}
+ .rd-rep .ft{margin-top:12px;font-size:9.5px;color:#8f8a85;font-style:italic;border-bottom:2px solid #60524b;padding-bottom:10px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/car-maintenance-log/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="rd-top"><div><h1 style="margin:0">The country <span class="sig">road</span></h1><span class="lab" id="biz">every fill and visit, along the way</span></div>
+  <button id="print" style="min-height:40px;border-radius:12px;padding:0 16px;background:var(--plum);color:#fff;border-color:var(--plum)">Print my log</button></div>
+ <div class="rd-land"><svg id="road" viewBox="0 0 1000 300" role="img" aria-label="country road"></svg><div class="rd-cap" id="cap"></div></div>
+ <div class="rd-grid">
+  <div class="rd-panel"><div class="rd-tabs"><button id="t-fill" class="on">Log a fill</button><button id="t-visit">Log a visit or bill</button></div><div id="form"></div>
+   <div class="sec" style="margin-top:14px"><h2 style="font-size:19px">Lately</h2><span class="lab">fills and visits</span></div><div class="rd-list" id="list"></div></div>
+  <div style="display:grid;gap:16px">
+   <div class="rd-panel rd-rem"><div class="sec"><h2>Your <span class="sig">milestones</span></h2><span class="lab">your own dates and distances</span></div><div id="rem"></div>
+    <div class="rd-rf"><input id="r-w" placeholder="something to remember" maxlength="50"><input type="date" id="r-d"><input type="number" id="r-k" placeholder="or at"><button id="r-go">Add</button></div></div>
+   <div class="rd-panel"><div class="sec"><h2>Month by <span class="sig">month</span></h2><span class="lab" id="clab"></span></div><div class="rd-bars" id="bars"></div><div class="rd-key"><span><i style="background:#7a8b93"></i>fuel</span><span><i style="background:#e3d9ce"></i>everything else</span></div><div class="rd-stats" id="stats"></div></div>
+  </div>
+ </div>
+ <p class="foot" style="margin-top:14px">A simple log for your car. It's not mechanical, safety, insurance or financial advice, and it doesn't suggest any dates or distances. The car, garages and example data are invented.</p>
+</div>
+<div class="rd-rep" id="rep"></div>
+<div class="rd-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="shs"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="rd-set"><span class="lab">Your name</span><input id="s-n" maxlength="40"><span class="lab">A name for the car</span><input id="s-c" maxlength="30">
+  <span class="lab">Distance in</span><select id="s-du"><option>km</option><option>miles</option></select><span class="lab">Fuel in</span><select id="s-vu"><option>litres</option><option>gallons</option></select>
+  <span class="lab">Currency</span><input id="s-cur" maxlength="5"><span class="lab">Flag reminders (days before)</span><input id="s-days" type="number" min="0" max="365">
+  <span class="lab">Categories, separated by commas (fuel is always first)</span><input id="s-cat" maxlength="140"></div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-car-maintenance-log";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];const dt=s=>s?new Date(s+"T12:00"):null;const fd=s=>{const d=dt(s);return d?d.getDate()+" "+MON[d.getMonth()]:""};
+const n0=v=>Math.round(v).toLocaleString("en-GB");
+let uid=1;const nid=()=>"c"+Date.now().toString(36)+(uid++);
+function demo(){const y=today().getFullYear();let s=115;const r=()=>{s=(s*9301+49297)%233280;return s/233280};const F=[];let o=48200,d=new Date(y,0,3,12);
+ while(d<add(today(),-1)){const km=380+Math.round(r()*180);o+=km;const l=Math.round(km*(5.7+r())/10)/10,p=1.78+.08*Math.sin((d-new Date(y,0,0))/864e5/58)+(r()-.5)*.06;F.push({id:nid(),d:iso(d),o,v:l,c:Math.round(l*p*100)/100,full:r()<.9});d=add(d,9+Math.floor(r()*6))}
+ const at=ds=>{let x=48200;F.forEach(f=>{if(f.d<=ds)x=f.o});return x+60};const V=[];const v=(m,dd,w,g,cat,c)=>{const ds=iso(new Date(y,m-1,dd,12));if(ds<iso(today()))V.push({id:nid(),d:ds,o:at(ds),w,g,cat,c})};
+ v(1,12,"road tax for the year","online","tax",210);v(2,2,"insurance renewal","Larkhill Cover","insurance",486);v(3,9,"yearly service, oil and filter","Fernbrook Motors","service",268.5);v(4,6,"summer tyres on","Hillside Tyres","tyres",45);
+ v(6,14,"parking permit, half year","town office","parking",120);v(9,16,"inspection","Fernbrook Motors","service",79);v(10,3,"new front brake pads","Fernbrook Motors","service",184);v(11,5,"winter tyres on","Hillside Tyres","tyres",45);v(12,9,"parking","station car park","parking",6.5);
+ const R=(w,d,k,done)=>({id:nid(),w,d:d||"",k:k||"",done:!!done});const t=today();
+ return {name:"Rosa",car:"Juniper",du:"km",vu:"litres",cur:"€",days:30,cats:["fuel","service","tyres","insurance","tax","parking","other"],fills:F,visits:V,
+  rems:[R("parking permit",iso(add(t,3))),R("check tyre pressure",iso(add(t,-5))),R("yearly service","",63000),R("road tax",iso(new Date(y+1,0,12,12))),R("insurance renewal",iso(new Date(y+1,1,2,12))),R("summer tyres back on",iso(new Date(y+1,3,5,12))),R("first aid kit",iso(new Date(y,5,1,12)),"",1)]}}
+function blank(){return {name:"",car:"my car",du:"km",vu:"litres",cur:"€",days:30,cats:["fuel","service","tyres","insurance","tax","parking","other"],fills:[],visits:[],rems:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.fills)||!Array.isArray(S.visits))S=demo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let MODE="fill";const T0=iso(today());
+const odo=()=>Math.max(0,...S.fills.map(f=>+f.o||0),...S.visits.map(v=>+v.o||0));
+function remState(m){if(m.done)return["done",""];const dl=m.d?Math.round((dt(m.d)-today())/864e5):null,kl=m.k?(+m.k-odo()):null;
+ if((dl!=null&&dl<0)||(kl!=null&&kl<0))return["overdue","o"];if((dl!=null&&dl<=S.days)||(kl!=null&&kl<=500))return["due soon","s"];return["later",""]}
+function road(){const W=1000,H=300,pts=[];for(let i=0;i<=40;i++){const x=i/40*W;pts.push([x,170+Math.sin(i/40*Math.PI*2.3+.6)*55+Math.sin(i/40*Math.PI*6)*10])}
+ const path="M"+pts.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L");const os=[...S.fills.map(f=>+f.o),...S.visits.map(v=>+v.o)].filter(Boolean);
+ const o1=os.length?Math.min(...os):0,o2=Math.max(odo(),...S.rems.filter(m=>m.k&&!m.done).map(m=>+m.k))+300;const X=o=>40+(o-o1)/Math.max(1,o2-o1)*(W-80);const Y=x=>{const i=Math.min(39,Math.floor(x/W*40)),t=x/W*40-i;return pts[i][1]*(1-t)+pts[i+1][1]*t};
+ let h=`<rect width="${W}" height="${H}" fill="#eef2f4"/><path d="M0 120 Q 160 70 330 105 T 660 95 T 1000 110 L1000 300 L0 300Z" fill="#dde4e8"/><path d="M0 200 Q 200 150 420 190 T 1000 180 L1000 300 L0 300Z" fill="#e6e0d9"/>`;
+ for(let i=0;i<9;i++){const x=60+i*115,y=95+(i%3)*14;h+=`<g opacity=".7"><circle cx="${x}" cy="${y}" r="14" fill="#a9b6bd"/><rect x="${x-1.5}" y="${y+10}" width="3" height="12" fill="#8f8a85"/></g>`}
+ h+=`<path d="${path}" fill="none" stroke="#c9b9a8" stroke-width="34" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#f7f5f4" stroke-width="2.5" stroke-dasharray="14 12"/>`;
+ S.visits.forEach(v=>{if(!v.o)return;const x=X(+v.o),y=Y(x);h+=`<g><rect x="${(x-6).toFixed(1)}" y="${(y-44).toFixed(1)}" width="12" height="20" rx="5" fill="#f7f5f4" stroke="#8f8a85"/><title>${esc(fd(v.d)+" · "+v.w)}</title></g>`});
+ S.rems.filter(m=>m.k&&!m.done).forEach(m=>{const x=X(+m.k),y=Y(x),st=remState(m)[1];h+=`<g><line x1="${x.toFixed(1)}" y1="${(y-20).toFixed(1)}" x2="${x.toFixed(1)}" y2="${(y-62).toFixed(1)}" stroke="#60524b" stroke-width="1.5"/><path d="M${x.toFixed(1)} ${(y-62).toFixed(1)} l22 7 l-22 7z" fill="${st=="o"?"#e6e0d9":st=="s"?"#a9b6bd":"#dde4e8"}" stroke="#60524b"/><text x="${(x>820?x-4:x+4).toFixed(1)}" y="${(y-68).toFixed(1)}" font-family="Lato" font-size="11" fill="#60524b" text-anchor="${x>820?"end":"start"}">${esc(m.w)}</text></g>`});
+ const cx=X(odo()),cy=Y(cx);h+=`<g transform="translate(${cx.toFixed(1)},${(cy-6).toFixed(1)})"><ellipse cx="0" cy="14" rx="26" ry="4" fill="#60524b" opacity=".15"/><path d="M-24 6 Q-23 -4 -12 -6 L-6 -16 Q0 -20 8 -16 L14 -6 Q24 -4 24 6 Z" fill="#7a8b93" stroke="#60524b" stroke-width="1.2"/><path d="M-4 -14 L6 -14 L11 -6 L-8 -6 Z" fill="#eef2f4"/><circle cx="-13" cy="7" r="5.5" fill="#60524b"/><circle cx="13" cy="7" r="5.5" fill="#60524b"/><circle cx="-13" cy="7" r="2" fill="#e6e0d9"/><circle cx="13" cy="7" r="2" fill="#e6e0d9"/></g>`;
+ h+=`<text x="${Math.min(940,Math.max(60,cx)).toFixed(0)}" y="${(cy+40).toFixed(0)}" font-family="Playfair Display" font-size="16" fill="#60524b" text-anchor="middle">${esc(S.car)} · ${n0(odo())} ${esc(S.du)}</text>`;
+ $("road").innerHTML=h;
+ const full=S.fills.filter(f=>f.o),dist=full.length>1?full[full.length-1].o-full[0].o:0,vol=full.slice(1).reduce((a,f)=>a+(+f.v||0),0);
+ $("cap").innerHTML=`<span><b>${n0(odo())}</b>${esc(S.du)} on the dashboard</span><span><b>${dist?(vol/dist*100).toFixed(1):"·"}</b>${esc(S.vu)} per 100 ${esc(S.du)}</span><span><b>${S.rems.filter(m=>remState(m)[1]).length}</b>milestones close</span>`}
+function form(){const lastO=odo()||"";if(MODE=="fill"){$("form").innerHTML=`<div class="rd-f"><label><span class="lab">date</span><input type="date" id="f-d" value="${T0}"></label><label><span class="lab">odometer (${esc(S.du)})</span><input type="number" id="f-o" placeholder="${lastO}"></label>
+ <label><span class="lab">amount (${esc(S.vu)})</span><input type="number" step="0.1" id="f-v"></label><label><span class="lab">cost (${esc(S.cur)})</span><input type="number" step="0.01" id="f-c"></label><label class="ck w"><input type="checkbox" id="f-full" checked> full tank</label></div><button class="rd-go" id="f-go">Add this fill</button>`;
+ $("f-go").onclick=()=>{const o=+$("f-o").value,v=+$("f-v").value,c=+$("f-c").value;if(!o||!v){toast("Odometer and amount, please");return}S.fills.push({id:nid(),d:$("f-d").value||T0,o,v,c,full:$("f-full").checked});S.fills.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.o-b.o);toast("The road goes on: "+n0(o)+" "+S.du);render(true)}}
+ else{$("form").innerHTML=`<div class="rd-f"><label><span class="lab">date</span><input type="date" id="v-d" value="${T0}"></label><label><span class="lab">odometer (${esc(S.du)})</span><input type="number" id="v-o" placeholder="${lastO}"></label>
+ <label class="w"><span class="lab">what</span><input id="v-w" maxlength="60"></label><label><span class="lab">where</span><input id="v-g" maxlength="40"></label><label><span class="lab">category</span><select id="v-cat">${S.cats.slice(1).map(c=>`<option>${esc(c)}</option>`).join("")}</select></label><label><span class="lab">cost (${esc(S.cur)})</span><input type="number" step="0.01" id="v-c"></label></div><button class="rd-go" id="v-go">Add this visit</button>`;
+ $("v-go").onclick=()=>{const w=$("v-w").value.trim();if(!w){toast("What was it?");return}S.visits.push({id:nid(),d:$("v-d").value||T0,o:+$("v-o").value||0,w,g:$("v-g").value.trim(),cat:$("v-cat").value,c:+$("v-c").value||0});S.visits.sort((a,b)=>a.d<b.d?-1:1);toast("A new stone by the road");render(true)}}
+ $("t-fill").classList.toggle("on",MODE=="fill");$("t-visit").classList.toggle("on",MODE!="fill")}
+function list(){const L=[...S.fills.map(f=>({t:"f",x:f})),...S.visits.map(v=>({t:"v",x:v}))].sort((a,b)=>a.x.d<b.x.d?1:-1).slice(0,9);
+ $("list").innerHTML=L.map(({t,x})=>`<div class="r"><span>${fd(x.d)}</span><span>${t=="f"?`fuel · ${x.v} ${esc(S.vu)}${x.full?"":" (not full)"}`:`<b>${esc(x.w)}</b> <small>${esc(x.g)}</small>`}<br><small>${x.o?n0(x.o)+" "+esc(S.du):""}</small></span><span style="text-align:right">${esc(S.cur)} ${(+x.c||0).toFixed(2)}</span><button class="x" data-x="${t}:${x.id}">×</button></div>`).join("")||'<p class="foot">Nothing logged yet.</p>';
+ $("list").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const [t,id]=b.dataset.x.split(":");if(t=="f")S.fills=S.fills.filter(x=>x.id!=id);else S.visits=S.visits.filter(x=>x.id!=id);render(true)})}
+function rems(){const L=S.rems.slice().sort((a,b)=>(a.done-b.done)||((a.d||"9")<(b.d||"9")?-1:1));
+ $("rem").innerHTML=L.map(m=>{const [s,c]=remState(m),dl=m.d?Math.round((dt(m.d)-today())/864e5):null,kl=m.k?+m.k-odo():null;
+  return `<div class="r" style="${m.done?"color:#8f8a85":""}"><span><b>${esc(m.w)}</b><br><small>${m.d?fd(m.d):""}${m.d&&m.k?" · ":""}${m.k?n0(+m.k)+" "+esc(S.du):""}</small></span><span><small>${dl!=null&&!m.done?(dl<0?-dl+" days ago":dl+" days"):""}${kl!=null&&!m.done?(dl!=null?"<br>":"")+n0(kl)+" "+esc(S.du):""}</small></span><span class="st ${c}">${s}</span><button class="t${m.done?" on":""}" data-t="${m.id}">✓</button><button class="x" data-x="${m.id}">×</button></div>`}).join("")||'<p class="foot">Add your own dates or distances.</p>';
+ $("rem").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const m=S.rems.find(x=>x.id==b.dataset.t);m.done=!m.done;render(true)});$("rem").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{S.rems=S.rems.filter(x=>x.id!=b.dataset.x);render(true)})}
+function costs(){const y=today().getFullYear();$("clab").textContent=y+" · "+S.cur;const M=Array.from({length:12},()=>({f:0,o:0}));
+ S.fills.forEach(f=>{const d=dt(f.d);if(d&&d.getFullYear()==y)M[d.getMonth()].f+=+f.c||0});S.visits.forEach(v=>{const d=dt(v.d);if(d&&d.getFullYear()==y)M[d.getMonth()].o+=+v.c||0});
+ const mx=Math.max(1,...M.map(m=>m.f+m.o));$("bars").innerHTML=M.map((m,i)=>`<div title="${(m.f+m.o).toFixed(0)}"><i class="f" style="height:${m.f/mx*100}%"></i><i class="o" style="height:${m.o/mx*100}%"></i><span>${MON[i][0]}</span></div>`).join("");
+ const tot=M.reduce((a,m)=>a+m.f+m.o,0),fy=S.fills.filter(f=>dt(f.d).getFullYear()==y&&f.o),dist=fy.length>1?fy[fy.length-1].o-fy[0].o:0;
+ $("stats").innerHTML=`<div><b>${n0(tot)}</b><span>${esc(S.cur)} this year</span></div><div><b>${dist?(tot/dist).toFixed(2):"·"}</b><span>${esc(S.cur)} per ${esc(S.du)}</span></div><div><b>${tot?Math.round(M.reduce((a,m)=>a+m.f,0)/tot*100)+"%":"·"}</b><span>on fuel</span></div>`}
+function report(){let h=`<h2>${esc(S.car)} · my log <span>${esc(S.name||"")}</span></h2><h3>VISITS AND BILLS</h3><table><tr><th>date</th><th>${esc(S.du)}</th><th>what</th><th>where</th><th>category</th><th>${esc(S.cur)}</th></tr>`+S.visits.map(v=>`<tr><td>${fd(v.d)}</td><td>${v.o?n0(v.o):""}</td><td>${esc(v.w)}</td><td>${esc(v.g)}</td><td>${esc(v.cat)}</td><td>${(+v.c).toFixed(2)}</td></tr>`).join("")+"</table>";
+ h+=`<h3>MILESTONES</h3><table><tr><th>what</th><th>date</th><th>at</th><th>status</th></tr>`+S.rems.map(m=>`<tr><td>${esc(m.w)}</td><td>${fd(m.d)}</td><td>${m.k?n0(+m.k):""}</td><td>${remState(m)[0]}</td></tr>`).join("")+`</table><p class="ft">A simple log, not mechanical, safety or financial advice.</p>`;$("rep").innerHTML=h}
+function render(sv=true){if(sv)save();$("biz").textContent=(S.name?S.name+" · ":"")+"every fill and visit, along the way";road();form();list();rems();costs();report()}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+$("t-fill").onclick=()=>{MODE="fill";form()};$("t-visit").onclick=()=>{MODE="visit";form()};
+$("r-go").onclick=()=>{const w=$("r-w").value.trim();if(!w){toast("Name it first");return}S.rems.push({id:nid(),w,d:$("r-d").value,k:$("r-k").value,done:false});$("r-w").value="";$("r-d").value="";$("r-k").value="";render(true)};
+$("print").onclick=()=>{report();window.print()};
+$("openset").onclick=()=>{$("s-n").value=S.name||"";$("s-c").value=S.car;$("s-du").value=S.du;$("s-vu").value=S.vu;$("s-cur").value=S.cur;$("s-days").value=S.days;$("s-cat").value=S.cats.slice(1).join(", ");$("shs").classList.add("on")};
+function close(){S.name=$("s-n").value.trim();S.car=$("s-c").value.trim()||"my car";S.du=$("s-du").value;S.vu=$("s-vu").value;S.cur=$("s-cur").value.trim()||"€";S.days=Math.max(0,parseInt($("s-days").value)||0);
+ const c=$("s-cat").value.split(",").map(x=>x.trim()).filter(Boolean);if(c.length)S.cats=["fuel"].concat(c.slice(0,10));$("shs").classList.remove("on");render(true)}
+$("s-x").onclick=close;$("shs").onclick=e=>{if(e.target.id=="shs")close()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.fills))throw 0;S=Object.assign(blank(),o);$("shs").classList.remove("on");render(true)}catch(e){alert("That doesn't look like your car data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own road?")){S=blank();$("shs").classList.remove("on");render(true)}};
+$("demo").onclick=()=>{S=demo();$("shs").classList.remove("on");render(true)};
+render(true);
+</script>
+</body></html>

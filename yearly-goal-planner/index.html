@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yearly Goal Planner · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><body>
+<style>
+.mx-range{position:relative;border-radius:26px;overflow:hidden;border:1px solid var(--soft);background:#fff;margin-bottom:16px}
+.mx-range svg{display:block;width:100%;height:auto}
+.mx-scroll{overflow-x:auto}
+.mx-mt{cursor:pointer}
+.mx-mt:hover .mx-body{filter:brightness(1.03)}
+.mx-cloud{animation:mxdrift var(--d,60s) linear infinite}
+@keyframes mxdrift{from{transform:translateX(-200px)}to{transform:translateX(1300px)}}
+.mx-flag{transform-origin:left center;animation:mxwave 2.2s ease-in-out infinite alternate}
+@keyframes mxwave{from{transform:skewY(-6deg) scaleX(.92)}to{transform:skewY(5deg) scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.mx-cloud,.mx-flag{animation:none}}
+.mx-bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.mx-bar .q{font:400 italic 16px "Playfair Display",serif;color:var(--mute)}
+.mx-bar button{min-height:38px;border-radius:99px;padding:0 18px}
+.mx-c4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.mx-c4 div{background:#fff;border:1px solid var(--soft);border-radius:16px;padding:12px 14px}.mx-c4 b{display:block;font:400 26px "Playfair Display",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mx-c4 small{font-size:12px;color:var(--mute)}
+.mx-c4 div.cool{background:#dde4e8;border-color:#dde4e8}
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.mx-view{display:none}.mx-view.on{display:block}
+.mx-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mx-gc{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:14px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:0;width:100%;align-items:stretch;justify-content:flex-start}
+.mx-gc h4{margin:0;font:400 19px "Playfair Display",serif}
+.mx-gc .ar{font:700 9.5px Aileron,Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.mx-pb{height:8px;border-radius:4px;background:#efe9e3;overflow:hidden}.mx-pb i{display:block;height:100%;background:#7a8b93;border-radius:4px}
+.mx-st{font:700 10px Aileron,Lato,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:99px;align-self:flex-start;background:#dde4e8;color:#60524b}
+.mx-st.behind{background:#e3d9ce}.mx-st.done{background:#788991;color:#fff}.mx-st.idle{background:#f3f0ec}
+.mx-gc small{font-size:12px;color:var(--mute)}
+.mx-log{width:100%;border-collapse:collapse;font-size:13.5px}
+.mx-log th{font:700 9.5px Aileron,Lato,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:center;padding:8px 6px;border-bottom:2px solid #60524b}
+.mx-log th:first-child,.mx-log td:first-child{text-align:left}
+.mx-log td{padding:8px 6px;border-bottom:1px solid #efe9e3;text-align:center}
+.mx-log td.g{font:400 15px "Playfair Display",serif}
+.mx-log .sc{display:inline-flex;gap:2px}.mx-log .sc i{width:8px;height:8px;border-radius:50%;background:#efe9e3}.mx-log .sc i.on{background:#7a8b93}
+.mx-log .dp{font-size:11px;color:var(--mute);display:block}
+.mx-log tr.cq td.q{background:#f3f6f7}
+.mx-ed{position:fixed;inset:0;background:rgba(63,54,50,.35);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.mx-ed.on{display:flex}
+.mx-ec{background:#f7f5f4;border-radius:22px;padding:18px;width:min(520px,100%);max-height:92vh;overflow:auto}
+.mx-ec h3{margin:0 0 4px;font:400 26px "Playfair Display",serif}
+.mx-g3{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr;gap:10px;margin:10px 0}
+.mx-g3 input,.mx-ad input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;min-height:34px;font-size:14px;color:#3f3632}
+.mx-ms{list-style:none;margin:6px 0;padding:0}
+.mx-ms li{display:grid;grid-template-columns:30px minmax(0,1fr) 92px 26px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #e6e0d9;font-size:14px}
+.mx-ms li.dn span.n{text-decoration:line-through;color:#b8b4b0}
+.mx-ms li.od .d{color:#9c8f86;font-weight:700}
+.mx-ck{min-height:28px;min-width:28px;border-radius:50%;padding:0;font-size:12px;background:#fff;border:1.5px solid #b8b4b0;color:#fff}
+.mx-ck.on{background:#7a8b93;border-color:#7a8b93}
+.mx-ms .d{font-size:12px;color:var(--mute);text-align:right}
+.mx-xb{border:0;background:transparent;color:var(--mute);font-size:18px;min-height:26px;padding:0}
+.mx-ad{display:grid;grid-template-columns:minmax(0,1fr) 140px auto;gap:8px;align-items:end;margin-top:6px}
+.mx-ad button{min-height:36px;border-radius:99px;padding:0 14px}
+.mx-qs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.mx-qs div{background:#fff;border:1px solid var(--soft);border-radius:12px;padding:8px;text-align:center}
+.mx-qs b{display:block;font:700 10px Aileron,Lato,sans-serif;letter-spacing:.14em;color:var(--mute);margin-bottom:4px}
+.mx-qs button{min-height:24px;min-width:18px;padding:0 2px;border:0;background:transparent;font-size:15px;color:#b8b4b0}
+.mx-qs button.on{color:#60524b}
+.mx-row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}.mx-row button{min-height:38px;border-radius:99px;padding:0 16px}
+.mx-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}.mx-toast.on{opacity:1}
+@media (max-width:760px){.mx-c4{grid-template-columns:1fr 1fr}.mx-range svg{min-width:760px}.mx-g3{grid-template-columns:1fr 1fr}.mx-g3 label:first-child{grid-column:1/-1}.mx-log .dp{display:none}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/yearly-goal-planner/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Goal <span class="sig">expedition</span></h1><span class="lab" id="when"></span></div>
+ <div class="mx-bar"><span class="q" id="qline"></span><button class="solid" id="newg">New mountain</button></div>
+ <div class="mx-range"><div class="mx-scroll" id="range"></div></div>
+ <div class="mx-c4" id="c4"></div>
+ <div class="seg" id="seg"><button data-v="goals" class="on">Base camp</button><button data-v="log">Quarter log</button></div>
+ <div class="mx-view on" id="v-goals"><div class="panel"><div class="sec"><h2>Every <span class="sig">goal</span></h2><span class="lab">tap a goal to open it</span></div><div class="mx-cards" id="cards"></div></div></div>
+ <div class="mx-view" id="v-log"><div class="panel"><div class="sec"><h2>Quarter <span class="sig">log</span></h2><span class="lab">score each goal from 1 to 5 every quarter</span></div><div style="overflow-x:auto"><table class="mx-log" id="log"></table></div></div></div>
+</div>
+<div class="mx-toast" id="toast"></div>
+<div class="mx-ed" id="ed"><div class="mx-ec" role="dialog" aria-label="Goal">
+ <span class="lab" id="e-sub"></span><h3 id="e-t"></h3>
+ <div class="mx-g3"><label><span class="lab">goal</span><input id="e-n" maxlength="60"></label><label><span class="lab">area</span><input id="e-a" maxlength="24"></label><label><span class="lab">target</span><input type="date" id="e-d"></label></div>
+ <span class="lab">camps on the way up</span>
+ <ul class="mx-ms" id="e-ms"></ul>
+ <div class="mx-ad"><label><span class="lab">new milestone</span><input id="m-n" maxlength="60" placeholder="the next step"></label><label><span class="lab">date</span><input type="date" id="m-d"></label><button class="solid" id="m-go">Add camp</button></div>
+ <span class="lab" style="display:block;margin-top:14px">check-in score</span>
+ <div class="mx-qs" id="e-qs"></div>
+ <div class="mx-row"><button id="e-del">Delete goal</button><button class="solid" id="e-x">Close</button></div>
+</div></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2"><label><span class="lab">Name</span><input id="s-name" maxlength="40"></label><label><span class="lab">Year</span><input id="s-year" type="number" min="2000" max="2100"></label></div>
+ <p class="foot">The year decides which milestones count in each quarter of the log.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-yearly-goal-planner";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dt=s=>new Date(s+"T12:00");
+const fmt=s=>s?dt(s).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"no date";
+const qOf=s=>"Q"+(Math.floor((dt(s).getMonth())/3)+1);
+let uid=1;const nid=()=>"g"+Date.now().toString(36)+(uid++);
+function demo(){const Y=today().getFullYear(),D=(m,d)=>iso(new Date(Y,m-1,d,12));
+ const G=[["Run a half marathon","health",D(10,18),[["run 5k without stopping",D(2,28),1],["first 10k race",D(5,10),1],["15k long run",D(8,2),1],["race day",D(10,18),1]],[4,4,5,5]],
+  ["Learn Spanish to B1","learning",D(12,20),[["finish the A2 course",D(3,31),1],["30 lessons",D(6,30),1],["10 conversation clubs",D(9,30),1],["B1 mock exam",D(12,20),0]],[3,4,4,0]],
+  ["Read 24 books","personal",D(12,31),[["6 books",D(3,31),1],["12 books",D(6,30),1],["18 books",D(9,30),1],["24 books",D(12,31),0]],[4,4,3,0]],
+  ["Launch my online shop","work",D(11,30),[["name and logo",D(2,15),1],["first 10 products",D(4,30),1],["website live",D(7,31),1],["first 50 orders",D(11,30),0]],[3,4,4,0]],
+  ["Declutter the house","home",D(9,30),[["wardrobe",D(3,15),1],["kitchen",D(5,31),1],["garage",D(7,31),0],["attic",D(9,30),0]],[4,3,2,0]],
+  ["Weekly date night","relationships",D(12,31),[["list 12 date ideas",D(1,31),1],["12 dates by March",D(3,31),1],["12 dates by June",D(6,30),1],["12 dates by September",D(9,30),1],["12 dates by December",D(12,31),0]],[5,4,4,0]],
+  ["Paint with watercolours","creative",D(12,31),[["beginner course",D(4,30),1],["20 paintings",D(8,31),0],["small show at home",D(12,31),0]],[3,2,2,0]]];
+ return {name:"",year:Y,goals:G.map(g=>({id:nid(),n:g[0],a:g[1],d:g[2],ms:g[3].map(m=>({id:nid(),n:m[0],d:m[1],done:!!m[2]})),q:g[4]}))}}
+function blank(){return {name:"",year:today().getFullYear(),goals:[]}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.goals))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let VIEW="goals",CUR=null;
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1700)}
+const T=()=>iso(today());
+const sorted=g=>[...g.ms].sort((a,b)=>(a.d||"9")<(b.d||"9")?-1:1);
+function status(g){const n=g.ms.length,k=g.ms.filter(m=>m.done).length;if(!n)return"idle";if(k==n)return"done";if(g.ms.some(m=>!m.done&&m.d&&m.d<T()))return"behind";if(!k)return"idle";return"on track"}
+const SN={idle:"not started",done:"summit",behind:"behind","on track":"on track"};
+const curQ=()=>Math.floor(today().getMonth()/3);
+function range(){const gs=S.goals,n=Math.max(gs.length,1),W=1100,H=420,base=H-40,w=W/n;
+ let g=`<defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dde4e8"/><stop offset="1" stop-color="#f7f5f4"/></linearGradient><linearGradient id="rk" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a9b6bd"/><stop offset="1" stop-color="#8e9ba2"/></linearGradient><linearGradient id="rk2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d6c8b8"/><stop offset="1" stop-color="#c9b9a6"/></linearGradient></defs>`;
+ g+=`<rect width="${W}" height="${H}" fill="url(#sky)"/><circle cx="${W-110}" cy="70" r="34" fill="#f7f5f4" stroke="#e6e0d9" stroke-width="2"/>`;
+ [[60,"60s",0],[90,"85s",-30],[140,"70s",-55]].forEach(([y,d,o])=>{g+=`<g class="mx-cloud" style="--d:${d};animation-delay:${o}s" opacity=".85"><ellipse cx="0" cy="${y}" rx="46" ry="13" fill="#fff"/><ellipse cx="24" cy="${y-8}" rx="26" ry="12" fill="#fff"/></g>`});
+ g+=`<path d="M0 ${base-60} L120 ${base-130} L230 ${base-70} L360 ${base-150} L480 ${base-80} L620 ${base-140} L760 ${base-70} L900 ${base-160} L1020 ${base-90} L${W} ${base-120} V${H} H0Z" fill="#e6e0d9" opacity=".7"/>`;
+ if(!gs.length)g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="20" fill="#8f8a85">Add your first mountain</text>`;
+ gs.forEach((go,i)=>{const cx=w*i+w/2,ms=sorted(go),k=ms.filter(m=>m.done).length,st=status(go),h=150+Math.min(ms.length,6)*26,top=base-h,hw=Math.min(w*0.62,200),L=cx-hw,R=cx+hw;
+  g+=`<g class="mx-mt" data-g="${go.id}"><path class="mx-body" d="M${L} ${base} L${cx-14} ${top+10} Q${cx} ${top-4} ${cx+14} ${top+10} L${R} ${base}Z" fill="${i%2?"url(#rk2)":"url(#rk)"}"/>`;
+  g+=`<path d="M${cx-34} ${top+48} L${cx-14} ${top+10} Q${cx} ${top-4} ${cx+14} ${top+10} L${cx+34} ${top+48} L${cx+18} ${top+40} L${cx+6} ${top+52} L${cx-8} ${top+40} L${cx-20} ${top+50}Z" fill="#f7f5f4"/>`;
+  const pts=[];const N=ms.length;for(let j=0;j<N;j++){const t=(j+1)/(N+1),y=base-(base-top-20)*t-6,side=j%2?1:-1,x=cx+side*(hw*(1-t)*0.55);pts.push([x,y])}
+  let path=`M${cx} ${base}`;pts.forEach(p=>path+=` L${p[0].toFixed(1)} ${p[1].toFixed(1)}`);path+=` L${cx} ${top+4}`;
+  g+=`<path d="${path}" fill="none" stroke="#f7f5f4" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round"/>`;
+  if(k>0&&k<N){g+=`<path d="M${cx} ${base}${pts.slice(0,k).map(p=>` L${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("")}" fill="none" stroke="#60524b" stroke-width="3" stroke-linecap="round"/>`}
+  if(k==N&&N)g+=`<path d="${path}" fill="none" stroke="#60524b" stroke-width="3" stroke-linecap="round"/>`;
+  pts.forEach((p,j)=>{const m=ms[j],od=!m.done&&m.d&&m.d<T();g+=m.done?`<path d="M${p[0]-8} ${p[1]+6} L${p[0]} ${p[1]-8} L${p[0]+8} ${p[1]+6}Z" fill="#60524b"/><path d="M${p[0]-2} ${p[1]+6} L${p[0]} ${p[1]} L${p[0]+2} ${p[1]+6}Z" fill="#e6e0d9"/>`:`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${od?"#e3d9ce":"#fff"}" stroke="${od?"#9c8f86":"#60524b"}" stroke-width="2" ${od?'stroke-dasharray="3 2"':""}/>`});
+  if(N&&k<N){const p=k?pts[k-1]:[cx,base-4];g+=`<g transform="translate(${p[0]+12} ${p[1]-4})"><circle cx="0" cy="-12" r="4.5" fill="#3f3632"/><path d="M0 -7 L0 6 M0 6 L-5 14 M0 6 L5 14 M0 -3 L-6 3 M0 -3 L7 -8" stroke="#3f3632" stroke-width="2.4" stroke-linecap="round"/><path d="M7 -8 L9 14" stroke="#9c8f86" stroke-width="1.6"/></g>`}
+  if(st=="done")g+=`<line x1="${cx}" y1="${top+2}" x2="${cx}" y2="${top-34}" stroke="#3f3632" stroke-width="2"/><path class="mx-flag" d="M${cx} ${top-34} l26 7 l-26 7z" fill="#7a8b93"/>`;
+  else g+=`<line x1="${cx}" y1="${top+2}" x2="${cx}" y2="${top-14}" stroke="#b8b4b0" stroke-width="2" stroke-dasharray="2 2"/>`;
+  const lbl=go.n.length>24?go.n.slice(0,23)+"…":go.n;
+  g+=`<text x="${cx}" y="${base+18}" text-anchor="middle" font-family="Playfair Display,serif" font-size="13.5" fill="#3f3632">${esc(lbl)}</text><text x="${cx}" y="${base+32}" text-anchor="middle" font-family="Aileron,Lato,sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.4" fill="${st=="behind"?"#9c8f86":"#8e9ba2"}">${k}/${N} · ${SN[st].toUpperCase()}</text></g>`});
+ g+=`<rect y="${base}" width="${W}" height="${H-base}" fill="#f7f5f4" opacity="0"/>`;
+ $("range").innerHTML=`<svg viewBox="0 0 ${W} ${H+4}" role="img" aria-label="Each goal is a mountain, milestones are camps on the way up">${g}</svg>`}
+function render(){save();const t=T();
+ const all=S.goals.flatMap(g=>g.ms),dn=all.filter(m=>m.done).length,sum=S.goals.filter(g=>status(g)=="done").length;
+ $("when").textContent=(S.name?S.name+" · ":"")+S.year+" · "+S.goals.length+" goals";
+ $("qline").textContent="Q"+(curQ()+1)+" "+S.year+" · "+dn+" of "+all.length+" camps reached";
+ range();
+ const nx=all.filter(m=>!m.done&&m.d&&m.d>=t).sort((a,b)=>a.d<b.d?-1:1)[0],ng=nx?S.goals.find(g=>g.ms.includes(nx)):null;
+ $("c4").innerHTML=`<div class="cool"><b>${all.length?Math.round(dn/all.length*100):0}%</b><small>of the way · ${dn} of ${all.length} camps</small></div><div><b>${sum}</b><small>summits reached</small></div><div><b>${S.goals.filter(g=>status(g)=="behind").length}</b><small>behind · ${all.filter(m=>!m.done&&m.d&&m.d<t).length} camps overdue</small></div><div><b>${nx?esc(nx.n):"–"}</b><small>${nx?fmt(nx.d)+" · "+esc(ng.n):"no camp ahead"}</small></div>`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));
+ ["goals","log"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ $("cards").innerHTML=S.goals.map(g=>{const n=g.ms.length,k=g.ms.filter(m=>m.done).length,st=status(g),nm=sorted(g).find(m=>!m.done);return `<button class="mx-gc" data-g="${g.id}"><span class="ar">${esc(g.a||"goal")} · target ${fmt(g.d)}</span><h4>${esc(g.n)}</h4><span class="mx-pb"><i style="width:${n?k/n*100:0}%"></i></span><span class="mx-st ${st=="on track"?"":st}">${SN[st]} · ${k}/${n}</span><small>${nm?"next: "+esc(nm.n)+" · "+fmt(nm.d):n?"every camp reached":"add the first camp"}</small></button>`}).join("")||`<p class="lab">No goals yet: press New mountain.</p>`;
+ const cq=curQ();
+ $("log").innerHTML=`<tr><th>goal</th>${[0,1,2,3].map(q=>`<th>Q${q+1}</th>`).join("")}<th>status</th></tr>`+S.goals.map(g=>`<tr data-g="${g.id}" style="cursor:pointer"><td class="g">${esc(g.n)}</td>${[0,1,2,3].map(q=>{const inq=g.ms.filter(m=>m.d&&dt(m.d).getFullYear()==S.year&&qOf(m.d)=="Q"+(q+1)),s=g.q[q]||0;return `<td class="${q==cq?"q":""}"><span class="sc">${[1,2,3,4,5].map(i=>`<i class="${i<=s?"on":""}"></i>`).join("")}</span><span class="dp">${inq.filter(m=>m.done).length}/${inq.length} camps</span></td>`}).join("")}<td><span class="mx-st ${status(g)=="on track"?"":status(g)}">${SN[status(g)]}</span></td></tr>`).join("")+`<tr><td class="g"><i>average</i></td>${[0,1,2,3].map(q=>{const v=S.goals.map(g=>g.q[q]).filter(Boolean);return `<td class="${q==cq?"q":""}"><b style="font:400 17px 'Playfair Display',serif">${v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):"–"}</b></td>`}).join("")}<td></td></tr>`;
+}
+const cur=()=>S.goals.find(g=>g.id==CUR);
+function openEd(id){CUR=id;const g=cur();if(!g)return;
+ $("e-t").textContent=g.n;$("e-sub").textContent=(g.a||"goal")+" · "+SN[status(g)];
+ $("e-n").value=g.n;$("e-a").value=g.a||"";$("e-d").value=g.d||"";
+ $("e-ms").innerHTML=sorted(g).map(m=>`<li class="${m.done?"dn":""}${!m.done&&m.d&&m.d<T()?" od":""}"><button class="mx-ck${m.done?" on":""}" data-mk="${m.id}" aria-label="done">${m.done?"✓":""}</button><span class="n">${esc(m.n)}</span><span class="d">${fmt(m.d)}</span><button class="mx-xb" data-mx="${m.id}" aria-label="delete">×</button></li>`).join("")||`<li><span></span><span class="n" style="color:#8f8a85">No camps yet</span></li>`;
+ $("e-qs").innerHTML=[0,1,2,3].map(q=>`<div><b>Q${q+1}</b>${[1,2,3,4,5].map(i=>`<button data-qs="${q}|${i}" class="${i<=(g.q[q]||0)?"on":""}" aria-label="score ${i}">●</button>`).join("")}</div>`).join("");
+ $("ed").classList.add("on")}
+function closeEd(){$("ed").classList.remove("on");CUR=null;render()}
+$("ed").addEventListener("click",e=>{const g=cur();if(!g)return;const b=e.target.closest("[data-mk],[data-mx],[data-qs]");if(e.target==$("ed")){closeEd();return}if(!b)return;const d=b.dataset;
+ if(d.mk){const m=g.ms.find(x=>x.id==d.mk);m.done=!m.done;save();if(m.done)toast(status(g)=="done"?"Summit! "+g.n:"Camp reached: "+m.n);openEd(CUR)}
+ if(d.mx){g.ms=g.ms.filter(x=>x.id!=d.mx);save();openEd(CUR)}
+ if(d.qs){const [q,i]=d.qs.split("|").map(Number);g.q[q]=g.q[q]==i?0:i;save();openEd(CUR)}});
+$("e-n").addEventListener("change",e=>{if(cur()&&e.target.value.trim()){cur().n=e.target.value.trim();save()}});
+$("e-a").addEventListener("change",e=>{if(cur()){cur().a=e.target.value.trim();save()}});
+$("e-d").addEventListener("change",e=>{if(cur()){cur().d=e.target.value;save()}});
+$("m-go").onclick=()=>{const g=cur(),n=$("m-n").value.trim();if(!g)return;if(!n){$("m-n").focus();return}g.ms.push({id:nid(),n,d:$("m-d").value,done:false});$("m-n").value="";save();openEd(CUR)};
+$("m-n").addEventListener("keydown",e=>{if(e.key=="Enter")$("m-go").click()});
+$("e-del").onclick=()=>{if(!cur())return;if(confirm("Delete this goal and its milestones?")){S.goals=S.goals.filter(g=>g.id!=CUR);closeEd()}};
+$("e-x").onclick=closeEd;
+$("newg").onclick=()=>{if(S.goals.length>=12){toast("Up to 12 goals");return}const g={id:nid(),n:"New goal",a:"",d:iso(new Date(S.year,11,31,12)),ms:[],q:[0,0,0,0]};S.goals.push(g);render();openEd(g.id);$("e-n").select()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-g],[data-v]");if(!b||b.closest("#ed"))return;if(b.dataset.v){VIEW=b.dataset.v;render();return}openEd(b.dataset.g)});
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-year").value=S.year;$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){if($("ed").classList.contains("on"))closeEd();else if($("sh").classList.contains("on"))close()}});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("s-year").addEventListener("change",e=>{const y=+e.target.value;if(y>1999&&y<2101){S.year=y;save()}});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.goals))throw 0;S=o;close()}catch(e){alert("That doesn't look like Goal Expedition data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own goals?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>

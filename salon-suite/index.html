@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salon Suite · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.vm-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.vm-days{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.vm-days button{min-height:0;border-radius:14px;padding:6px 10px;font-size:11px;line-height:1.2;text-align:center;background:#fff}
+.vm-days button b{display:block;font:400 16px "Playfair Display",serif;color:#60524b}.vm-days button.sel{background:#60524b;color:#fff;border-color:#60524b}.vm-days button.sel b{color:#fff}.vm-days button.td{box-shadow:0 0 0 2px #a9b6bd}
+.vm-days button i{display:block;font-style:normal;font-size:10px;opacity:.8}
+.vm-wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.vm-frame{position:relative;padding:34px;border-radius:30px;background:linear-gradient(145deg,#e6e0d9,#d8cdbf);box-shadow:inset 0 0 0 2px #c9b9a8,0 12px 26px rgba(79,67,61,.12)}
+.vm-bulb{position:absolute;width:16px;height:16px;border-radius:50%;background:#f7f5f4;border:1.5px solid #c9b9a8;transition:all .4s}
+.vm-bulb.on{background:radial-gradient(circle at 40% 40%,#fffdf8,#f3e3c4 60%,#e9d3a8);box-shadow:0 0 12px 4px rgba(243,227,196,.75);border-color:#e3d0ae}
+.vm-bulb.paid{background:radial-gradient(circle at 40% 40%,#fff,#dde4e8 60%,#a9b6bd);box-shadow:0 0 12px 4px rgba(221,228,232,.9);border-color:#a9b6bd}
+.vm-glass{position:relative;min-height:380px;border-radius:20px;background:linear-gradient(160deg,#f7f9fa 0%,#eef2f4 45%,#e4eaed 100%);padding:16px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(142,155,162,.4)}
+.vm-glass::before{content:"";position:absolute;left:-30%;top:-40%;width:60%;height:180%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:rotate(18deg);pointer-events:none}
+.vm-glass h3{position:relative;margin:0 0 10px;font:400 22px "Playfair Display",serif;color:#60524b;display:flex;justify-content:space-between;align-items:baseline}.vm-glass h3 small{font:400 12px Lato,sans-serif;color:#8f8a85}
+.vm-card{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px}
+.vm-card .t{font:400 17px "Playfair Display",serif;color:#60524b}.vm-card .t small{display:block;font:400 10.5px Lato,sans-serif;color:#8f8a85}
+.vm-card b{display:block;font:400 15px "Playfair Display",serif;color:#60524b}.vm-card span.s{font-size:12px;color:#8e9ba2}
+.vm-card .a{display:flex;gap:5px;align-items:center}.vm-card .a button{min-height:26px;border-radius:99px;padding:0 9px;font-size:11px}.vm-card .a button.on{background:#788991;color:#fff;border-color:#788991}
+.vm-card .a .x{width:24px;padding:0;border-radius:8px}.vm-card.ns{opacity:.55}.vm-card.ns b{text-decoration:line-through}
+.vm-card .p{font:400 15px "Playfair Display",serif;color:#60524b;margin-right:6px}
+.vm-empty{position:relative;text-align:center;color:#8f8a85;padding:60px 0;font-size:13px}
+.vm-panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px 18px}
+.vm-f{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.vm-f label{display:block}.vm-f input,.vm-f select{width:100%;min-height:36px;border:0;border-bottom:1px solid var(--line);background:transparent;font:inherit;font-size:14px;color:#60524b}.vm-f .w{grid-column:1/-1}
+.vm-go{margin-top:12px;min-height:38px;border-radius:12px;padding:0 16px;background:var(--plum);color:#fff;border-color:var(--plum)}
+.vm-cl div.r{display:grid;grid-template-columns:minmax(0,1fr) 40px 64px 70px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8;font-size:12.5px}.vm-cl small{color:#8f8a85}
+.vm-bars{display:flex;align-items:flex-end;gap:5px;height:100px;border-bottom:1px solid var(--line);margin:8px 0 22px}.vm-bars div{flex:1;background:#e3d9ce;border-radius:6px 6px 0 0;position:relative;min-height:2px}.vm-bars div.now{background:#7a8b93}.vm-bars span{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:9px;color:#8f8a85}
+.vm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.vm-stats div{background:#f7f5f4;border-radius:14px;padding:8px 10px}.vm-stats b{display:block;font:400 20px "Playfair Display",serif;color:#60524b}.vm-stats span{font-size:10.5px;color:#8f8a85}
+.vm-rep{display:none}
+.vm-set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 12px;align-items:center}.vm-set input,.vm-set textarea{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:34px;width:100%;font:inherit;font-size:14px}.vm-set textarea{min-height:120px;resize:vertical;font-size:12.5px;line-height:1.5}
+.vm-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--plum);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}.vm-toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.vm-wrap{grid-template-columns:1fr}}
+@media(max-width:560px){.vm-frame{padding:24px}.vm-bulb{width:11px;height:11px}.vm-card{grid-template-columns:46px minmax(0,1fr);}.vm-card .a{grid-column:1/-1;justify-content:flex-end}.vm-f{grid-template-columns:1fr}.vm-set{grid-template-columns:1fr}.vm-stats b{font-size:16px}}
+@media print{html,body{background:#fff!important}body *{visibility:hidden!important}.vm-toast{display:none!important}.vm-rep{display:block!important;position:absolute;left:0;top:0;width:100%;padding-right:34px;box-sizing:border-box}.vm-rep,.vm-rep *{visibility:visible!important}
+ .vm-rep{font:11px Lato,sans-serif;color:#60524b}.vm-rep h2{font:400 26px "Playfair Display",serif;margin:0;border-top:2px solid #60524b;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.vm-rep h2 span{font:400 28px "Mrs Saint Delafield",cursive;color:#8e9ba2}
+ .vm-rep table{width:100%;border-collapse:collapse;margin-top:12px}.vm-rep td,.vm-rep th{border-bottom:1px solid #e6e0d9;padding:6px;text-align:left;height:22px}.vm-rep .ft{margin-top:12px;font-size:9.5px;color:#8f8a85;font-style:italic;border-bottom:2px solid #60524b;padding-bottom:10px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/salon-suite/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="vm-top"><div><h1 style="margin:0">The vanity <span class="sig">mirror</span></h1><span class="lab" id="biz">every booking lights a bulb</span></div>
+  <button id="print" style="min-height:40px;border-radius:12px;padding:0 16px;background:var(--plum);color:#fff;border-color:var(--plum)">Print this day</button></div>
+ <div class="vm-days" id="days"></div>
+ <div class="vm-wrap">
+  <div class="vm-frame" id="frame"><div class="vm-glass" id="glass"></div></div>
+  <div style="display:grid;gap:16px">
+   <div class="vm-panel"><div class="sec"><h2>New <span class="sig">booking</span></h2><span class="lab" id="flab"></span></div>
+    <div class="vm-f"><label><span class="lab">time</span><input type="time" id="b-t" value="10:00"></label><label><span class="lab">date</span><input type="date" id="b-d"></label>
+     <label class="w"><span class="lab">client</span><input id="b-c" list="vm-cls" maxlength="40" placeholder="name"><datalist id="vm-cls"></datalist></label>
+     <label><span class="lab">service</span><select id="b-s"></select></label><label><span class="lab">adjust</span><input type="number" step="0.5" id="b-a" placeholder="0"></label>
+     <label class="w"><span class="lab">note</span><input id="b-n" maxlength="60"></label></div><button class="vm-go" id="b-go">Add to the mirror</button></div>
+   <div class="vm-panel"><div class="sec"><h2>Month by <span class="sig">month</span></h2><span class="lab" id="ilab"></span></div><div class="vm-stats" id="stats"></div><div class="vm-bars" id="bars"></div></div>
+   <div class="vm-panel vm-cl"><div class="sec"><h2>Your <span class="sig">clients</span></h2><span class="lab">visits · paid · last</span></div><div id="cl"></div></div>
+  </div>
+ </div>
+ <p class="foot" style="margin-top:14px">A simple planner for your salon. It's not tax, legal or financial advice. Every client and the salon in the example are invented.</p>
+</div>
+<div class="vm-rep" id="rep"></div>
+<div class="vm-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="shs"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="vm-set"><span class="lab">Your name</span><input id="s-n" maxlength="40"><span class="lab">Salon name</span><input id="s-sa" maxlength="40"><span class="lab">Currency</span><input id="s-cur" maxlength="5">
+  <span class="lab">Your service menu, one per line: service | minutes | price</span><textarea id="s-m" spellcheck="false"></textarea></div>
+ <p class="foot">Your own prices. Bookings keep the price they were made with.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-salon-suite";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],DL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const dt=s=>s?new Date(s+"T12:00"):null;const fd=s=>{const d=dt(s);return d?d.getDate()+" "+MON[d.getMonth()]:""};
+let uid=1;const nid=()=>"b"+Date.now().toString(36)+(uid++);
+const MENU0=[["women's cut",45,48],["men's cut",30,28],["kids' cut",30,20],["fringe trim",15,10],["blow-dry",30,30],["updo",60,60],["colour",90,85],["highlights",120,110],["gloss",45,40],["treatment",30,25]];
+function demo(){let s=116;const r=()=>{s=(s*9301+49297)%233280;return s/233280};const W=[18,10,4,6,9,2,8,5,3,4],tw=W.reduce((a,b)=>a+b,0);
+ const C=["Amara L.","Bea K.","Carmen D.","Dalia R.","Elio S.","Fern W.","Gwen T.","Hana M.","Isla P.","Jude A.","Kit B.","Lena O.","Milo F.","Nell G.","Orla V.","Pia C.","Quinn H.","Rhea N."];
+ const B=[];for(let d=add(today(),-100);d<=add(today(),10);d=add(d,1)){const wd=d.getDay();if(wd==0||wd==1)continue;const n=2+Math.floor(r()*3)+(wd==6?1:0);const used=new Set();
+  for(let i=0;i<n;i++){let m;do{m=540+Math.floor(r()*16)*30}while(used.has(m));used.add(m);let x=r()*tw,k=0;while(x>W[k]){x-=W[k];k++}const past=iso(d)<iso(today()),ns=past&&r()<.03;
+   B.push({id:nid(),d:iso(d),t:String(Math.floor(m/60)).padStart(2,"0")+":"+(m%60?"30":"00"),c:C[Math.floor(r()*C.length)],s:MENU0[k][0],min:MENU0[k][1],p:MENU0[k][2],a:r()<.15?[5,-5,10][Math.floor(r()*3)]:0,paid:past&&!ns&&r()<.97,ns,n:r()<.12?["new shade","bring photo","gift voucher","running late"][Math.floor(r()*4)]:""})}}
+ return {name:"Ivy",salon:"Studio Willow",cur:"€",menu:MENU0.map(m=>m.slice()),books:B}}
+function blank(){return {name:"",salon:"my salon",cur:"€",menu:MENU0.slice(0,5).map(m=>m.slice()),books:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.books)||!Array.isArray(S.menu))S=demo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let DAY=today();const T0=iso(today());const tot=b=>(+b.p||0)+(+b.a||0);
+const dayB=k=>S.books.filter(b=>b.d==k).sort((a,b)=>a.t<b.t?-1:1);
+function days(){let h="";for(let i=-1;i<7;i++){const d=add(today(),i),k=iso(d),L=dayB(k).filter(b=>!b.ns);h+=`<button class="${k==iso(DAY)?"sel":""}${k==T0?" td":""}" data-k="${k}">${DN[d.getDay()]}<b>${d.getDate()}</b><i>${L.length||"·"}</i></button>`}
+ $("days").innerHTML=h;$("days").querySelectorAll("button").forEach(b=>b.onclick=()=>{DAY=dt(b.dataset.k);render(false)})}
+function mirror(){const k=iso(DAY),L=dayB(k),live=L.filter(b=>!b.ns),N=22;const fr=$("frame");fr.querySelectorAll(".vm-bulb").forEach(x=>x.remove());
+ const W=fr.clientWidth||600,H=fr.clientHeight||460;const per=2*(W+H),pts=[];for(let i=0;i<N;i++){let p=i/N*per,x,y;if(p<W){x=p;y=0}else if(p<W+H){x=W;y=p-W}else if(p<2*W+H){x=W-(p-W-H);y=H}else{x=0;y=H-(p-2*W-H)}pts.push([x,y])}
+ pts.forEach((p,i)=>{const b=document.createElement("i");b.className="vm-bulb"+(i<live.length?(live[i].paid?" paid":" on"):"");const sz=W<500?11:16;b.style.left=(Math.min(W-sz-6,Math.max(6,p[0]-sz/2)))+"px";b.style.top=(Math.min(H-sz-6,Math.max(6,p[1]-sz/2)))+"px";fr.appendChild(b)});
+ const exp=live.reduce((a,b)=>a+tot(b),0),hrs=live.reduce((a,b)=>a+(+b.min||0),0)/60;
+ let h=`<h3>${DL[DAY.getDay()]} ${fd(k)}<small>${live.length} bookings · ${hrs.toFixed(1)} h · ${esc(S.cur)} ${exp.toFixed(0)}</small></h3>`;
+ h+=L.map(b=>`<div class="vm-card${b.ns?" ns":""}"><span class="t">${b.t}<small>${b.min} min</small></span><span><b>${esc(b.c)}</b><span class="s">${esc(b.s)}${b.n?" · "+esc(b.n):""}</span></span><span class="a"><span class="p">${esc(S.cur)} ${tot(b).toFixed(0)}</span><button class="${b.paid?"on":""}" data-p="${b.id}">paid</button><button class="${b.ns?"on":""}" data-ns="${b.id}">no-show</button><button class="x" data-x="${b.id}">×</button></span></div>`).join("")||'<div class="vm-empty">A quiet day in the mirror. Add a booking on the right.</div>';
+ $("glass").innerHTML=h;
+ $("glass").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const o=S.books.find(x=>x.id==b.dataset.p);o.paid=!o.paid;if(o.paid){o.ns=false;toast("Paid, the bulb turns blue")}render(true)});
+ $("glass").querySelectorAll("[data-ns]").forEach(b=>b.onclick=()=>{const o=S.books.find(x=>x.id==b.dataset.ns);o.ns=!o.ns;if(o.ns)o.paid=false;render(true)});
+ $("glass").querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{S.books=S.books.filter(x=>x.id!=b.dataset.x);render(true)})}
+function form(){$("flab").textContent=fd(iso(DAY));const dd=$("b-d");if(document.activeElement!==dd)dd.value=iso(DAY);
+ const sv=$("b-s").value;$("b-s").innerHTML=S.menu.map(m=>`<option value="${esc(m[0])}">${esc(m[0])} · ${m[1]} min · ${esc(S.cur)} ${m[2]}</option>`).join("");if(sv)$("b-s").value=sv;
+ $("vm-cls").innerHTML=[...new Set(S.books.map(b=>b.c))].sort().map(c=>`<option value="${esc(c)}">`).join("")}
+function clients(){const M={};S.books.forEach(b=>{const o=M[b.c]=M[b.c]||{v:0,p:0,last:"",next:""};if(!b.ns&&b.d<=T0){o.v++;if(b.d>o.last)o.last=b.d}if(b.paid)o.p+=tot(b);if(b.d>=T0&&!b.ns&&(!o.next||b.d<o.next))o.next=b.d});
+ const L=Object.entries(M).sort((a,b)=>b[1].v-a[1].v).slice(0,12);$("cl").innerHTML=L.map(([c,o])=>`<div class="r"><span><b>${esc(c)}</b>${o.next?`<br><small>next ${fd(o.next)}</small>`:""}</span><span style="text-align:right">${o.v}</span><span style="text-align:right">${o.p.toFixed(0)}</span><small>${fd(o.last)}</small></div>`).join("")||'<p class="foot">Clients appear here as you book them.</p>'}
+function income(){const y=today().getFullYear(),M=Array(12).fill(0);S.books.forEach(b=>{const d=dt(b.d);if(b.paid&&d.getFullYear()==y)M[d.getMonth()]+=tot(b)});$("ilab").textContent=y+" · paid · "+S.cur;
+ const mx=Math.max(1,...M);$("bars").innerHTML=M.map((v,i)=>`<div class="${i==today().getMonth()?"now":""}" style="height:${v/mx*100}%" title="${v.toFixed(0)}"><span>${MON[i][0]}</span></div>`).join("");
+ const ws=add(today(),-((today().getDay()+6)%7)),we=add(ws,7),wk=S.books.filter(b=>!b.ns&&dt(b.d)>=ws&&dt(b.d)<we);const yr=M.reduce((a,b)=>a+b,0),np=S.books.filter(b=>b.paid&&dt(b.d).getFullYear()==y).length;
+ $("stats").innerHTML=`<div><b>${wk.length}</b><span>bookings this week</span></div><div><b>${yr.toFixed(0)}</b><span>paid this year</span></div><div><b>${np?(yr/np).toFixed(0):"·"}</b><span>per visit</span></div>`}
+function report(){const k=iso(DAY),L=dayB(k);let h=`<h2>${esc(S.salon)} · ${DL[DAY.getDay()]} ${fd(k)} <span>${esc(S.name||"")}</span></h2><table><tr><th>time</th><th>client</th><th>service</th><th>min</th><th>${esc(S.cur)}</th><th>note</th><th>paid</th></tr>`;
+ h+=L.map(b=>`<tr><td>${b.t}</td><td>${esc(b.c)}${b.ns?" (no-show)":""}</td><td>${esc(b.s)}</td><td>${b.min}</td><td>${tot(b).toFixed(2)}</td><td>${esc(b.n)}</td><td>${b.paid?"●":"○"}</td></tr>`).join("")+`</table><p class="ft">A simple planner, not tax, legal or financial advice.</p>`;$("rep").innerHTML=h}
+function render(sv=true){if(sv)save();$("biz").textContent=(S.salon?S.salon+" · ":"")+"every booking lights a bulb";days();mirror();form();clients();income();report()}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+$("b-go").onclick=()=>{const c=$("b-c").value.trim();if(!c){toast("Who is it for?");return}const m=S.menu.find(x=>x[0]==$("b-s").value)||S.menu[0];const d=$("b-d").value||iso(DAY);
+ S.books.push({id:nid(),d,t:$("b-t").value||"10:00",c,s:m[0],min:+m[1],p:+m[2],a:+$("b-a").value||0,paid:false,ns:false,n:$("b-n").value.trim()});DAY=dt(d);$("b-c").value="";$("b-a").value="";$("b-n").value="";toast("A new bulb lights up");render(true)};
+$("print").onclick=()=>{report();window.print()};window.addEventListener("resize",()=>mirror());
+$("openset").onclick=()=>{$("s-n").value=S.name||"";$("s-sa").value=S.salon;$("s-cur").value=S.cur;$("s-m").value=S.menu.map(m=>m.join(" | ")).join("\n");$("shs").classList.add("on")};
+function close(){S.name=$("s-n").value.trim();S.salon=$("s-sa").value.trim()||"my salon";S.cur=$("s-cur").value.trim()||"€";
+ const L=$("s-m").value.split("\n").map(l=>l.split("|").map(x=>x.trim())).filter(p=>p[0]).map(p=>[p[0],parseInt(p[1])||30,parseFloat(p[2])||0]);if(L.length)S.menu=L.slice(0,20);$("shs").classList.remove("on");render(true)}
+$("s-x").onclick=close;$("shs").onclick=e=>{if(e.target.id=="shs")close()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.books))throw 0;S=Object.assign(blank(),o);$("shs").classList.remove("on");render(true)}catch(e){alert("That doesn't look like your salon data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own book?")){S=blank();$("shs").classList.remove("on");render(true)}};
+$("demo").onclick=()=>{S=demo();$("shs").classList.remove("on");render(true)};
+if(dayB(T0).length==0){for(let i=1;i<7;i++){if(dayB(iso(add(today(),i))).length){DAY=add(today(),i);break}}}
+render(true);
+</script>
+</body></html>

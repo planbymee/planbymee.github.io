@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Etsy Profit Calculator · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.sv-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.sv-kpi div{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:14px 16px}.sv-kpi div.on{background:var(--plum);color:#fff;border-color:var(--plum)}.sv-kpi div.on .k{color:#e6e0d9}
+.sv-kpi b{display:block;font:400 clamp(24px,3.2vw,34px)/1.1 "Playfair Display",serif;margin-top:2px}.sv-kpi small{font-size:12px;color:var(--mute)}.sv-kpi div.on small{color:#c9d4da}
+.sv-main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:16px}
+.sv-pane{background:linear-gradient(180deg,#fbfaf9,#f1ece6);border:1px solid var(--soft);border-radius:26px;padding:16px 18px 10px}
+.sv-pane svg{display:block;width:100%;height:auto}
+.sv-grain{animation:sv-fall 1.6s linear infinite}@keyframes sv-fall{from{transform:translateY(-10px);opacity:0}20%{opacity:1}to{transform:translateY(26px);opacity:0}}
+.sv-layer{transition:all .7s cubic-bezier(.3,1.1,.5,1)}
+.sv-card{background:#fff;border:1px solid var(--soft);border-radius:26px;padding:16px 18px}
+.sv-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.sv-f label{display:block}.sv-f .w{grid-column:1/-1}
+.sv-f input,.sv-f select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);min-height:36px;font-size:15px}
+.sv-tog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px}.sv-tog button{min-height:30px;width:52px;border-radius:99px;padding:0;position:relative;background:#f0ece8;border-color:var(--soft)}
+.sv-tog button:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}.sv-tog button.on{background:#7a8b93}.sv-tog button.on:after{left:27px}
+.sv-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}.sv-out div{background:#f7f5f4;border-radius:14px;padding:10px 12px}.sv-out b{display:block;font:400 22px "Playfair Display",serif}.sv-out div.hi{background:#dde4e8}
+.sv-btns{display:flex;gap:8px;margin-top:12px}.sv-btns button{min-height:42px;border-radius:14px;padding:0 14px}.sv-btns .go{flex:1;background:var(--plum);color:#fff}
+.sv-two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.sv-pr div{display:grid;grid-template-columns:minmax(0,1fr) 70px 64px 74px 74px;gap:8px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px;align-items:center;cursor:pointer}
+.sv-pr div.h{font-size:11px;color:var(--mute);cursor:default;padding-top:0}.sv-pr div>*:not(:first-child){text-align:right}.sv-pr b{font:400 15px "Playfair Display",serif}.sv-pr div.low span:nth-child(3){color:#7a8b93;font-weight:700}
+.sv-pr div.on{background:#f7f5f4}
+.sv-ol{display:grid;grid-template-columns:minmax(0,1fr) 56px auto auto;gap:8px;align-items:end;margin-bottom:12px}.sv-ol select,.sv-ol input{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:36px;font-size:14px;width:100%}.sv-ol button{min-height:38px;border-radius:12px;padding:0 12px}.sv-ol .go{background:var(--plum);color:#fff}.sv-ol .ad.on{background:#7a8b93;color:#fff;border-color:#7a8b93}
+.sv-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:150px;border-bottom:2px solid #e6e0d9}
+.sv-bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.sv-bars i{display:block;border-radius:4px 4px 0 0}.sv-bars .p{background:#7a8b93}.sv-bars .f{background:#e3d9ce}.sv-bars div.now .p{background:#60524b}
+.sv-ml{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;font-size:10.5px;color:var(--mute);text-align:center;margin-top:4px}
+.sv-log{margin-top:12px;max-height:180px;overflow:auto}.sv-log div{display:grid;grid-template-columns:52px minmax(0,1fr) auto 22px;gap:8px;padding:6px 0;border-bottom:1px dashed #e6e0d9;font-size:13px;align-items:center}.sv-log b{font:400 14px "Playfair Display",serif}
+.sv-x{border:0;background:transparent;color:var(--mute);min-height:22px;width:22px;padding:0}
+.sv-rt{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:6px 12px;align-items:end}.sv-rt input{border:0;border-bottom:1px solid var(--line);background:#f3ede4;min-height:32px;font-size:14px;width:100%;text-align:right;padding:0 6px}
+.sv-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}.sv-toast.on{opacity:1}
+@media (max-width:900px){.sv-main,.sv-two{grid-template-columns:1fr}.sv-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.sv-pr div{grid-template-columns:minmax(0,1fr) 62px 54px 64px}.sv-pr div>*:nth-child(5){display:none}.sv-bars{height:110px;gap:3px}.sv-ml{gap:3px;font-size:9px}.sv-ol{grid-template-columns:1fr 56px}.sv-ol button{grid-column:span 1}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/etsy-profit-calculator/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>What's left, <span class="sig">after it all</span></h1><span class="lab" id="when"></span></div>
+ <div class="sv-kpi" id="kpi"></div>
+ <div class="sv-main">
+  <div class="sv-pane"><div class="sec"><h2>The <span class="sig">sieve</span></h2><span class="lab">what the buyer pays falls through every fee and cost · what reaches the bowl is yours</span></div><svg id="sieve" viewBox="0 0 560 520" role="img" aria-label="sale broken into fees, costs and real profit"></svg></div>
+  <div class="sv-card"><div class="sec"><h2>Try a <span class="sig">price</span></h2><span class="lab">one sale of one item</span></div>
+   <div class="sv-f"><label class="w"><span class="lab">product</span><select id="c-p"></select></label>
+    <label><span class="lab">item price</span><input id="c-price" type="number" min="0" step="any"></label><label><span class="lab">shipping you charge</span><input id="c-ship" type="number" min="0" step="any"></label>
+    <label><span class="lab">materials</span><input id="c-mat" type="number" min="0" step="any"></label><label><span class="lab">labour</span><input id="c-lab" type="number" min="0" step="any"></label>
+    <label><span class="lab">packaging</span><input id="c-pack" type="number" min="0" step="any"></label><label><span class="lab">postage you pay</span><input id="c-post" type="number" min="0" step="any"></label></div>
+   <div class="sv-tog"><button id="c-ad" aria-label="from an offsite ad"></button><span>from an offsite ad</span></div>
+   <div class="sv-out" id="out"></div>
+   <div class="sv-btns"><button class="go" id="c-save">Save as product</button><button id="c-new">New</button></div></div>
+ </div>
+ <div class="sv-two">
+  <div class="panel"><div class="sec"><h2>Your <span class="sig">products</span></h2><span class="lab">one sale each · blue margin: below your target</span></div><div class="sv-pr" id="prods"></div></div>
+  <div class="panel"><div class="sec"><h2>Orders and <span class="sig">profit</span></h2><span class="lab" id="ylab"></span></div>
+   <div class="sv-ol"><select id="o-p"></select><input id="o-q" type="number" min="1" value="1" aria-label="quantity"><button class="ad" id="o-ad">ad</button><button class="go" id="o-go">Log</button></div>
+   <div class="sv-bars" id="bars"></div><div class="sv-ml" id="bml"></div><p class="foot" style="margin-top:6px">Dark: real profit · sand: fees, each month this year.</p>
+   <div class="sv-log" id="log"></div></div>
+ </div>
+</div>
+<div class="sv-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2"><label><span class="lab">Shop name</span><input id="s-name" maxlength="40"></label><label><span class="lab">Currency sign</span><input id="s-cur" maxlength="4"></label></div>
+ <h3 style="margin:18px 0 4px;font-size:20px">Fee rates</h3>
+ <p class="foot" style="margin-top:0">Example rates for a US seller account (Etsy Fees and Payments Policy, checked December 2026). Fees differ by country and change: check Etsy's current fees and type yours.</p>
+ <div class="sv-rt" id="rates"></div>
+ <h3 style="margin:18px 0 4px;font-size:20px">Your goal</h3>
+ <div class="sv-rt"><span class="lab">target margin (%)</span><input id="s-tgt" type="number" min="0" max="90" step="1"></div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only. Example products and orders are invented. Not affiliated with Etsy. A planner for your own numbers, not tax or financial advice.</p>
+</div></div>
+<script>
+const KEY="planbymee-etsy-profit-calculator";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dt=s=>new Date(s+"T12:00");
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const RATES=[["list","listing fee per item ($)",.2],["trans","transaction fee (%)",6.5],["proc","payment processing (%)",3],["fix","processing, fixed per order ($)",.25],["ads","offsite ads (%)",15],["conv","currency conversion (%)",0]];
+let uid=1;const nid=()=>"e"+Date.now().toString(36)+(uid++);
+function defRates(){const r={};RATES.forEach(x=>r[x[0]]=x[2]);return r}
+function demo(){const T=today(),Y=T.getFullYear();let seed=96;const rr=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ const P=[["embroidered tea towel",18,4.5,3.2,3,.6,4.2],["linen napkins set of 4",38,5.5,9.5,5,.9,5.4],["linen apron",46,6.5,11,8,1,6.8],["market tote",32,5.5,6.8,5,.8,5.6],["bread bag",22,4.5,4.4,3.5,.6,4.4],["table runner",54,6.5,13.5,9,1.2,7.2],["custom name pouch",24,4.5,3.8,6,.7,4.2],["ring pillow",29,4.5,4.9,6.5,1.1,4.6]].map(p=>({id:nid(),n:p[0],price:p[1],ship:p[2],mat:p[3],lab:p[4],pack:p[5],post:p[6]}));
+ const O=[];for(let d=new Date(Y,0,3,12);d<T;d.setDate(d.getDate()+2+Math.floor(rr()*3))){const n=rr()<.2?0:rr()<.75?1:2;for(let k=0;k<n;k++){const x=rr(),p=P[x<.24?0:x<.38?1:x<.47?2:x<.61?3:x<.73?4:x<.79?5:x<.92?6:7];O.push({id:nid(),d:iso(d),pid:p.id,q:rr()<.75?1:rr()<.7?2:3,ad:rr()<.1})}}
+ return {name:"Linen and Thread",cur:"$",rates:defRates(),tgt:40,products:P,orders:O}}
+function blank(){return {name:"",cur:"$",rates:defRates(),tgt:40,products:[],orders:[]}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.products)||!Array.isArray(S.orders))S=demo();if(!S.rates)S.rates=defRates();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let CUR={id:null,price:40,ship:5.5,mat:9,lab:6,pack:1,post:6},AD=false,OAD=false;
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1800)}
+const m2=v=>(S.cur||"")+" "+(+v||0).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const m0=v=>(S.cur||"")+" "+Math.round(+v||0).toLocaleString("en-GB");
+const R=()=>{const r=S.rates;return {list:+r.list||0,t:(+r.trans||0)/100,p:(+r.proc||0)/100,fix:+r.fix||0,ads:(+r.ads||0)/100,c:(+r.conv||0)/100}};
+function calc(x,q,ad){q=q||1;const r=R(),base=q*(+x.price||0)+(+x.ship||0),parts={transaction:base*r.t,processing:base*r.p+r.fix,listing:q*r.list,"offsite ads":ad?base*r.ads:0,conversion:base*r.c};
+ const fees=Object.values(parts).reduce((a,b)=>a+b,0),costs={materials:q*(+x.mat||0),labour:q*(+x.lab||0),packaging:q*(+x.pack||0),postage:+x.post||0},cost=Object.values(costs).reduce((a,b)=>a+b,0),profit=base-fees-cost;
+ const rate=r.t+r.p+r.c+(ad?r.ads:0),fixed=cost+r.list+r.fix,be=Math.max(0,fixed/(1-rate)-(+x.ship||0)),tg=(S.tgt||0)/100,tp=1-rate-tg>0?Math.max(0,fixed/(1-rate-tg)-(+x.ship||0)):null;
+ return {base,parts,fees,costs,cost,profit,margin:base?profit/base:0,be,tp}}
+function sieve(){const c=calc(CUR,1,AD),L=[["transaction",c.parts.transaction],["processing",c.parts.processing],["listing",c.parts.listing],["offsite ads",c.parts["offsite ads"]],["conversion",c.parts.conversion],["materials",c.costs.materials],["labour",c.costs.labour],["packaging",c.costs.packaging],["postage",c.costs.postage]].filter(x=>x[1]>0.004);
+ const W=370,X0=92,tot=Math.max(c.base,.01);let left=c.base,y=70,o=`<defs><pattern id="sv-mesh" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#b8b4b0" stroke-width=".6"/></pattern></defs>`;
+ o+=`<text x="${X0+W/2}" y="26" text-anchor="middle" font-family="Aileron,Lato,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#8f8a85">THE BUYER PAYS</text><text x="${X0+W/2}" y="54" text-anchor="middle" font-family="Playfair Display,serif" font-size="28" fill="#60524b">${m2(c.base)}</text>`;
+ const step=Math.min(40,(360-20)/Math.max(1,L.length));
+ L.forEach(([n,v],i)=>{const w=Math.max(18,W*left/tot),nl=left-v,w2=Math.max(18,W*Math.max(0,nl)/tot),xa=X0+(W-w)/2,xb=X0+(W-w2)/2,isFee=i<L.filter(z=>["transaction","processing","listing","offsite ads","conversion"].includes(z[0])).length;
+  o+=`<g class="sv-layer"><path d="M${xa} ${y} L${xa+w} ${y} L${xb+w2} ${y+step-10} L${xb} ${y+step-10}Z" fill="${isFee?"#e3d9ce":"#dde4e8"}" opacity=".75"/><path d="M${xa} ${y} L${xa+w} ${y} L${xb+w2} ${y+step-10} L${xb} ${y+step-10}Z" fill="url(#sv-mesh)"/>
+  <line x1="${xa-6}" x2="${xa+w+6}" y1="${y}" y2="${y}" stroke="#60524b" stroke-width="2" stroke-linecap="round"/>
+  <text x="${X0-4}" y="${y+step/2}" text-anchor="end" font-family="Lato,sans-serif" font-size="11" fill="#60524b">${n}</text>
+  <text x="${X0+W+6}" y="${y+step/2}" font-family="Playfair Display,serif" font-size="12" fill="${isFee?"#8e9ba2":"#60524b"}">−${m2(v).replace(" ","")}</text>
+  ${[0,1,2].map(k=>`<circle class="sv-grain" style="animation-delay:${(i*.2+k*.5)%1.6}s" cx="${X0+W/2+(k-1)*Math.max(6,w2/5)}" cy="${y+step-8}" r="2.2" fill="#b8b4b0"/>`).join("")}</g>`;
+  left=nl;y+=step});
+ const pw=Math.max(120,W*Math.max(0,c.profit)/tot),neg=c.profit<0;y+=6;
+ o+=`<path d="M${X0+(W-pw)/2-30} ${y} Q${X0+W/2} ${y+120} ${X0+(W+pw)/2+30} ${y}Z" fill="${neg?"#c9d4da":"#7a8b93"}"/><ellipse cx="${X0+W/2}" cy="${y}" rx="${pw/2+30}" ry="7" fill="${neg?"#a9b6bd":"#60524b"}"/>
+ <text x="${X0+W/2}" y="${y+30}" text-anchor="middle" font-family="Playfair Display,serif" font-size="24" fill="#fff">${m2(c.profit)}</text><text x="${X0+W/2}" y="${y+47}" text-anchor="middle" font-family="Aileron,Lato,sans-serif" font-size="10" font-weight="700" letter-spacing="2" fill="#f7f5f4">${neg?"A LOSS":"PROFIT · "+Math.round(c.margin*100)+"%"}</text>`;
+ const vh=Math.max(420,y+75);$("sieve").setAttribute("viewBox","0 0 560 "+vh);$("sieve").innerHTML=o;
+ $("out").innerHTML=`<div><span class="k">fees</span><b>${m2(c.fees)}</b></div><div class="hi"><span class="k">real profit</span><b>${m2(c.profit)}</b></div><div><span class="k">break-even price</span><b>${m2(c.be)}</b></div><div><span class="k">price for ${S.tgt||0}% margin</span><b>${c.tp==null?"–":m2(c.tp)}</b></div>`}
+function form(){$("c-p").innerHTML=`<option value="">— try any numbers —</option>`+S.products.map(p=>`<option value="${p.id}" ${CUR.id==p.id?"selected":""}>${esc(p.n)}</option>`).join("");
+ [["c-price","price"],["c-ship","ship"],["c-mat","mat"],["c-lab","lab"],["c-pack","pack"],["c-post","post"]].forEach(([i,k])=>$(i).value=CUR[k]==null?"":CUR[k]);$("c-ad").classList.toggle("on",AD)}
+function kpi(){const Y=today().getFullYear(),L=S.orders.filter(o=>dt(o.d).getFullYear()==Y);let rev=0,fee=0,pro=0;L.forEach(o=>{const p=S.products.find(x=>x.id==o.pid);if(!p)return;const c=calc(p,o.q,o.ad);rev+=c.base;fee+=c.fees;pro+=c.profit});
+ $("kpi").innerHTML=`<div><span class="k">revenue this year</span><b class="num">${m0(rev)}</b><small>${L.length} orders</small></div><div><span class="k">fees this year</span><b class="num">${m0(fee)}</b><small>${rev?(fee/rev*100).toFixed(1)+"% of revenue":"–"}</small></div><div class="on"><span class="k">real profit</span><b class="num">${m0(pro)}</b><small>after fees and costs</small></div><div><span class="k">average margin</span><b class="num">${rev?(pro/rev*100).toFixed(1)+"%":"–"}</b><small>your target: ${S.tgt||0}%</small></div>`}
+function prods(){$("prods").innerHTML=`<div class="h"><span>product</span><span>profit</span><span>margin</span><span>break-even</span><span>for target</span></div>`+(S.products.map(p=>{const c=calc(p,1,false);return `<div data-p="${p.id}" class="${c.margin*100<(S.tgt||0)?"low":""} ${CUR.id==p.id?"on":""}"><span>${esc(p.n)}<small class="lab" style="display:block">${m2(p.price)}</small></span><b>${m2(c.profit)}</b><span>${(c.margin*100).toFixed(1)}%</span><span>${m2(c.be)}</span><span>${c.tp==null?"–":m2(c.tp)}</span></div>`}).join("")||`<p class="lab">Try a price and press Save as product.</p>`);
+ $("o-p").innerHTML=S.products.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join("");$("o-ad").classList.toggle("on",OAD)}
+function orders(){const Y=today().getFullYear(),cm=today().getMonth(),P=[...Array(12)].map(()=>0),Fe=[...Array(12)].map(()=>0);
+ S.orders.forEach(o=>{const d=dt(o.d);if(d.getFullYear()!=Y)return;const p=S.products.find(x=>x.id==o.pid);if(!p)return;const c=calc(p,o.q,o.ad);P[d.getMonth()]+=c.profit;Fe[d.getMonth()]+=c.fees});
+ const mx=Math.max(1,...P.map((v,i)=>Math.max(0,v)+Fe[i]));$("ylab").textContent=Y;
+ $("bars").innerHTML=P.map((v,i)=>`<div class="${i==cm?"now":""}" title="${MON[i]}: profit ${m0(v)} · fees ${m0(Fe[i])}"><i class="f" style="height:${Fe[i]/mx*100}%"></i><i class="p" style="height:${Math.max(0,v)/mx*100}%"></i></div>`).join("");
+ $("bml").innerHTML=MON.map((m,i)=>`<span style="${i==cm?"color:#60524b;font-weight:700":""}">${m}</span>`).join("");
+ const L=[...S.orders].sort((a,b)=>a.d<b.d?1:-1).slice(0,12);
+ $("log").innerHTML=L.map(o=>{const p=S.products.find(x=>x.id==o.pid);if(!p)return "";const c=calc(p,o.q,o.ad);return `<div><span class="lab">${dt(o.d).getDate()} ${MON[dt(o.d).getMonth()]}</span><span>${esc(p.n)} × ${o.q}${o.ad?" · ad":""}</span><b>${m2(c.profit)}</b><button class="sv-x" data-odel="${o.id}" aria-label="delete">×</button></div>`}).join("")||`<p class="lab">No orders yet.</p>`}
+function render(){save();$("when").textContent=(S.name?S.name+" · ":"")+today().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});kpi();form();sieve();prods();orders()}
+[["c-price","price"],["c-ship","ship"],["c-mat","mat"],["c-lab","lab"],["c-pack","pack"],["c-post","post"]].forEach(([i,k])=>$(i).addEventListener("input",e=>{CUR[k]=e.target.value===""?null:Math.max(0,+e.target.value);sieve()}));
+$("c-p").addEventListener("change",e=>{const p=S.products.find(x=>x.id==e.target.value);CUR=p?{...p}:{...CUR,id:null};render()});
+$("c-ad").onclick=()=>{AD=!AD;$("c-ad").classList.toggle("on",AD);sieve()};
+$("c-save").onclick=()=>{if(CUR.id){const p=S.products.find(x=>x.id==CUR.id);Object.assign(p,{price:CUR.price,ship:CUR.ship,mat:CUR.mat,lab:CUR.lab,pack:CUR.pack,post:CUR.post});toast("Updated "+p.n)}else{const n=prompt("Name this product:");if(!n)return;const p={id:nid(),n:n.trim(),price:CUR.price,ship:CUR.ship,mat:CUR.mat,lab:CUR.lab,pack:CUR.pack,post:CUR.post};S.products.push(p);CUR={...p};toast("Saved "+p.n)}render()};
+$("c-new").onclick=()=>{CUR={id:null,price:null,ship:null,mat:null,lab:null,pack:null,post:null};AD=false;render()};
+$("o-ad").onclick=()=>{OAD=!OAD;$("o-ad").classList.toggle("on",OAD)};
+$("o-go").onclick=()=>{const pid=$("o-p").value;if(!pid){toast("Save a product first");return}S.orders.push({id:nid(),d:iso(today()),pid,q:Math.max(1,Math.round(+$("o-q").value||1)),ad:OAD});OAD=false;$("o-q").value=1;render();toast("Order logged")};
+document.addEventListener("click",e=>{const g=e.target.closest("[data-p],[data-odel]");if(!g)return;if(g.dataset.odel){S.orders=S.orders.filter(o=>o.id!=g.dataset.odel);render();return}const p=S.products.find(x=>x.id==g.dataset.p);if(p){CUR={...p};render();if(innerWidth<900)$("sieve").scrollIntoView({behavior:"smooth",block:"start"})}});
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-cur").value=S.cur||"";$("s-tgt").value=S.tgt==null?"":S.tgt;$("rates").innerHTML=RATES.map(([k,l])=>`<span class="lab">${l}</span><input data-rt="${k}" type="number" min="0" step="any" value="${S.rates[k]}">`).join("");$("sh").classList.add("on")};
+$("rates").addEventListener("input",e=>{const k=e.target.dataset.rt;if(!k)return;S.rates[k]=Math.max(0,+e.target.value||0);save()});
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("s-cur").addEventListener("input",e=>{S.cur=e.target.value.trim();save()});
+$("s-tgt").addEventListener("input",e=>{S.tgt=Math.max(0,Math.min(90,+e.target.value||0));save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.products)||!Array.isArray(o.orders))throw 0;if(!o.rates)o.rates=defRates();S=o;close()}catch(e){alert("That doesn't look like calculator data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own products?")){S=blank();CUR={id:null,price:null,ship:null,mat:null,lab:null,pack:null,post:null};close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();CUR={...S.products[1]};close()}};
+if(S.products[1])CUR={...S.products[1]};render();
+</script>
+</body>
+</html>

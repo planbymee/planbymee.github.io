@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Pipeline CRM · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.rt-top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rt-own{display:flex;gap:6px;flex-wrap:wrap}.rt-own button{min-height:32px;border-radius:99px;padding:0 13px;font-size:12px;display:inline-flex;align-items:center;gap:6px}.rt-own button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.rt-own i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.rt-hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;align-items:start}
+.rt-trackw{position:relative;border-radius:30px;border:1px solid var(--soft);background:radial-gradient(120% 90% at 50% 40%,#f7f5f4 0%,#eef1f2 60%,#e6e0d9 100%);padding:8px}
+.rt-trackw svg{display:block;width:100%;height:auto}
+.rt-run{cursor:pointer}.rt-run circle{transition:stroke-width .2s}.rt-run.sel circle.b{stroke:#60524b;stroke-width:3.5}
+.rt-tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--soft);border-radius:12px;padding:6px 10px;font-size:12px;box-shadow:0 6px 16px rgba(96,82,75,.15);opacity:0;transition:opacity .2s;white-space:nowrap}
+.rt-card{background:#4f433d;color:#f7f5f4;border-radius:30px;padding:20px 22px;min-height:100%}
+.rt-card h3{margin:0;font:400 26px "Playfair Display",serif;color:#fff}.rt-card .who{font-size:12.5px;color:#d8d2cc;margin-top:2px}
+.rt-card .big{font:400 34px "Playfair Display",serif;color:#fff;margin:14px 0 2px}.rt-card .lbl{font:700 10.5px Lato,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c9d4da}
+.rt-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:14px 0}.rt-meta b{display:block;font:400 17px "Playfair Display",serif;color:#fff;margin-top:2px}
+.rt-step{background:rgba(247,245,244,.08);border-radius:16px;padding:10px 12px;font-size:13px}.rt-step.late{background:#e3d9ce;color:#60524b}
+.rt-bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.rt-bt button{min-height:38px;border-radius:12px;padding:0 13px;font-size:12.5px;background:transparent;color:#f7f5f4;border-color:rgba(247,245,244,.35)}
+.rt-bt .go{background:#f7f5f4;color:#60524b;border-color:#f7f5f4}.rt-bt .x{margin-left:auto}
+.rt-empty{font-size:13.5px;color:#d8d2cc;line-height:1.6}
+.rt-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.rt-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}.rt-f label{display:block}.rt-f .w{grid-column:1/-1}
+.rt-f input,.rt-f select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);min-height:36px;font-size:14px}
+.rt-go{min-height:42px;border-radius:14px;background:var(--plum);color:#fff;padding:0 16px;grid-column:1/-1}
+.rt-ns div{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13px;cursor:pointer}
+.rt-ns small{display:block;color:var(--mute);font-size:11px}.rt-ns .d{font:700 12px Lato,sans-serif;color:#596a72}.rt-ns .late .d{color:#60524b;background:#e3d9ce;border-radius:8px;padding:3px 6px;text-align:center}
+.rt-ns .v{font:400 15px "Playfair Display",serif}
+.rt-fc svg{display:block;width:100%;height:auto}
+.rt-src div{display:grid;grid-template-columns:minmax(0,1fr) 48px 74px 46px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13px}.rt-src div>*:not(:first-child){text-align:right}.rt-src .h{font-size:11px;color:var(--mute)}
+.rt-rep{display:none}
+.rt-st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px 12px;align-items:center}.rt-st input,.rt-st textarea{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:34px;width:100%;font:inherit;font-size:14px}.rt-st textarea{min-height:84px;resize:vertical;font-size:12.5px;line-height:1.5}
+.rt-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--plum);color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;transition:all .3s;pointer-events:none;z-index:50}.rt-toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){.rt-hero,.rt-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.rt-card{padding:16px 18px}.rt-card .big{font-size:28px}.rt-st{grid-template-columns:1fr}.rt-ns div{grid-template-columns:54px minmax(0,1fr) auto}}
+@media print{html,body{background:#fff!important}body *{visibility:hidden!important}.rt-toast,.rt-tip{display:none!important}.rt-rep{display:block!important;position:absolute;left:0;top:0;width:100%}.rt-rep,.rt-rep *{visibility:visible!important}
+ .rt-rep{font:11.5px Lato,sans-serif;color:#60524b}.rt-rep h2{font:400 26px "Playfair Display",serif;margin:0;border-top:2px solid #60524b;padding-top:12px;display:flex;justify-content:space-between;align-items:center}.rt-rep h2 span{font:400 30px "Mrs Saint Delafield",cursive;color:#8e9ba2}
+ .rt-rep p{margin:6px 0}.rt-rep table{width:100%;border-collapse:collapse;margin-top:12px}.rt-rep th{background:#e6e0d9;text-align:left;font-size:9.5px;letter-spacing:.08em;padding:6px}.rt-rep .n{text-align:right}
+ .rt-rep td{padding:5px 6px;border-bottom:1px solid #eee}.rt-rep tr.won td{background:#dde4e8}.rt-rep .tt{margin-left:auto;width:48%;margin-top:12px}.rt-rep .tt div{display:flex;justify-content:space-between;padding:3px 6px}.rt-rep .tt .g{background:#dde4e8;font:400 17px "Playfair Display",serif}
+ .rt-rep .ft{margin-top:14px;font-size:9.5px;color:#8f8a85;font-style:italic;border-bottom:2px solid #60524b;padding-bottom:10px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/sales-pipeline-crm/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="rt-top"><div><h1 style="margin:0">Sales pipeline, <span class="sig">on the track</span></h1><span class="lab" id="biz">every open deal is a runner: move it stage by stage to the finish</span></div>
+  <div class="rt-own" id="own"></div></div>
+ <div class="rt-hero">
+  <div class="rt-trackw"><svg id="trk" viewBox="0 0 760 400" role="img" aria-label="open deals as runners on a track, by stage"></svg><div class="rt-tip" id="tip"></div></div>
+  <div class="rt-card" id="card"></div>
+ </div>
+ <div class="rt-grid">
+  <div class="panel"><div class="sec"><h2>Next <span class="sig">steps</span></h2><span class="lab" id="nslab"></span></div><div class="rt-ns" id="ns"></div></div>
+  <div class="panel"><div class="sec"><h2>Add a <span class="sig">deal</span></h2><span class="lab">it starts on the track at its stage</span></div>
+   <div class="rt-f"><label class="w"><span class="lab">company</span><input id="d-co" maxlength="50"></label>
+    <label><span class="lab">contact</span><input id="d-ct" maxlength="40"></label><label><span class="lab">value</span><input id="d-v" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label><span class="lab">source</span><select id="d-src"></select></label><label><span class="lab">owner</span><select id="d-own"></select></label>
+    <label><span class="lab">product</span><select id="d-pr"></select></label><label><span class="lab">stage</span><select id="d-st"></select></label>
+    <label><span class="lab">expected close</span><input id="d-cl" type="date"></label><label><span class="lab">next step date</span><input id="d-nd" type="date"></label>
+    <label class="w"><span class="lab">next step</span><input id="d-ns" maxlength="60" placeholder="e.g. send proposal"></label>
+    <button class="rt-go" id="d-go">Put it on the track</button></div></div>
+ </div>
+ <div class="rt-grid">
+  <div class="panel rt-fc"><div class="sec"><h2>What's <span class="sig">coming</span></h2><span class="lab">won and weighted, by close month</span></div><svg id="fc" viewBox="0 0 560 230" role="img" aria-label="won and weighted forecast by month"></svg></div>
+  <div class="panel"><div class="sec"><h2>Where deals <span class="sig">come from</span></h2><span class="lab" id="srclab">this year</span></div><div class="rt-src" id="src"></div>
+   <button id="print" style="margin-top:14px;min-height:40px;border-radius:12px;padding:0 16px;background:var(--plum);color:#fff;border-color:var(--plum)">Print this month's report</button></div>
+ </div>
+</div>
+<div class="rt-rep" id="rep"></div>
+<div class="rt-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="rt-st">
+  <span class="lab">Business name</span><input id="s-name" maxlength="60"><span class="lab">Your name</span><input id="s-by" maxlength="60"><span class="lab">Currency sign</span><input id="s-cur" maxlength="4">
+  <span class="lab">Stages in order, one per line:<br>name | chance % | open, won or lost</span><textarea id="s-st" spellcheck="false"></textarea>
+  <span class="lab">Sources (one per line)</span><textarea id="s-src"></textarea><span class="lab">Owners (one per line)</span><textarea id="s-own"></textarea><span class="lab">Products or services (one per line)</span><textarea id="s-pr"></textarea>
+ </div>
+ <p class="foot">The chance % is your own estimate: it turns the pipeline into a weighted forecast. A planner for your own sales, not financial advice.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only. The example companies and people are invented.</p>
+</div></div>
+<script>
+const KEY="planbymee-sales-pipeline-crm";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};const dt=s=>s?new Date(s+"T12:00"):null;
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const OC=["#60524b","#7a8b93","#a9b6bd","#b8b4b0","#8e9ba2","#c9b8a8"];
+let uid=1;const nid=()=>"d"+Date.now().toString(36)+(uid++);
+function demo(){const T=today(),Y=T.getFullYear();let seed=102;const rr=()=>{seed=(seed*9301+49297)%233280;return seed/233280};const pick=a=>a[Math.floor(rr()*a.length)];
+ const ST=[["lead",10,"open"],["qualified",25,"open"],["proposal sent",50,"open"],["negotiation",75,"open"],["won",100,"won"],["lost",0,"lost"]];
+ const SRC=["referral","website form","social media","event","cold email","repeat client"],OWN=["Ava","Leo","Mina"],PR=[["brand identity",4800],["website",7500],["photo shoot",1800],["monthly retainer",2400],["workshop",1200],["packaging design",3600]];
+ const CO=["Oakfield Bakery","Riverstone Dental","Hillcrest Yoga","Marlow Tea House","Northgate Florist","Bluebell Nursery","Copperleaf Cafe","Harbourview Hotel","Juniper Skincare","Kestrel Cycles","Lantern Bookshop","Meadowlark Farm","Nimbus Coworking","Orchard Cider Co","Pebble Pottery","Quill Stationery","Redwood Builders","Saltmarsh Surf School","Thistle Knitwear","Upland Coffee Roasters","Violet Bridal","Willow Physio","Yarrow Vet Clinic","Zephyr Kites","Amberly Jewellers","Birchwood Dentistry","Cloverfield Dairy","Driftwood Gallery","Foxglove Interiors","Greystone Law Office","Ivy Lane Bakery","Jasper Pet Supplies","Kingfisher Travel"];
+ const FN=["Sam","Priya","Tom","Elena","Marcus","Hana","Oliver","Grace","Diego","Nora","Felix","Lucia"],LN=["Hart","Moreno","Fields","Okafor","Lind","Becker","Shaw","Rossi","Grant","Kaur"];
+ const STEPS=["send proposal","follow-up call","book discovery call","send revised quote","meet at studio","send contract","share case studies"];
+ const start=new Date(Y,0,4,12),nd=(T-start)/864e5,D=[];const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+ for(let k=0;k<78;k++){const p=pick(PR),v=Math.round(p[1]*(.7+rr()*.7)/50)*50;let cr=add(start,Math.floor(nd*Math.pow(k/78,.9))+Math.floor(rr()*7));if(cr>T)cr=add(T,-Math.floor(rr()*5));const age=(T-cr)/864e5;
+  const w=(o)=>{let s=0,r=rr()*Object.values(o).reduce((a,b)=>a+b,0);for(const [k2,v2] of Object.entries(o)){s+=v2;if(r<=s)return k2}};
+  const st=age>60?w({won:48,lost:32,negotiation:10,"proposal sent":10}):age>25?w({won:22,lost:14,negotiation:24,"proposal sent":26,qualified:14}):w({lead:35,qualified:30,"proposal sent":25,negotiation:10});
+  let cl,ns="",ndt="";if(st=="won"||st=="lost"){cl=add(cr,Math.min(Math.floor(age),14+Math.floor(rr()*41)));if(st=="won"&&(T-cl)/864e5<15){ns="kick-off meeting";ndt=iso(add(cl,2+Math.floor(rr()*8)))}}else{cl=add(T,-6+Math.floor(rr()*81));ns=pick(STEPS);ndt=iso(add(T,-9+Math.floor(rr()*24)))}
+  D.push({id:nid(),co:k<CO.length?CO[k]:pick(CO),ct:pick(FN)+" "+pick(LN),src:pick(SRC),own:OWN[rr()<.45?0:rr()<.64?1:2],pr:p[0],v,st,cr:iso(cr),cl:iso(cl),ns,nd:ndt})}
+ return {name:"Brightline Studio",by:"Ava Brooks",cur:"$",stages:ST.map(s=>({n:s[0],p:s[1],t:s[2]})),sources:SRC,owners:OWN,products:PR.map(p=>p[0]),deals:D}}
+function blank(){return {name:"",by:"",cur:"$",stages:[{n:"lead",p:10,t:"open"},{n:"proposal sent",p:50,t:"open"},{n:"negotiation",p:75,t:"open"},{n:"won",p:100,t:"won"},{n:"lost",p:0,t:"lost"}],sources:["referral","website","social media"],owners:["me"],products:["service"],deals:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.deals)||!Array.isArray(S.stages))S=demo();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let OWNF="all",SEL=null;
+const m0=v=>(v<0?"-":"")+(S.cur||"")+" "+Math.abs(Math.round(v)).toLocaleString("en-US");
+const stg=n=>S.stages.find(s=>s.n==n)||{n,p:0,t:"open"};const typ=d=>stg(d.st).t;const ch=d=>(+stg(d.st).p||0)/100;const wv=d=>(+d.v||0)*ch(d);
+const vis=()=>S.deals.filter(d=>OWNF=="all"||d.own==OWNF);
+const openSt=()=>S.stages.filter(s=>s.t=="open");
+const ocol=o=>OC[Math.max(0,S.owners.indexOf(o))%OC.length];
+const ini=s=>String(s||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const P="M190 60 H570 A140 140 0 0 1 570 340 H190 A140 140 0 0 1 190 60 Z";
+let pathEl=null,PL=0,POS={};
+function at(f,lane){const L=PL*((f%1+1)%1),a=pathEl.getPointAtLength(L),b=pathEl.getPointAtLength((L+1)%PL);const dx=b.x-a.x,dy=b.y-a.y,n=Math.hypot(dx,dy)||1;return {x:a.x+lane*dy/n,y:a.y-lane*dx/n,nx:dy/n,ny:-dx/n}}
+function track(){const os=openSt(),Y=today().getFullYear(),ds=vis();
+ const won=ds.filter(d=>typ(d)=="won"&&dt(d.cl)&&dt(d.cl).getFullYear()==Y),lost=ds.filter(d=>typ(d)=="lost"&&dt(d.cl)&&dt(d.cl).getFullYear()==Y),op=ds.filter(d=>typ(d)=="open");
+ let h=`<path d="${P}" fill="none" stroke="#b8b4b0" stroke-width="66"/><path d="${P}" fill="none" stroke="#c9a98f" stroke-opacity=".35" stroke-width="62"/><path id="pth" d="${P}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6"/>`;
+ h+=`<path d="${P}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" transform="translate(0,0)" stroke-dasharray="2 0"/>`;
+ h+=`<path d="M190 93 H570 A107 107 0 0 1 570 307 H190 A107 107 0 0 1 190 93 Z" fill="#eef1f2" stroke="#fff" stroke-width="3"/>`;
+ $("trk").innerHTML=h;pathEl=$("pth");PL=pathEl.getTotalLength();
+ const n=Math.max(1,os.length),span=.92,seg=span/n;let g="";
+ // lane lines
+ for(const ln of [-11,11]){let pts=[];for(let i=0;i<=120;i++){const p=at(i/120,ln);pts.push(p.x.toFixed(1)+","+p.y.toFixed(1))}g+=`<polyline points="${pts.join(" ")}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-dasharray="6 7"/>`}
+ // stage boundaries + labels
+ os.forEach((s,i)=>{const f0=.02+i*seg,a=at(f0,-32),b=at(f0,32);g+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#fff" stroke-width="3"/>`;
+  const m=at(f0+seg/2,0),lx=m.x-m.nx*48,ly=m.y-m.ny*48+(m.ny<-.6?6:m.ny>.6?-2:0);const cnt=op.filter(d=>d.st==s.n).length;const an=m.nx<-.6?"start":m.nx>.6?"end":"middle";
+  g+=`<text x="${lx}" y="${ly-4}" text-anchor="${an}" font-family="Lato" font-weight="700" font-size="11" letter-spacing="1.4" fill="#8e9ba2">${esc(s.n.toUpperCase())}</text><text x="${lx}" y="${ly+11}" text-anchor="${an}" font-family="Lato" font-size="10.5" fill="#8f8a85">${s.p}% · ${cnt} deal${cnt==1?"":"s"}</text>`});
+ // start and finish
+ const st0=at(.02,-32),st1=at(.02,32);g+=`<text x="${st0.x-6}" y="${st0.y-10}" text-anchor="end" font-family="Lato" font-weight="700" font-size="10" letter-spacing="1.2" fill="#8f8a85">START</text>`;
+ const f0=at(.95,-32),f1=at(.95,32);let chk="";for(let k=0;k<8;k++){const p=at(.95,-28+k*8);chk+=`<rect x="${p.x-4}" y="${p.y-4}" width="8" height="8" fill="${k%2?"#60524b":"#fff"}" transform="rotate(0)"/>`}
+ g+=chk+`<text x="${f0.x+46}" y="${f0.y+34}" text-anchor="start" font-family="Lato" font-weight="700" font-size="10" letter-spacing="1.2" fill="#60524b">FINISH · WON</text>`;
+ // infield stats
+ const pv=op.reduce((a,d)=>a+(+d.v||0),0),wvv=op.reduce((a,d)=>a+wv(d),0),wr=won.length+lost.length?won.length/(won.length+lost.length):NaN,wv2=won.reduce((a,d)=>a+(+d.v||0),0);
+ g+=`<text x="380" y="160" text-anchor="middle" font-family="Lato" font-weight="700" font-size="10.5" letter-spacing="1.6" fill="#8e9ba2">ON THE TRACK</text><text x="380" y="193" text-anchor="middle" font-family="Playfair Display" font-size="34" fill="#60524b">${m0(pv)}</text>
+ <text x="380" y="212" text-anchor="middle" font-family="Lato" font-size="12" fill="#8f8a85">${op.length} open deals · weighted ${m0(wvv)}</text>
+ <text x="300" y="238" text-anchor="middle" font-family="Lato" font-weight="700" font-size="10" letter-spacing="1.4" fill="#8e9ba2">WIN RATE</text><text x="300" y="259" text-anchor="middle" font-family="Playfair Display" font-size="22" fill="#60524b">${isFinite(wr)?Math.round(wr*100)+"%":"·"}</text>
+ <text x="460" y="238" text-anchor="middle" font-family="Lato" font-weight="700" font-size="10" letter-spacing="1.4" fill="#8e9ba2">WON ${Y}</text><text x="460" y="259" text-anchor="middle" font-family="Playfair Display" font-size="22" fill="#60524b">${m0(wv2)}</text>`;
+ // runners
+ const lanes=[0,-17,17,-9,9];POS={};
+ os.forEach((s,i)=>{const list=op.filter(d=>d.st==s.n).sort((a,b)=>(a.cl||"").localeCompare(b.cl||""));const f0=.02+i*seg;
+  list.forEach((d,j)=>{const f=f0+seg*(j+.5)/Math.max(list.length,1),ln=lanes[j%lanes.length]*.9;POS[d.id]={f,ln}})});
+ const late=d=>d.nd&&dt(d.nd)<today();
+ op.forEach(d=>{const p=POS[d.id];if(!p)return;const pt=at(p.f,p.ln),r=8.5+Math.min(5.5,(+d.v||0)/1600);
+  g+=`<g class="rt-run${SEL==d.id?" sel":""}" data-id="${d.id}" transform="translate(${pt.x},${pt.y})"><circle class="b" r="${r}" fill="${ocol(d.own)}" stroke="#fff" stroke-width="2"/>${late(d)?`<circle r="3.5" cx="${r*.7}" cy="${-r*.7}" fill="#e3d9ce" stroke="#60524b" stroke-width="1"/>`:""}<text y="3.6" text-anchor="middle" font-family="Lato" font-weight="700" font-size="${r>12?9:8}" fill="#fff" pointer-events="none">${esc(ini(d.co))}</text></g>`});
+ $("trk").insertAdjacentHTML("beforeend",g);
+ $("trk").querySelectorAll(".rt-run").forEach(el=>{const d=S.deals.find(x=>x.id==el.dataset.id);el.onclick=()=>{SEL=d.id;render(false)};
+  el.onmouseenter=ev=>{const w=$("trk").parentElement.getBoundingClientRect();$("tip").innerHTML=`<b>${esc(d.co)}</b> · ${m0(d.v)}<br>${esc(d.st)} · ${esc(d.own)}${d.ns?" · "+esc(d.ns):""}`;$("tip").style.left=Math.max(6,Math.min(w.width-210,ev.clientX-w.left-80))+"px";$("tip").style.top=Math.max(4,ev.clientY-w.top-60)+"px";$("tip").style.opacity=1};el.onmouseleave=()=>$("tip").style.opacity=0})}
+function moveAnim(id,from){const el=$("trk").querySelector(`[data-id="${id}"]`),to=POS[id];if(!el||!to||!from)return;let t0=null;const df=((to.f-from.f)+1)%1;
+ const step=ts=>{if(t0==null)t0=ts;const k=Math.min(1,(ts-t0)/900),e=1-Math.pow(1-k,3),p=at(from.f+df*e,from.ln+(to.ln-from.ln)*e);el.setAttribute("transform",`translate(${p.x},${p.y})`);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function card(){const d=S.deals.find(x=>x.id==SEL);if(!d){const op=vis().filter(x=>typ(x)=="open");$("card").innerHTML=`<div class="lbl">the track</div><h3 style="margin-top:6px">Tap a runner</h3><p class="rt-empty">Each circle is an open deal, coloured by owner and sized by value. Tap one to see it, then move it forward stage by stage until it crosses the finish line. A small sand dot means its next step is overdue.</p><p class="rt-empty">${op.length} open deals right now.</p>`;return}
+ const s=stg(d.st),late=d.nd&&dt(d.nd)<today()&&s.t=="open",fd=x=>x?dt(x).getDate()+" "+MON[dt(x).getMonth()].slice(0,3):"·";
+ $("card").innerHTML=`<div class="lbl">${esc(d.st)} · ${s.p}% chance</div><h3 style="margin-top:6px">${esc(d.co)}</h3><div class="who">${esc(d.ct||"")}${d.ct?" · ":""}${esc(d.own)} · ${esc(d.src)}</div>
+ <div class="big">${m0(d.v)}</div><div class="who">weighted ${m0(wv(d))} · ${esc(d.pr||"")}</div>
+ <div class="rt-meta"><div><span class="lbl">${s.t=="open"?"expected close":"closed"}</span><b>${fd(d.cl)}</b></div><div><span class="lbl">created</span><b>${fd(d.cr)}</b></div></div>
+ <div class="rt-step${late?" late":""}">${d.ns?`<b>Next step:</b> ${esc(d.ns)} · ${fd(d.nd)}${late?" · overdue":""}`:"No next step yet."}</div>
+ <div class="rt-bt">${s.t=="open"?`<button id="c-back">◀ Back</button><button class="go" id="c-adv">Advance ▶</button><button id="c-won">Won</button><button id="c-lost">Lost</button>`:`<button id="c-reopen">Back on the track</button>`}<button class="x" id="c-del" aria-label="delete">Delete</button></div>`;
+ const os=openSt(),i=os.findIndex(x=>x.n==d.st);const mv=ns=>{const from=POS[d.id];d.st=ns;render(true);if(typ(d)=="open")moveAnim(d.id,from)};
+ if($("c-adv"))$("c-adv").onclick=()=>{if(i<os.length-1)mv(os[i+1].n);else win()};
+ const win=()=>{const w=S.stages.find(x=>x.t=="won");if(!w)return;d.st=w.n;d.cl=iso(today());render(true);toast("Across the finish line: won!")};
+ if($("c-back"))$("c-back").onclick=()=>{if(i>0)mv(os[i-1].n)};if($("c-won"))$("c-won").onclick=win;
+ if($("c-lost"))$("c-lost").onclick=()=>{const l=S.stages.find(x=>x.t=="lost");if(!l)return;d.st=l.n;d.cl=iso(today());d.ns="";render(true);toast("Deal marked lost")};
+ if($("c-reopen"))$("c-reopen").onclick=()=>{d.st=os[os.length-1]?os[os.length-1].n:d.st;render(true)};
+ $("c-del").onclick=()=>{if(confirm("Delete this deal?")){S.deals=S.deals.filter(x=>x.id!=d.id);SEL=null;render(true)}}}
+function owners(){$("own").innerHTML=[`<button data-o="all" class="${OWNF=="all"?"on":""}">everyone</button>`,...S.owners.map(o=>`<button data-o="${esc(o)}" class="${OWNF==o?"on":""}"><i style="background:${ocol(o)}"></i>${esc(o)}</button>`)].join("");
+ $("own").querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{OWNF=b.dataset.o;SEL=null;render(false)})}
+function nexts(){const T=today(),l=vis().filter(d=>typ(d)=="open"&&d.ns).sort((a,b)=>(a.nd||"9").localeCompare(b.nd||"9")).slice(0,9);const late=l.filter(d=>d.nd&&dt(d.nd)<T).length;
+ $("nslab").textContent=late?late+" overdue":"all on time";
+ $("ns").innerHTML=l.length?l.map(d=>{const x=dt(d.nd),lt=x&&x<T;return `<div class="${lt?"late":""}" data-id="${d.id}"><span class="d">${x?x.getDate()+" "+MON[x.getMonth()].slice(0,3):"·"}</span><span>${esc(d.ns)}<small>${esc(d.co)} · ${esc(d.own)}</small></span><span class="v">${m0(d.v)}</span></div>`}).join(""):'<p class="foot">No next steps yet.</p>';
+ $("ns").querySelectorAll("[data-id]").forEach(r=>r.onclick=()=>{SEL=r.dataset.id;render(false);window.scrollTo({top:0,behavior:"smooth"})})}
+function forecast(){const T=today(),ms=[];for(let k=-5;k<=6;k++){const a=new Date(T.getFullYear(),T.getMonth()+k,1);ms.push(a)}
+ const ds=vis(),val=ms.map(a=>{const b=new Date(a.getFullYear(),a.getMonth()+1,1);let w=0,o=0;ds.forEach(d=>{const c=dt(d.cl);if(!c||c<a||c>=b)return;if(typ(d)=="won")w+=+d.v||0;else if(typ(d)=="open")o+=wv(d)});return [w,o]});
+ const mx=Math.max(1,...val.map(v=>v[0]+v[1])),x0=34,bw=(556-x0)/12,H=170,y0=196;let h="";
+ for(let i=0;i<=4;i++){const y=y0-H*i/4;h+=`<line x1="${x0}" x2="556" y1="${y}" y2="${y}" stroke="#f0ece8"/><text x="${x0-6}" y="${y+4}" text-anchor="end" font-family="Lato" font-size="9.5" fill="#8f8a85">${Math.round(mx*i/4/1000)}k</text>`}
+ val.forEach((v,i)=>{const x=x0+i*bw+bw*.2,w=bw*.6,hw=H*v[0]/mx,ho=H*v[1]/mx,now=i==5;h+=`${now?`<rect x="${x0+i*bw+2}" y="14" width="${bw-4}" height="${H+12}" rx="8" fill="#dde4e8" opacity=".7"/>`:""}<rect x="${x}" y="${y0-hw}" width="${w}" height="${hw}" rx="3" fill="#7a8b93"/><rect x="${x}" y="${y0-hw-ho}" width="${w}" height="${ho}" rx="3" fill="#e3d9ce"/><text x="${x+w/2}" y="${y0+16}" text-anchor="middle" font-family="Lato" font-size="10" font-weight="${now?700:400}" fill="${now?"#60524b":"#8f8a85"}">${MON[ms[i].getMonth()].slice(0,3)}</text>`});
+ h+=`<g font-family="Lato" font-size="11" fill="#8f8a85"><rect x="${x0}" y="216" width="10" height="10" rx="2" fill="#7a8b93"/><text x="${x0+15}" y="225">won</text><rect x="${x0+60}" y="216" width="10" height="10" rx="2" fill="#e3d9ce"/><text x="${x0+75}" y="225">weighted open</text></g>`;
+ $("fc").innerHTML=h}
+function sources(){const Y=today().getFullYear(),acc={};vis().forEach(d=>{const c=dt(d.cl);if(!c||c.getFullYear()!=Y)return;const a=acc[d.src]||(acc[d.src]={n:0,w:0,v:0,l:0});a.n++;if(typ(d)=="won"){a.w++;a.v+=+d.v||0}if(typ(d)=="lost")a.l++});
+ const arr=Object.entries(acc).sort((a,b)=>b[1].v-a[1].v);$("srclab").textContent=Y;
+ $("src").innerHTML=`<div class="h"><span>source</span><span>deals</span><span>won</span><span>rate</span></div>`+(arr.length?arr.map(([k,a])=>`<div><span>${esc(k)}</span><span>${a.n}</span><span style="font:400 15px 'Playfair Display',serif">${m0(a.v)}</span><span>${a.w+a.l?Math.round(a.w/(a.w+a.l)*100)+"%":"·"}</span></div>`).join(""):'<p class="foot">No closed or dated deals yet.</p>')}
+function report(){const T=today(),a=new Date(T.getFullYear(),T.getMonth(),1),b=new Date(T.getFullYear(),T.getMonth()+1,1);const ds=vis().filter(d=>{const c=dt(d.cl);return c&&c>=a&&c<b}).sort((x,y)=>x.cl.localeCompare(y.cl));
+ const fd=x=>x?dt(x).getDate()+" "+MON[dt(x).getMonth()].slice(0,3):"";const sum=f=>ds.reduce((s,d)=>s+f(d),0);
+ $("rep").innerHTML=`<h2>Pipeline report <span>${MON[T.getMonth()]} ${T.getFullYear()}</span></h2><p>Business: <b>${esc(S.name)}</b> · Owner: ${OWNF=="all"?"everyone":esc(OWNF)}${S.by?" · Prepared by: "+esc(S.by):""}</p>
+ <table><tr><th>COMPANY</th><th>STAGE</th><th>PRODUCT</th><th class="n">VALUE</th><th class="n">CHANCE</th><th class="n">WEIGHTED</th><th class="n">CLOSE</th><th>NEXT STEP</th></tr>${ds.map(d=>`<tr class="${typ(d)=="won"?"won":""}"><td>${esc(d.co)}</td><td>${esc(d.st)}</td><td>${esc(d.pr||"")}</td><td class="n">${m0(d.v)}</td><td class="n">${stg(d.st).p}%</td><td class="n">${m0(wv(d))}</td><td class="n">${fd(d.cl)}</td><td>${esc(d.ns||"")}${d.nd?" · "+fd(d.nd):""}</td></tr>`).join("")}</table>
+ <div class="tt"><div><span>deals closing this month</span><span>${ds.length}</span></div><div><span>value</span><span>${m0(sum(d=>+d.v||0))}</span></div><div><span>won</span><span>${m0(sum(d=>typ(d)=="won"?+d.v||0:0))}</span></div><div><span>lost</span><span>${m0(sum(d=>typ(d)=="lost"?+d.v||0:0))}</span></div><div class="g"><span>Weighted forecast</span><span>${m0(sum(wv))}</span></div></div>
+ <p class="ft">Weighted = value × the chance of the stage. A planner for your own sales, not financial advice.</p>`}
+function selects(){const o=(arr,cur)=>arr.map(x=>`<option${x==cur?" selected":""}>${esc(x)}</option>`).join("");const k=id=>$(id).value;
+ $("d-src").innerHTML=o(S.sources,k("d-src"));$("d-own").innerHTML=o(S.owners,k("d-own"));$("d-pr").innerHTML=o(S.products,k("d-pr"));$("d-st").innerHTML=o(openSt().map(s=>s.n),k("d-st"))}
+function render(sv=true){if(sv)save();$("biz").textContent=(S.name?S.name+" · ":"")+"every open deal is a runner: move it stage by stage to the finish";owners();track();card();nexts();forecast();sources();report();selects()}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1800)}
+$("d-go").onclick=()=>{const co=$("d-co").value.trim();if(!co){toast("Which company?");return}const v=+$("d-v").value;if(!(v>=0)||$("d-v").value===""){toast("Type the deal value");return}
+ const d={id:nid(),co,ct:$("d-ct").value.trim(),src:$("d-src").value,own:$("d-own").value,pr:$("d-pr").value,v,st:$("d-st").value,cr:iso(today()),cl:$("d-cl").value||iso(new Date(today().getTime()+30*864e5)),ns:$("d-ns").value.trim(),nd:$("d-nd").value};
+ S.deals.push(d);["d-co","d-ct","d-v","d-ns","d-nd","d-cl"].forEach(x=>$(x).value="");SEL=d.id;if(OWNF!="all"&&OWNF!=d.own)OWNF="all";render(true);toast("New runner on the track")};
+$("print").onclick=()=>{report();window.print()};
+const lines=v=>v.split("\n").map(x=>x.trim()).filter(Boolean);
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-by").value=S.by||"";$("s-cur").value=S.cur||"";$("s-st").value=S.stages.map(s=>s.n+" | "+s.p+" | "+s.t).join("\n");$("s-src").value=S.sources.join("\n");$("s-own").value=S.owners.join("\n");$("s-pr").value=S.products.join("\n");$("sh").classList.add("on")};
+function close(){S.name=$("s-name").value.trim();S.by=$("s-by").value.trim();S.cur=$("s-cur").value.trim()||"$";
+ const st=lines($("s-st").value).map(l=>{const p=l.split("|").map(x=>x.trim());let t=(p[2]||"open").toLowerCase();if(!["open","won","lost"].includes(t))t="open";return {n:p[0],p:Math.max(0,Math.min(100,+String(p[1]||"0").replace(/[^0-9.]/g,"")||0)),t}}).filter(s=>s.n);
+ if(st.length)S.stages=st;S.sources=lines($("s-src").value);if(!S.sources.length)S.sources=["referral"];S.owners=lines($("s-own").value);if(!S.owners.length)S.owners=["me"];S.products=lines($("s-pr").value);if(!S.products.length)S.products=["service"];
+ if(OWNF!="all"&&!S.owners.includes(OWNF))OWNF="all";$("sh").classList.remove("on");render(true)}
+$("s-x").onclick=close;$("sh").onclick=e=>{if(e.target.id=="sh")close()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.deals)||!Array.isArray(o.stages))throw 0;S=Object.assign(blank(),o);SEL=null;$("sh").classList.remove("on");render(true)}catch(e){alert("That doesn't look like pipeline data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own deals?")){S=blank();SEL=null;OWNF="all";$("sh").classList.remove("on");render(true)}};
+$("demo").onclick=()=>{S=demo();SEL=null;OWNF="all";$("sh").classList.remove("on");render(true)};
+render(true);
+</script>
+</body></html>

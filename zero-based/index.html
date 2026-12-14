@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zero-Based Budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.meters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px}
+.meter{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:16px 18px}
+.meter .k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.meter b{display:block;font:400 34px/1.15 "Playfair Display",serif;margin:4px 0 2px}
+.meter small{font-size:12px;color:var(--mute)}
+.meter.zero{background:var(--mist);border-color:var(--mist2)}
+.meter .ok{color:var(--deep);font-weight:700}
+.track{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:8px}.track i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.track i.over{background:var(--late)}
+.neg{color:var(--late)!important}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:16px 18px;margin-bottom:16px}
+.inc .ir,.asg .ar{display:grid;gap:6px;align-items:center;border-bottom:1px solid #f0ece8;min-height:38px;font-size:13.5px}
+.inc .ir{grid-template-columns:minmax(0,1fr) 110px 110px 90px 24px}
+.asg .ar{grid-template-columns:minmax(0,1.3fr) 110px 100px 100px 90px 64px 24px}
+.ir.hd,.ar.hd{font:700 10px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);min-height:28px}
+.gh{font:700 10px Aileron;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:14px 0 2px;display:flex;justify-content:space-between}
+input.c,select.c{border:0;background:transparent;min-height:34px;width:100%;padding:2px 4px}
+input.c:focus,select.c:focus{outline:none;background:var(--mist);border-radius:6px}
+.r{text-align:right}.m{color:var(--mute)}
+.x{border:0;min-height:24px;padding:0;color:var(--line);font-size:15px}.x:hover{color:var(--late)}
+.addc{border:1px dashed var(--line);min-height:30px;font-size:12px;color:var(--mute);border-radius:9px;margin-top:10px}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 70px 70px 74px;gap:8px;align-items:center;border-bottom:1px solid #f0ece8;min-height:38px;font-size:13.5px}
+.tr .pb{grid-column:1/-1;margin:-8px 0 8px}.tr .pb .track{margin-top:0;height:5px}
+.logf{display:grid;grid-template-columns:118px minmax(0,1fr) minmax(0,1fr) 70px 80px auto;gap:8px;align-items:end;margin-bottom:10px}
+.logf input,.logf select{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;min-height:38px;padding:4px}
+.line{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1fr) 34px 70px 24px;gap:8px;align-items:center;border-bottom:1px solid #f0ece8;min-height:34px;font-size:13px}
+.line .d,.line .c2{color:var(--mute)}.line .c2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.line .p{font-size:11px;color:var(--mute);text-align:center}
+.loglist{max-height:460px;overflow:auto}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}
+.pane h2{font-size:28px;margin-bottom:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.grid3 input,.grid3 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.foot{font-size:12px;color:var(--mute);margin-top:14px}
+footer{text-align:center;padding:0 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:1000px){.meters{grid-template-columns:1fr 1fr}.meters .meter:last-child{grid-column:span 2}.cols{grid-template-columns:1fr}}
+@media(max-width:600px){.logo{font-size:36px}.grid3{grid-template-columns:1fr}.meter b{font-size:26px}
+ .inc .ir{grid-template-columns:minmax(0,1fr) 76px 76px 22px}.inc .ir .tot{display:none}
+ .asg .ar{grid-template-columns:minmax(0,1fr) 70px 70px 22px}.asg .ar .grp,.asg .ar .tot,.asg .ar .sh{display:none}
+ .logf{grid-template-columns:1fr 1fr}.logf button{grid-column:span 2}
+ .line{grid-template-columns:44px minmax(0,1fr) 30px 62px 22px;gap:6px}.line .c2{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/zero-based/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Zero-based <span class="sig">budget</span></h1><div class="seg" role="tablist"><button id="m-a" role="tab">Assign</button><button id="m-t" role="tab">Track</button></div></div>
+ <section class="meters" id="meters"></section>
+ <div id="viewA">
+  <section class="panel inc"><div class="sec"><h2>Your <span class="sig">income</span></h2><span>what arrives in each paycheck</span></div><div id="income"></div><button class="addc" id="addinc">+ income</button></section>
+  <section class="panel asg"><div class="sec"><h2>Every euro <span class="sig">a job</span></h2><span>assign each paycheck until both show zero</span></div><div id="assign"></div>
+   <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="addc" data-add="bills">+ bill</button><button class="addc" data-add="expenses">+ expense</button><button class="addc" data-add="savings">+ savings</button><button class="addc" data-add="debt">+ debt</button></div></section>
+ </div>
+ <div id="viewT" hidden>
+  <section class="cols">
+   <div class="panel"><div class="sec"><h2>Plan and <span class="sig">actual</span></h2><span>copper = over plan</span></div><div id="track"></div></div>
+   <div class="panel"><div class="sec"><h2>Every <span class="sig">money move</span></h2><span>choose the paycheck it came from</span></div>
+    <form class="logf" id="logf" autocomplete="off">
+     <label><span class="lab">date</span><input type="date" id="f-date" required></label>
+     <label><span class="lab">what</span><input id="f-what" maxlength="40" placeholder="Supermarket"></label>
+     <label><span class="lab">category</span><select id="f-cat" required></select></label>
+     <label><span class="lab">paycheck</span><select id="f-pay"><option>1</option><option>2</option></select></label>
+     <label><span class="lab">amount</span><input id="f-amt" inputmode="decimal" placeholder="0" required></label>
+     <button class="solid" type="submit">Add</button>
+    </form>
+    <div class="loglist" id="loglist"></div>
+   </div>
+  </section>
+ </div>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2>Your <span class="sig">settings</span></h2>
+ <div class="grid3">
+  <label><span class="lab">Your name</span><input id="s-who" maxlength="20" autocomplete="off"></label>
+  <label><span class="lab">Month</span><input type="month" id="s-month"></label>
+  <label><span class="lab">Currency</span><select id="s-cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+ </div>
+ <div class="acts"><button id="newmonth">New month</button></div>
+ <div class="acts"><button class="solid" id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button id="s-x">Close</button></div>
+ <p class="foot">New month keeps your income and your plan and clears the log. Saved on this device only. To move it to another phone or computer: Copy my data, then Load data on the other device. A tool for organising, not financial advice.</p>
+</div></div>
+
+<script>
+const KEY="planbymee-zero-based";
+const GROUPS=["bills","expenses","savings","debt"];
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const $=id=>document.getElementById(id);
+let uid=1;const nid=p=>p+Date.now().toString(36)+(uid++);
+const num=v=>{if(v==null||v==="")return null;const n=parseFloat(String(v).replace(/[^0-9,.\-]/g,"").replace(",","."));return isNaN(n)?null:n};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>{const n=Math.round(v||0);return (n<0?"-":"")+(S.cur||"€")+" "+Math.abs(n).toLocaleString("en-GB")};
+const k0=v=>v==null||v===""?"":Math.round(v).toLocaleString("en-GB");
+const pad=n=>String(n).padStart(2,"0");
+const PLAN=[["Rent","bills",1100,0],["Electricity","bills",70,0],["Internet","bills",35,0],["Phone","bills",0,20],["Car loan","bills",0,220],["Insurance","bills",0,70],
+ ["Groceries","expenses",150,250],["Dining out","expenses",0,160],["Transport","expenses",30,80],["Household","expenses",0,60],["Personal care","expenses",15,30],["Fun","expenses",0,140],["Gifts","expenses",0,40],
+ ["Emergency fund","savings",50,190],["Holiday","savings",0,220],["Credit card extra","debt",0,270]];
+function demo(){const d=new Date(),ym=d.getFullYear()+"-"+pad(d.getMonth()+1),td=d.getDate();let seed=18;const r=(a,b)=>{seed=(seed*9301+49297)%233280;return a+(seed/233280)*(b-a)};
+  const cats=PLAN.map(p=>({id:nid("c"),name:p[0],group:p[1],p1:p[2]||null,p2:p[3]||null}));const log=[];
+  cats.forEach(c=>[[1,c.p1],[2,c.p2]].forEach(([p,amt])=>{if(!amt)return;const d0=p==1?1:15,d1=p==1?14:28;
+    const add=(day,w,a)=>{day=Math.min(day,Math.max(td,21));log.push({id:nid("l"),date:ym+"-"+pad(day),what:w,cat:c.name,pay:p,amt:Math.round(a)})};
+    if(c.group=="bills")add(d0+Math.floor(r(0,6)),c.name,c.name=="Electricity"?64:amt);
+    else if(c.group!="expenses")add(d0+1,c.group=="savings"?"Transfer":"Extra payment",amt);
+    else{const n=Math.max(1,Math.min(4,Math.floor(amt/45)));for(let k=0;k<n;k++)add(Math.floor(r(d0,d1)),c.name=="Dining out"?["Pizza","Brunch","Sushi"][k%3]:["Shop","Market","Card"][k%3],amt/n*r(.6,1.12))}}));
+  log.sort((a,b)=>a.date<b.date?-1:1);
+  return {v:1,who:"Sofia",cur:"€",ym,inc:[{id:nid("i"),name:"Salary",p1:1450,p2:1450},{id:nid("i"),name:"Side hustle",p1:null,p2:300}],cats,log,mode:"a",sample:true}}
+function blank(){const d=new Date();return {v:1,who:"",cur:"€",ym:d.getFullYear()+"-"+pad(d.getMonth()+1),inc:[{id:nid("i"),name:"Salary",p1:null,p2:null}],cats:[],log:[],mode:"a"}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.cats)S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const sum=(a,k)=>a.reduce((x,y)=>x+(+y[k]||0),0);
+const inMonth=l=>l.date&&l.date.slice(0,7)==S.ym;
+const act=(n,p)=>S.log.filter(l=>inMonth(l)&&l.cat==n&&(p==null||+l.pay==p)).reduce((a,l)=>a+(+l.amt||0),0);
+function meters(){const i1=sum(S.inc,"p1"),i2=sum(S.inc,"p2"),a1=sum(S.cats,"p1"),a2=sum(S.cats,"p2");
+  const one=(lab,i,a)=>{const l=i-a,pct=i?Math.min(100,Math.round(a/i*100)):0;return `<div class="meter${l==0&&i>0?" zero":""}"><span class="k">${lab} · left to assign</span><b class="num${l<0?" neg":""}">${money(l)}</b><small>${l==0&&i>0?`<span class="ok">✓ every euro has a job</span>`:l<0?"you assigned more than you earn":`${k0(a)} of ${k0(i)} assigned`}</small><div class="track"><i class="${a>i?"over":""}" style="width:${pct}%"></i></div></div>`};
+  const spent=S.log.filter(inMonth).reduce((x,l)=>x+(+l.amt||0),0);
+  $("meters").innerHTML=one("paycheck 1",i1,a1)+one("paycheck 2",i2,a2)+`<div class="meter"><span class="k">${esc(S.who?S.who+" · ":"")}${MON[+S.ym.slice(5)-1]} ${S.ym.slice(0,4)}</span><b class="num">${money(i1+i2-spent)}</b><small>not spent yet · ${k0(spent)} spent of ${k0(i1+i2)}</small><div class="track"><i style="width:${i1+i2?Math.min(100,Math.round(spent/(i1+i2)*100)):0}%"></i></div></div>`}
+function incomeUI(){$("income").innerHTML=`<div class="ir hd"><span>source</span><span class="r">paycheck 1</span><span class="r">paycheck 2</span><span class="r tot">month</span><span></span></div>`+
+  S.inc.map((x,i)=>`<div class="ir" data-i="${i}"><input class="c" data-k="name" value="${esc(x.name)}" placeholder="source" aria-label="income source"><input class="c r num" data-k="p1" inputmode="decimal" value="${x.p1??""}" placeholder="0" aria-label="paycheck 1"><input class="c r num" data-k="p2" inputmode="decimal" value="${x.p2??""}" placeholder="0" aria-label="paycheck 2"><span class="r num m tot">${k0((+x.p1||0)+(+x.p2||0))}</span><button class="x" data-rm="${i}" aria-label="remove">×</button></div>`).join("")}
+function assignUI(){const inc=sum(S.inc,"p1")+sum(S.inc,"p2");let h=`<div class="ar hd"><span>category</span><span class="grp">group</span><span class="r">paycheck 1</span><span class="r">paycheck 2</span><span class="r tot">month</span><span class="r sh">share</span><span></span></div>`;
+  GROUPS.forEach(g=>{const cs=S.cats.map((c,i)=>[c,i]).filter(([c])=>c.group==g);if(!cs.length)return;
+    h+=`<div class="gh"><span>${g}</span><span class="num">${k0(cs.reduce((a,[c])=>a+(+c.p1||0),0))} · ${k0(cs.reduce((a,[c])=>a+(+c.p2||0),0))}</span></div>`;
+    cs.forEach(([c,i])=>{const t=(+c.p1||0)+(+c.p2||0);h+=`<div class="ar" data-i="${i}"><input class="c" data-k="name" value="${esc(c.name)}" placeholder="name" aria-label="category"><select class="c grp" data-k="group" aria-label="group">${GROUPS.map(x=>`<option${x==c.group?" selected":""}>${x}</option>`).join("")}</select><input class="c r num" data-k="p1" inputmode="decimal" value="${c.p1??""}" placeholder="0" aria-label="${esc(c.name)} paycheck 1"><input class="c r num" data-k="p2" inputmode="decimal" value="${c.p2??""}" placeholder="0" aria-label="${esc(c.name)} paycheck 2"><span class="r num tot">${k0(t)}</span><span class="r m sh">${inc?Math.round(t/inc*100)+"%":""}</span><button class="x" data-rm="${i}" aria-label="remove">×</button></div>`})});
+  $("assign").innerHTML=h}
+function trackUI(){let h="";GROUPS.forEach(g=>{const cs=S.cats.filter(c=>c.group==g&&c.name);if(!cs.length)return;
+    h+=`<div class="gh"><span>${g}</span><span class="num">${k0(cs.reduce((a,c)=>a+act(c.name),0))} / ${k0(cs.reduce((a,c)=>a+(+c.p1||0)+(+c.p2||0),0))}</span></div>`;
+    cs.forEach(c=>{const p=(+c.p1||0)+(+c.p2||0),a=act(c.name),l=p-a,pct=p?Math.min(100,Math.round(a/p*100)):(a?100:0);
+      h+=`<div class="tr"><span>${esc(c.name)}</span><span class="r num m">${k0(p)}</span><span class="r num">${a?k0(a):"–"}</span><span class="r num${l<0?" neg":""}">${l?(l>0?"+":"")+k0(l):"–"}</span><div class="pb"><div class="track"><i class="${a>p?"over":""}" style="width:${pct}%"></i></div></div></div>`})});
+  $("track").innerHTML=h||`<p class="lab">Assign your categories first.</p>`;
+  const cur=$("f-cat").value;$("f-cat").innerHTML=`<option value="">choose…</option>`+GROUPS.map(g=>{const cs=S.cats.filter(c=>c.group==g&&c.name);return cs.length?`<optgroup label="${g}">${cs.map(c=>`<option>${esc(c.name)}</option>`).join("")}</optgroup>`:""}).join("");if(cur)$("f-cat").value=cur;
+  const L=S.log.map((l,i)=>[l,i]).filter(([l])=>inMonth(l)).sort((a,b)=>a[0].date<b[0].date?1:-1);
+  $("loglist").innerHTML=L.length?L.map(([l,i])=>`<div class="line"><span class="d num">${+l.date.slice(8)} ${MON[+l.date.slice(5,7)-1]}</span><span>${esc(l.what||"–")}</span><span class="c2">${esc(l.cat)}</span><span class="p">p${l.pay}</span><span class="num" style="text-align:right">${k0(l.amt)}</span><button class="x" data-rml="${i}" aria-label="remove line">×</button></div>`).join(""):`<p class="lab">Nothing logged this month yet.</p>`}
+function render(){save();$("m-a").classList.toggle("on",S.mode!="t");$("m-t").classList.toggle("on",S.mode=="t");$("viewA").hidden=S.mode=="t";$("viewT").hidden=S.mode!="t";
+  meters();if(S.mode=="t")trackUI();else{incomeUI();assignUI()}}
+$("m-a").onclick=()=>{S.mode="a";render()};$("m-t").onclick=()=>{S.mode="t";render()};
+$("income").addEventListener("change",e=>{const t=e.target,r=t.closest("[data-i]");if(!r)return;const x=S.inc[+r.dataset.i];x[t.dataset.k]=t.dataset.k=="name"?t.value.trim():num(t.value);S.sample=false;render()});
+$("income").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;S.inc.splice(+b.dataset.rm,1);render()});
+$("addinc").onclick=()=>{S.inc.push({id:nid("i"),name:"",p1:null,p2:null});render();const r=[...$("income").querySelectorAll("[data-i]")].pop();r&&r.querySelector("input").focus()};
+$("assign").addEventListener("change",e=>{const t=e.target,r=t.closest("[data-i]");if(!r)return;const c=S.cats[+r.dataset.i],k=t.dataset.k;
+  if(k=="name"){const v=t.value.trim();if(v&&S.cats.some(x=>x!==c&&x.name.toLowerCase()==v.toLowerCase())){alert("You already have a category with that name.");t.value=c.name;return}S.log.forEach(l=>{if(c.name&&l.cat==c.name)l.cat=v});c.name=v}
+  else if(k=="group")c.group=t.value;else c[k]=num(t.value);S.sample=false;render()});
+$("assign").addEventListener("click",e=>{const b=e.target.closest("[data-rm]");if(!b)return;const c=S.cats[+b.dataset.rm];if(c.name&&!confirm(`Remove ${c.name}?`))return;S.cats.splice(+b.dataset.rm,1);render()});
+document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{S.cats.push({id:nid("c"),name:"",group:b.dataset.add,p1:null,p2:null});render();const rs=[...$("assign").querySelectorAll(".ar[data-i]")];const r=rs.find(x=>!S.cats[+x.dataset.i].name);r&&r.querySelector("input").focus()});
+$("logf").addEventListener("submit",e=>{e.preventDefault();const a=num($("f-amt").value);if(!$("f-date").value||!$("f-cat").value||a==null)return;
+  S.log.push({id:nid("l"),date:$("f-date").value,what:$("f-what").value.trim(),cat:$("f-cat").value,pay:+$("f-pay").value,amt:Math.abs(a)});S.ym=$("f-date").value.slice(0,7);
+  $("f-what").value="";$("f-amt").value="";S.sample=false;render();$("f-what").focus()});
+$("loglist").addEventListener("click",e=>{const x=e.target.closest("[data-rml]");if(!x)return;S.log.splice(+x.dataset.rml,1);render()});
+const close=()=>$("sh").classList.remove("on");
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-month").value=S.ym;$("s-cur").value=S.cur;$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape")close()});
+$("s-who").oninput=e=>{S.who=e.target.value.trim();render()};$("s-cur").onchange=e=>{S.cur=e.target.value;render()};$("s-month").onchange=e=>{if(e.target.value)S.ym=e.target.value;render()};
+$("newmonth").onclick=()=>{if(!confirm("Start a new month? Income and plan stay, the log is cleared."))return;let y=+S.ym.slice(0,4),m=+S.ym.slice(5)+1;if(m>12){m=1;y++}S.ym=y+"-"+pad(m);S.log=[];S.sample=false;close();render()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1800)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!o.cats||!o.inc||!o.log)throw 0;S=o;close();render()}catch(e){alert("That doesn't look like Zero-Based Budget data. Copy it again and paste the whole text.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own budget?")){S=blank();close();render()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close();render()}};
+$("f-date").value=new Date().toISOString().slice(0,10);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ultimate Bookkeeping · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.sk-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:start}
+.sk-city{background:linear-gradient(180deg,#dde4e8 0%,#eef2f4 55%,#f7f5f4 100%);border:1px solid var(--soft);border-radius:26px;padding:16px 16px 10px;position:relative;overflow:hidden}
+.sk-city svg{width:100%;height:auto;display:block;overflow:visible}
+.sk-tw{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;animation:sk-up 1s cubic-bezier(.3,1.25,.5,1) backwards}
+.sk-tw:hover .sk-body{filter:brightness(1.04)}
+@keyframes sk-up{from{transform:scaleY(0)}}
+.sk-cloud{animation:sk-drift 40s linear infinite}@keyframes sk-drift{from{transform:translateX(-140px)}to{transform:translateX(1000px)}}
+.sk-win{animation:sk-on .4s ease backwards}@keyframes sk-on{from{opacity:0}}
+.sk-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:6px 4px 0}.sk-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.sk-side{display:grid;gap:12px;align-content:start}
+.sk-kpi{background:var(--plum);color:#fff;border-radius:26px;padding:18px 20px}
+.sk-kpi .k{color:#e6e0d9}.sk-kpi h3{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da;margin:0 0 6px}
+.sk-kpi .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.sk-kpi b{display:block;font:400 clamp(24px,3vw,32px)/1.1 "Playfair Display",serif;margin-top:2px}
+.sk-kpi small{display:block;font-size:12px;color:#c9d4da}
+.sk-use{height:8px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:6px}.sk-use i{display:block;height:100%;background:#c9d4da;border-radius:99px;transition:width .8s}
+.sk-add{background:#fff;border:1px solid var(--soft);border-radius:26px;padding:16px 18px}
+.sk-amt{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--plum);padding:2px 0 4px;margin:4px 0 10px}
+.sk-amt span{font:400 24px "Playfair Display",serif;color:var(--mute)}.sk-amt input{flex:1;border:0;background:transparent;font:400 36px/1 "Playfair Display",serif;color:var(--plum);width:100%;min-height:46px}.sk-amt input:focus{outline:none}
+.sk-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-bottom:12px}.sk-g .w{grid-column:1/-1}
+.sk-g input,.sk-g select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.sk-go{width:100%;min-height:50px;border-radius:16px;background:var(--plum);color:#fff;font-size:16px}
+.sk-ty{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);margin-left:6px}.sk-ty.in{background:#e6e0d9}.sk-ty.out{background:#e3d9ce}
+.sk-mid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.sk-fl{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 92px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.sk-fl .nm{font:400 16px "Playfair Display",serif;line-height:1.1}.sk-fl .nm small{display:block;font:700 10px Aileron;letter-spacing:.14em;color:var(--blue);text-transform:uppercase}
+.sk-bar{position:relative;height:22px;border-radius:6px;background:repeating-linear-gradient(90deg,#f7f5f4 0 12px,#fff 12px 14px);border:1px solid var(--soft);overflow:hidden}
+.sk-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transition:width .9s cubic-bezier(.3,1.2,.5,1)}.sk-bar i.in{background:#c9d4da}.sk-bar i.out{background:#e3d9ce}.sk-bar i.over{background:#a9b6bd}
+.sk-bar em{position:absolute;right:6px;top:2px;font:normal 11px Aileron;color:var(--mute)}
+.sk-fl .v{text-align:right;font:400 15px "Playfair Display",serif}.sk-fl .v small{display:block;font:400 11px Aileron;color:var(--mute)}
+.sk-top5 div{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;padding:7px 0;border-bottom:1px dashed #e6e0d9;font-size:13.5px}.sk-top5 b{font:400 16px "Playfair Display",serif}.sk-top5 span:first-child{color:var(--blue);font-weight:700}
+.sk-ln{display:grid;grid-template-columns:52px minmax(0,1fr) auto 24px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.sk-ln small{display:block;font-size:11.5px;color:var(--mute)}.sk-ln .a{font:400 16px "Playfair Display",serif;white-space:nowrap}.sk-ln .a.o{color:var(--mute)}
+.sk-x{border:0;background:transparent;color:var(--mute);min-height:24px;width:24px;padding:0;font-size:16px}
+.sk-list{max-height:420px;overflow:auto}
+.sk-grid{overflow:auto}.sk-grid table{border-collapse:separate;border-spacing:3px;width:100%;min-width:760px;font-size:12px}
+.sk-grid th{font:700 10px Aileron;letter-spacing:.12em;color:var(--mute);text-transform:uppercase;padding:4px;text-align:right}.sk-grid th:first-child{text-align:left}
+.sk-grid td{padding:6px 5px;border-radius:6px;text-align:right;font-variant-numeric:tabular-nums}.sk-grid td:first-child{text-align:left;font:400 14px "Playfair Display",serif;background:transparent!important;white-space:nowrap}
+.sk-grid tr.t td{font-weight:700;background:var(--mist)!important}.sk-grid td.cm{outline:2px solid var(--deep)}
+.sk-pr{display:grid;grid-template-columns:minmax(0,1fr) 80px 90px 28px;gap:8px;margin-bottom:6px;align-items:end}.sk-pr input,.sk-pr select{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:32px;font-size:13.5px;width:100%}
+.sk-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}.sk-toast.on{opacity:1}
+@media (max-width:900px){.sk-top,.sk-mid{grid-template-columns:1fr}.sk-city{padding:10px 8px 8px}}
+@media (max-width:520px){.sk-fl{grid-template-columns:minmax(0,1fr) 84px;}.sk-fl .sk-bar{grid-column:1/-1;order:3}.sk-kpi b{font-size:22px}.sk-pr{grid-template-columns:minmax(0,1fr) 64px 70px 26px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/ultimate-bookkeeping/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Your business, <span class="sig">skyline</span></h1><span class="lab" id="when"></span></div>
+ <div class="sk-top">
+  <div class="sk-city"><div class="sec" style="margin:2px 6px 4px"><h2 style="font-size:22px">One tower a <span class="sig">month</span></h2><span class="lab">tap a tower to open the month</span></div>
+   <svg id="city" viewBox="0 0 960 450" role="img" aria-label="Skyline: one tower per month"></svg>
+   <div class="sk-legend"><span><i style="background:#c9d4da"></i>money in: the tower's height</span><span><i style="background:#e3d9ce"></i>money out: the lower floors</span><span><i style="background:#fff7dc;border:1px solid #d6c8b8"></i>lit windows: left over</span></div></div>
+  <div class="sk-side">
+   <div class="sk-kpi"><h3 id="mname"></h3><div class="g"><span><span class="k">money in</span><b class="num" id="vin"></b></span><span><span class="k">money out</span><b class="num" id="vout"></b></span><span><span class="k">left over</span><b class="num" id="vlo"></b><small id="slo"></small></span><span><span class="k">spending budget</span><b class="num" id="vbu"></b><div class="sk-use"><i id="ubar"></i></div></span></div></div>
+   <div class="sk-add"><h3 style="font-size:22px">Add an <span class="sig">entry</span></h3><div class="sk-amt"><span id="cur"></span><input type="number" id="f-a" min="0" step="0.01" placeholder="0" aria-label="amount"></div>
+    <div class="sk-g"><label class="w"><span class="lab">what</span><input id="f-n" maxlength="50" placeholder="illustration project"></label><label><span class="lab">category <span class="sk-ty" id="f-ty"></span></span><select id="f-c"></select></label><label><span class="lab">day</span><input type="date" id="f-d"></label></div>
+    <button class="sk-go" id="go">Add to the books</button></div>
+  </div>
+ </div>
+ <div class="sk-mid">
+  <div class="panel"><div class="sec"><h2>Every <span class="sig">floor</span></h2><span class="lab" id="flab"></span></div><div id="floors"></div></div>
+  <div><div class="panel"><div class="sec"><h2>Top <span class="sig">spending</span></h2><span class="lab" id="tlab"></span></div><div class="sk-top5" id="top5"></div></div>
+   <div class="panel"><div class="sec"><h2 id="ltitle"></h2><span class="lab" id="lcount"></span></div><div class="sk-list" id="list"></div></div></div>
+ </div>
+ <div class="panel"><div class="sec"><h2>The year, <span class="sig">category by month</span></h2><span class="lab" id="glab"></span></div><div class="sk-grid" id="grid"></div></div>
+</div>
+<div class="sk-toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2"><label><span class="lab">Business name</span><input id="s-name" maxlength="40"></label><label><span class="lab">Currency sign</span><input id="s-cur" maxlength="4"></label></div>
+ <h3 style="margin:18px 0 4px;font-size:20px">Categories and monthly budgets</h3>
+ <p class="foot" style="margin-top:0">For money in the budget is a target, for money out a limit. Leave it empty if you don't want one.</p>
+ <div id="plist"></div>
+ <div class="acts" style="margin-top:8px"><button id="p-add">Add a category</button></div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only. A record-keeping tool: not tax, accounting, legal or financial advice.</p>
+</div></div>
+<script>
+const KEY="planbymee-ultimate-bookkeeping";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dt=s=>new Date(s+"T12:00");
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+let uid=1;const nid=()=>"i"+Date.now().toString(36)+(uid++);
+const CATS0=[["client work","in",1800],["products","in",600],["workshops","in",300],["other in","in",null],["materials","out",150],["software","out",60],["marketing","out",120],["travel","out",80],["phone and internet","out",40],["studio rent","out",300],["bank fees","out",15],["other out","out",50]];
+function demo(){const T=today(),Y=T.getFullYear();let seed=89;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};const ri=(a,b)=>a+Math.floor(r()*(b-a+1));const E=[];
+ for(let m=0;m<12;m++){const last=new Date(Y,m+1,0).getDate(),ev=[[1,"studio rent","studio rent",300],[2,"monthly retainer","client work",600]];
+  for(let k=0;k<ri(2,4);k++)ev.push([ri(3,last),"illustration project","client work",[350,450,600,750,900][ri(0,4)]]);
+  for(let k=0;k<ri(3,5);k++)ev.push([ri(1,last),"online shop orders","products",Math.round((60+r()*120)*100)/100]);
+  if([2,4,9,10].includes(m))ev.push([ri(8,22),"drawing workshop","workshops",320]);
+  ev.push([ri(2,12),"paper, ink and frames","materials",Math.round((70+r()*140)*100)/100],[ri(1,4),"design software","software",54.99],[ri(15,25),"phone and internet","phone and internet",39],[last,"account fee","bank fees",12]);
+  if(r()<.6)ev.push([ri(5,25),"social media ads","marketing",[50,80,120,150][ri(0,3)]]);
+  if(r()<.5)ev.push([ri(5,25),"train to a client","travel",Math.round((25+r()*70)*100)/100]);
+  ev.forEach(e=>{const d=iso(new Date(Y,m,e[0],12));if(dt(d)<=T)E.push({id:nid(),d,n:e[1],c:e[2],a:e[3]})})}
+ return {name:"Studio Lume",cur:"€",cats:CATS0.map(c=>({n:c[0],t:c[1],b:c[2]})),ents:E}}
+function blank(){return {name:"",cur:"€",cats:[{n:"sales",t:"in",b:null},{n:"other in",t:"in",b:null},{n:"materials",t:"out",b:null},{n:"software",t:"out",b:null},{n:"travel",t:"out",b:null},{n:"other out",t:"out",b:null}],ents:[]}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.ents)||!Array.isArray(S.cats))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let SEL=today().getMonth(),ANIM=true;
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1800)}
+const yr=()=>today().getFullYear();
+const tOf=c=>(S.cats.find(x=>x.n==c)||{}).t||"out";
+const inM=(x,m)=>{const d=dt(x.d);return d.getFullYear()==yr()&&(m<0||d.getMonth()==m)};
+const sumT=(m,t)=>S.ents.filter(x=>inM(x,m)&&tOf(x.c)==t).reduce((a,x)=>a+(+x.a||0),0);
+const sumC=(m,c)=>S.ents.filter(x=>inM(x,m)&&x.c==c).reduce((a,x)=>a+(+x.a||0),0);
+const money=(v,d)=>(v<0?"-":"")+(S.cur||"")+" "+Math.abs(v).toLocaleString("en-GB",{minimumFractionDigits:d?2:0,maximumFractionDigits:d?2:0});
+const k0=v=>Math.round(v).toLocaleString("en-GB");
+function city(){const W=960,G=398,cm=today().getMonth(),vals=[...Array(12)].map((_,m)=>({i:sumT(m,"in"),o:sumT(m,"out")})),mx=Math.max(1,...vals.map(v=>Math.max(v.i,v.o)));
+ const tw=58,gap=(W-40-12*tw)/11;let s=`<defs><linearGradient id="skg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f0ece8"/></linearGradient></defs>
+ <circle cx="860" cy="62" r="26" fill="#fff" opacity=".85"/><circle cx="870" cy="56" r="22" fill="#eef2f4"/>
+ <g class="sk-cloud" opacity=".8"><ellipse cx="60" cy="70" rx="46" ry="12" fill="#fff"/><ellipse cx="88" cy="62" rx="26" ry="12" fill="#fff"/></g>
+ <g class="sk-cloud" style="animation-duration:55s;animation-delay:-20s" opacity=".6"><ellipse cx="40" cy="120" rx="36" ry="9" fill="#fff"/></g>
+ <path d="M0 ${G} L960 ${G}" stroke="#b8b4b0" stroke-width="2"/><rect x="0" y="${G}" width="960" height="50" fill="#e6e0d9" opacity=".5"/>`;
+ vals.forEach((v,m)=>{const x=20+m*(tw+gap),h=Math.max(10,(G-50)*v.i/mx),ho=Math.min(h,(G-50)*v.o/mx),y=G-h,fut=m>cm,on=m==SEL,lo=Math.max(0,v.i-v.o);
+  let win="";const rows=Math.floor((h-ho-16)/16),lit=v.i?lo/v.i:0;
+  for(let r=0;r<rows;r++)for(let c=0;c<3;c++){const wy=y+12+r*16,wx=x+8+c*16,litw=((r*3+c)*.37%1)<lit+.05&&!fut;win+=`<rect class="sk-win" style="animation-delay:${(.6+r*.04).toFixed(2)}s" x="${wx}" y="${wy}" width="10" height="9" rx="1.5" fill="${litw?"#fff7dc":"#e8eef1"}" stroke="${litw?"#d6c8b8":"none"}" stroke-width=".6"/>`}
+  const roof=m%3==0?`<polygon points="${x+tw/2},${y-16} ${x+8},${y} ${x+tw-8},${y}" fill="${on?"#60524b":"#a9b6bd"}"/>`:m%3==1?`<rect x="${x+tw/2-2}" y="${y-22}" width="4" height="22" fill="#8e9ba2"/><circle cx="${x+tw/2}" cy="${y-24}" r="3" fill="${on?"#60524b":"#c9d4da"}"/>`:`<rect x="${x+10}" y="${y-8}" width="${tw-20}" height="8" fill="${on?"#60524b":"#b8b4b0"}"/>`;
+  s+=`<g class="sk-tw" data-m="${m}" style="animation-delay:${ANIM?m*.06:0}s;${ANIM?"":"animation:none"}" role="button" aria-label="${MONL[m]}">${roof}
+   <rect class="sk-body" x="${x}" y="${y}" width="${tw}" height="${h}" rx="3" fill="${fut?"url(#skg)":"#dde4e8"}" stroke="${on?"#60524b":"#a9b6bd"}" stroke-width="${on?2.5:1.2}"/>
+   ${ho>0?`<rect x="${x+1}" y="${G-ho}" width="${tw-2}" height="${ho}" fill="#e3d9ce" opacity=".95"/>${[...Array(Math.max(0,Math.floor(ho/16)))].map((_,r)=>`<line x1="${x+4}" x2="${x+tw-4}" y1="${G-8-r*16}" y2="${G-8-r*16}" stroke="#d6c8b8"/>`).join("")}`:""}
+   ${win}<rect x="${x+tw/2-7}" y="${G-14}" width="14" height="14" rx="2" fill="${on?"#60524b":"#b8b4b0"}"/></g>
+   <text x="${x+tw/2}" y="${G+20}" text-anchor="middle" font-family="Aileron" font-size="12" font-weight="${on?700:400}" fill="${on?"#60524b":"#8f8a85"}">${MON[m]}</text>
+   <text x="${x+tw/2}" y="${G+36}" text-anchor="middle" font-family="Playfair Display" font-size="12" fill="#60524b">${v.i||v.o?k0(v.i-v.o):"·"}</text>`});
+ $("city").innerHTML=s}
+function render(){save();
+ $("when").textContent=(S.name?S.name+" · ":"")+today().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+ $("cur").textContent=S.cur||"";city();ANIM=false;
+ const I=sumT(SEL,"in"),O=sumT(SEL,"out"),BO=S.cats.filter(c=>c.t=="out").reduce((a,c)=>a+(+c.b||0),0);
+ $("mname").textContent=MONL[SEL]+" "+yr();$("vin").textContent=money(I);$("vout").textContent=money(O);$("vlo").textContent=money(I-O);
+ $("slo").textContent=I?Math.round((I-O)/I*100)+"% of money in":"no money in yet";
+ $("vbu").textContent=BO?Math.round(O/BO*100)+"%":"–";$("ubar").style.width=(BO?Math.min(100,O/BO*100):0)+"%";
+ const v=$("f-c").value;$("f-c").innerHTML=S.cats.map(c=>`<option>${esc(c.n)}</option>`).join("");if(v&&S.cats.some(c=>c.n==v))$("f-c").value=v;ty();
+ $("flab").textContent=MONL[SEL]+" · budget vs actual";
+ $("floors").innerHTML=S.cats.map(c=>{const a=sumC(SEL,c.n),b=+c.b||0,p=b?a/b:0,over=c.t=="out"&&b&&a>b;return `<div class="sk-fl"><span class="nm">${esc(c.n)}<small>${c.t=="in"?"money in":"money out"}</small></span><div class="sk-bar"><i class="${over?"over":c.t}" style="width:${b?Math.min(100,p*100):(a?100:0)}%"></i><em>${b?Math.round(p*100)+"%":"no budget"}</em></div><span class="v">${money(a)}<small>${b?(c.t=="in"?(a>=b?"target reached":money(b-a)+" to go"):(over?money(a-b)+" over":money(b-a)+" left")):"·"}</small></span></div>`}).join("")||`<p class="lab">Add categories in Settings.</p>`;
+ const top=S.cats.filter(c=>c.t=="out").map(c=>({n:c.n,a:sumC(SEL,c.n)})).filter(x=>x.a>0).sort((a,b)=>b.a-a.a).slice(0,5);
+ $("tlab").textContent=MONL[SEL];$("top5").innerHTML=top.length?top.map((x,i)=>`<div><span>${i+1}</span><span>${esc(x.n)}<small class="lab"> · ${O?Math.round(x.a/O*100):0}%</small></span><b>${money(x.a)}</b></div>`).join(""):`<p class="lab">No spending this month.</p>`;
+ const ents=S.ents.filter(x=>inM(x,SEL)).sort((a,b)=>a.d<b.d?1:-1);
+ $("ltitle").innerHTML=`${MONL[SEL]} <span class="sig">entries</span>`;$("lcount").textContent=ents.length+" entries";
+ $("list").innerHTML=ents.length?ents.map(x=>{const t=tOf(x.c);return `<div class="sk-ln"><span class="lab">${dt(x.d).getDate()} ${MON[dt(x.d).getMonth()]}</span><span>${esc(x.n)}<small>${esc(x.c)}</small></span><span class="a ${t=="in"?"i":"o"}">${t=="in"?"+ ":"− "}${money(+x.a,1)}</span><button class="sk-x" data-del="${x.id}" aria-label="delete">×</button></div>`}).join(""):`<p class="lab">Nothing in ${MONL[SEL]} yet.</p>`;
+ $("glab").textContent=yr()+" · tap a month on the skyline";
+ const all=S.cats.map(c=>({c,v:[...Array(12)].map((_,m)=>sumC(m,c.n))})),mxc=Math.max(1,...all.flatMap(r=>r.v));
+ const cell=(v,t,m)=>{const a=v/mxc;return `<td class="${m==SEL?"cm":""}" style="background:${v?(t=="in"?`rgba(169,182,189,${(.15+a*.75).toFixed(2)})`:`rgba(214,200,184,${(.18+a*.8).toFixed(2)})`):"#faf9f8"}">${v?k0(v):"·"}</td>`};
+ const tr=(lab,arr,cls)=>`<tr class="${cls||""}"><td>${lab}</td>${arr.map((v,m)=>`<td class="${m==SEL?"cm":""}">${v?k0(v):"·"}</td>`).join("")}<td>${k0(arr.reduce((a,b)=>a+b,0))}</td></tr>`;
+ const ti=[...Array(12)].map((_,m)=>sumT(m,"in")),to=[...Array(12)].map((_,m)=>sumT(m,"out"));
+ $("grid").innerHTML=`<table><tr><th>category</th>${MON.map(m=>`<th>${m}</th>`).join("")}<th>total</th></tr>${all.map(r=>`<tr><td>${esc(r.c.n)}</td>${r.v.map((v,m)=>cell(v,r.c.t,m)).join("")}<td><b>${k0(r.v.reduce((a,b)=>a+b,0))}</b></td></tr>`).join("")}${tr("money in",ti,"t")}${tr("money out",to,"t")}${tr("left over",ti.map((v,m)=>v-to[m]),"t")}</table>`;
+}
+function ty(){const t=tOf($("f-c").value);$("f-ty").textContent=t=="in"?"money in":"money out";$("f-ty").className="sk-ty "+t}
+$("f-c").addEventListener("change",ty);
+$("go").onclick=()=>{const a=Math.round((+$("f-a").value||0)*100)/100,n=$("f-n").value.trim();if(!(a>0)){$("f-a").focus();return}if(!n){$("f-n").focus();return}
+ const d=$("f-d").value||iso(today()),c=$("f-c").value;S.ents.push({id:nid(),d,n,c,a});$("f-a").value="";$("f-n").value="";
+ const dm=dt(d);if(dm.getFullYear()==yr())SEL=dm.getMonth();render();toast((tOf(c)=="in"?"+ ":"− ")+money(a,1)+" · "+c)};
+$("f-d").value=iso(today());
+document.addEventListener("click",e=>{const g=e.target.closest("[data-m],[data-del],[data-pdel]");if(!g)return;const d=g.dataset;
+ if(d.m!=null){SEL=+d.m;render();return}
+ if(d.del){if(confirm("Delete this entry?")){S.ents=S.ents.filter(x=>x.id!=d.del);render()}return}
+ if(d.pdel!=null){if(S.cats.length<2){toast("Keep at least one category");return}S.cats.splice(+d.pdel,1);plist()}});
+function plist(){$("plist").innerHTML=S.cats.map((c,i)=>`<div class="sk-pr"><input data-pf="${i}" data-k="n" value="${esc(c.n)}" aria-label="category"><select data-pf="${i}" data-k="t" aria-label="in or out"><option value="in"${c.t=="in"?" selected":""}>in</option><option value="out"${c.t=="out"?" selected":""}>out</option></select><input data-pf="${i}" data-k="b" type="number" min="0" placeholder="budget" value="${c.b==null?"":c.b}" aria-label="monthly budget"><button class="sk-x" data-pdel="${i}" aria-label="remove">×</button></div>`).join("")}
+$("plist").addEventListener("change",e=>{const i=e.target.dataset.pf,k=e.target.dataset.k;if(i==null)return;const c=S.cats[+i];
+ if(k=="n"){const old=c.n,nv=e.target.value.trim()||"category";c.n=nv;S.ents.forEach(x=>{if(x.c==old)x.c=nv})}else if(k=="t")c.t=e.target.value;else c.b=e.target.value===""?null:Math.max(0,+e.target.value);save()});
+$("p-add").onclick=()=>{if(S.cats.length>=20){toast("Up to 20 categories");return}S.cats.push({n:"new category",t:"out",b:null});plist()};
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-cur").value=S.cur||"";plist();$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("s-cur").addEventListener("input",e=>{S.cur=e.target.value.trim();save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.ents)||!Array.isArray(o.cats))throw 0;S=o;ANIM=true;close()}catch(e){alert("That doesn't look like Skyline data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own skyline?")){S=blank();ANIM=true;close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();ANIM=true;close()}};
+render();
+</script>
+</body>
+</html>

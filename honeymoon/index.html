@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honeymoon Planner · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.row{display:grid;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.row.cr{grid-template-columns:minmax(0,1fr) 84px 100px 26px}.row.ex{grid-template-columns:minmax(0,1fr) 78px 98px 92px 26px}
+.row.bl{grid-template-columns:minmax(0,1fr) auto}.row.ac{grid-template-columns:52px minmax(0,1fr) 64px 24px 26px}.row.tk{grid-template-columns:24px minmax(0,1fr) 86px 26px}
+.row .nm{font:400 15.5px "Playfair Display",serif;line-height:1.2;min-width:0}.row .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.row input:not([type=checkbox]),.row select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.row select{border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 8px;font:400 12.5px Aileron}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#788991}
+.row.off .nm{color:var(--mute);font-style:italic}.row.done .nm{color:var(--mute);text-decoration:line-through}
+.x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) auto}
+.adds input,.adds select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.room{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}.room h3{margin:0 0 6px;font:400 17px "Playfair Display",serif}
+.room .bd{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.room .who{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.room .who span{background:var(--mist);border-radius:99px;padding:3px 9px;font-size:12px}.room .who span.free{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.room.over{border-color:var(--late)}
+.day{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.tm{font:700 13px Aileron;color:var(--plum)}
+.ph{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.ph .tr{height:8px;border-radius:99px;background:#efebe7;overflow:hidden}.ph .tr i{display:block;height:100%;background:#a9b6bd;border-radius:99px}
+.st{font-size:11px;font-weight:700}.okc{color:#788991}.late{color:var(--late)}.mistb{background:var(--mist);border-radius:99px;padding:2px 8px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.row.ex{grid-template-columns:minmax(0,1fr) 78px 26px}.row.ex .sel{grid-column:1/-1;order:9;display:grid;grid-template-columns:1fr 1fr;gap:8px}.row.cr{grid-template-columns:minmax(0,1fr) 80px 26px}.row.cr .rmsel{grid-column:1/-1;order:9}}
+.row.ex .sel{display:contents}
+@media(max-width:900px){.row.ex .sel{display:grid}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.gc h3{margin:0;font:400 16px "Playfair Display",serif}.gc .fr{font-size:12px;color:var(--mute)}.gc label{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.gc.ok{background:#fbfaf9}.gc.ok h3{color:var(--mute)}.gc .top{display:flex;justify-content:space-between;align-items:start;gap:6px}
+.bar2{height:8px;border-radius:99px;background:#efebe7;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:#a9b6bd;border-radius:99px}.bar2 i.over{background:var(--late)}
+.row.gu{grid-template-columns:minmax(0,1fr) 56px 56px 92px 26px}.row.cat{grid-template-columns:minmax(0,1fr) 80px}.row.wi{grid-template-columns:minmax(0,1fr) 64px 120px 26px}
+@media(max-width:900px){.row.gu{grid-template-columns:minmax(0,1fr) 48px 48px 26px}.row.gu select{grid-column:1/-1;order:9}.row.wi{grid-template-columns:minmax(0,1fr) 64px 26px}.row.wi select{grid-column:1/-1;order:9}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips button{min-height:32px;border-radius:99px;padding:0 13px;font-size:12.5px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.shop{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.row.it{grid-template-columns:24px minmax(0,1fr) 54px 84px 26px}.row.ds{grid-template-columns:24px minmax(0,1fr) 60px 70px 26px}.row.dy{grid-template-columns:56px minmax(0,1fr) 26px}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0ece8}.step .wh{font:700 11px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}.step .wh small{display:block;font:400 11px Aileron;letter-spacing:0;text-transform:none;color:var(--mute)}
+.step .row{border:0;padding:3px 0}
+@media(max-width:900px){.row.it{grid-template-columns:24px minmax(0,1fr) 84px 26px}.row.it .q{display:none}.step{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}.vc.off{background:#fbfaf9}.vc.off h3{color:var(--mute)}
+.vc h3{margin:0;font:400 16px "Playfair Display",serif}.vc .top{display:flex;justify-content:space-between;align-items:start}.vc .fr{font-size:12px;color:var(--mute)}
+.vc .ln2{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.vc label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.vc input[type=checkbox]{width:17px;height:17px;accent-color:#788991}.vc input.q{width:84px;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right}
+.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 70px 26px}.row.ev{grid-template-columns:56px minmax(0,1fr) 26px}
+.row.ev.sp{background:#f4efea;border-radius:10px}
+@media(max-width:900px){.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 26px}.row.ex2 .est{display:none}}
+</style><style>
+.hmbp{display:grid;grid-template-columns:minmax(0,1fr) 210px;background:var(--plum);color:#fff;border-radius:28px;overflow:hidden;margin-bottom:12px;position:relative}
+.hmbp .main{padding:20px 24px}
+.hmbp .k{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:#e6e0d9}
+.hmbp .ft{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;margin-top:10px}
+.hmbp .ft b{display:block;font:400 clamp(30px,4.5vw,46px)/1 "Playfair Display",serif}.hmbp .ft small{font-size:11.5px;color:#e6e0d9}
+.hmbp .ft .pl{height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.4) 0 6px,transparent 6px 12px);position:relative}
+.hmbp .ft .pl:after{content:"✈";position:absolute;left:50%;top:-12px;transform:translateX(-50%);font-size:18px;color:#c9d4da}
+.hmbp .route{margin-top:16px}
+.hmbp .route svg{width:100%;height:auto;display:block}
+.hmbp .stub{border-left:2px dashed rgba(255,255,255,.3);padding:20px 18px;display:flex;flex-direction:column;gap:12px;background:rgba(255,255,255,.05)}
+.hmbp .stub div b{display:block;font:400 28px "Playfair Display",serif;line-height:1}.hmbp .stub div span{font-size:11px;color:#e6e0d9;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.hmbp:before,.hmbp:after{content:"";position:absolute;right:200px;width:20px;height:20px;border-radius:50%;background:var(--bg)}
+.hmbp:before{top:-10px}.hmbp:after{bottom:-10px}
+.hmit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+.hmst{display:grid;gap:10px}
+.hmsc{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:12px 14px;display:grid;grid-template-columns:8px minmax(0,1fr) 26px;gap:12px}
+.hmsc .bd{border-radius:9px}
+.hmsc .p input{border:0;border-bottom:1px solid var(--line);font:400 19px "Playfair Display",serif;background:transparent;color:var(--plum);width:100%;padding:2px 0}
+.hmsc .h input{border:0;font-size:12px;color:var(--mute);background:transparent;width:100%;padding:3px 0}
+.hmsc .dt{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:center;margin-top:6px}
+.hmsc .dt input{border:1px solid var(--soft);border-radius:9px;padding:5px 7px;font:400 12px Aileron;background:var(--bg);color:var(--plum);min-width:0}
+.hmsc .nt{font:400 18px "Playfair Display",serif;text-align:right}
+.hmsc .bk{font-size:11px;color:var(--mute);display:flex;align-items:center;gap:5px;margin-top:6px}.hmsc .bk input{width:15px;height:15px;accent-color:#788991}
+.hmsc .bk.on{color:#5f7a83;font-weight:700}
+.hmsc .x{border:0;min-height:24px;width:24px;padding:0;color:var(--mute)}
+.hmjr{background:#fff;border:1px solid var(--soft);border-radius:24px;padding:14px 16px}
+.hmch{margin-bottom:12px}
+.hmch h4{display:flex;justify-content:space-between;align-items:baseline;font:400 22px "Playfair Display",serif;padding:6px 0 6px 12px;border-left:4px solid #c9d4da}
+.hmch h4 small{font:400 11.5px Aileron;color:var(--mute)}
+.hmd{display:grid;grid-template-columns:44px 74px minmax(0,1fr);gap:8px;align-items:center;padding:6px 0;border-bottom:1px dotted #e6e0d9}
+.hmd .n{font:400 20px "Playfair Display",serif;color:#b8b4b0;text-align:center}
+.hmd .w{font-size:11.5px;color:var(--mute);line-height:1.2}
+.hmd input{border:0;font:400 14px "Playfair Display",serif;background:transparent;color:var(--plum);padding:4px 2px;min-width:0}
+.hmd input::placeholder{font-style:italic;color:#c4beb8}
+.hmd.today{background:var(--mist);border-radius:10px}
+.hmmo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:start}
+.hmdn{background:#fff;border:1px solid var(--soft);border-radius:24px;padding:16px;display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;align-items:center}
+.hmdn svg{width:170px;height:170px}
+.hmcr{display:grid;grid-template-columns:12px minmax(0,1fr) 84px 84px;gap:8px;align-items:center;font-size:13px;padding:5px 0}
+.hmcr i{width:12px;height:12px;border-radius:4px}
+.hmcr input{border:1px solid var(--soft);border-radius:8px;padding:5px 7px;font:400 13px Aileron;background:var(--bg);color:var(--plum);min-width:0;width:100%}
+.hmcr b{font:400 15px "Playfair Display",serif;text-align:right}.hmcr b.late{color:var(--late)}
+.hmtags{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.hmtag{background:#fff;border:1px solid var(--soft);border-radius:8px 18px 18px 8px;padding:12px 14px 12px 22px;position:relative;display:flex;flex-direction:column;gap:4px}
+.hmtag:before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;border-radius:50%;border:1.5px solid #b8b4b0;transform:translateY(-50%)}
+.hmtag.p{background:var(--mist);border-color:var(--mist)}
+.hmtag b{font:400 15px "Playfair Display",serif}.hmtag small{font-size:11px;color:var(--mute)}
+.hmtag .ac{display:flex;justify-content:space-between;align-items:center}.hmtag .ac b{font-size:17px}
+.hmtag label{font-size:11px;display:flex;gap:5px;align-items:center}.hmtag input{width:15px;height:15px;accent-color:#788991}
+.hmtag .x{position:absolute;top:4px;right:6px;border:0;min-height:20px;width:20px;padding:0;color:var(--mute);font-size:12px}
+.hmpk{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.hmcase{background:#fff;border:1px solid var(--soft);border-radius:22px;padding:14px;position:relative;margin-top:10px}
+.hmcase:before{content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:54px;height:14px;border:3px solid #e6e0d9;border-bottom:0;border-radius:10px 10px 0 0;background:transparent}
+.hmcase h3{font:400 19px "Playfair Display",serif;display:flex;justify-content:space-between;align-items:baseline}.hmcase h3 small{font:400 11px Aileron;color:var(--mute)}
+.hmcase .pb{height:6px;border-radius:9px;background:var(--bg);margin:8px 0;overflow:hidden}.hmcase .pb i{display:block;height:100%;background:#7a8b93}
+.hmcase .pk{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;gap:6px;align-items:center;font-size:13px;padding:3px 0}
+.hmcase .pk input{width:16px;height:16px;accent-color:#7a8b93}.hmcase .pk.done span{text-decoration:line-through;color:var(--mute)}
+.hmcase .pk button{border:0;min-height:20px;width:20px;padding:0;color:var(--mute);font-size:12px}
+.hmcase .padd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-top:8px}.hmcase .padd input{border:0;border-bottom:1px solid var(--line);background:transparent;padding:5px 2px;font-size:13px;min-width:0}.hmcase .padd button{min-height:30px;padding:0 12px}
+@media (max-width:900px){.hmbp{grid-template-columns:1fr}.hmbp .stub{border-left:0;border-top:2px dashed rgba(255,255,255,.3);flex-direction:row;justify-content:space-between}.hmbp:before,.hmbp:after{display:none}.hmit,.hmmo{grid-template-columns:1fr}.hmdn{grid-template-columns:1fr;justify-items:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/honeymoon/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Honeymoon <span class="sig">planner</span></h1><span class="lab" id="when"></span></div>
+ <section class="hmbp" id="pass"></section>
+ <div class="seg" id="seg"><button data-v="trip" class="on">Itinerary</button><button data-v="money">Budget</button><button data-v="pack">Packing</button></div>
+ <div class="view on" id="v-trip"><div class="hmit">
+  <div class="panel"><div class="sec"><h2>Every <span class="sig">stop</span></h2><span class="lab" id="snote"></span></div>
+   <div class="adds"><label class="lab">place<input id="s-p" maxlength="30"></label><label class="lab">arrive<input id="s-a" type="date"></label><label class="lab">leave<input id="s-l" type="date"></label><button class="solid" id="s-add">Add</button></div>
+   <div class="hmst" id="stops"></div></div>
+  <div class="panel"><div class="sec"><h2>The <span class="sig">journal</span></h2><span class="lab" id="dnote"></span></div><div class="hmjr" id="days"></div></div>
+ </div></div>
+ <div class="view" id="v-money"><div class="hmmo">
+  <div class="panel"><div class="sec"><h2>Budget <span class="sig">by category</span></h2></div><div class="hmdn" id="cats"></div></div>
+  <div class="panel"><div class="sec"><h2>Every <span class="sig">booking</span></h2><span class="lab" id="bnote"></span></div>
+   <div class="adds"><label class="lab">what<input id="b-w" maxlength="40"></label><label class="lab">category<select id="b-c"></select></label><label class="lab">cost<input id="b-v" inputmode="decimal"></label><button class="solid" id="b-add">Add</button></div>
+   <div class="hmtags" id="books"></div></div>
+ </div></div>
+ <div class="view" id="v-pack"><div class="panel"><div class="sec"><h2>Packing <span class="sig">list</span></h2><span class="lab" id="pnote"></span></div><div class="hmpk" id="pack"></div></div></div>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Your names</span><input id="st-who" maxlength="40" autocomplete="off"></label>
+  <label><span class="lab">Currency</span><input id="st-cur" maxlength="4"></label>
+  <label><span class="lab">Leave home</span><input id="st-dep" type="date"></label>
+  <label><span class="lab">Back home</span><input id="st-ret" type="date"></label>
+  <label style="grid-column:1/-1"><span class="lab">Budget</span><input id="st-bud" inputmode="decimal"></label>
+ </div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="st-x">Close</button></div>
+ <p class="foot">Add your stops in order: the day-by-day plan fills itself in. Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-honeymoon";
+const RAW={"stops": [{"p": "Tokyo", "a": "2027-06-15", "l": "2027-06-19", "h": "Hotel Gracery", "b": true}, {"p": "Kyoto", "a": "2027-06-19", "l": "2027-06-23", "h": "Ryokan Sakura", "b": true}, {"p": "Hakone", "a": "2027-06-23", "l": "2027-06-24", "h": "Onsen Yama", "b": false}, {"p": "Okinawa", "a": "2027-06-24", "l": "2027-06-28", "h": "Beach Villa", "b": true}], "plans": {"2027-06-14": "Fly Milan → Tokyo overnight", "2027-06-15": "Land, check in, Shibuya at night", "2027-06-16": "Senso-ji and Asakusa", "2027-06-17": "Sushi class in Tsukiji", "2027-06-18": "Day trip to Nikko", "2027-06-19": "Train to Kyoto, Gion walk", "2027-06-20": "Fushimi Inari at sunrise", "2027-06-21": "Tea ceremony", "2027-06-22": "Arashiyama bamboo grove", "2027-06-23": "Train to Hakone, onsen evening", "2027-06-24": "Flight to Okinawa", "2027-06-25": "Beach day", "2027-06-26": "Snorkelling tour", "2027-06-28": "Fly home"}, "cats": [{"n": "flights", "b": 2200}, {"n": "stays", "b": 3500}, {"n": "transport", "b": 800}, {"n": "food", "b": 1200}, {"n": "activities", "b": 600}, {"n": "shopping", "b": 500}, {"n": "other", "b": 200}], "books": [{"w": "Flights Milan ⇄ Tokyo", "c": "flights", "d": "2027-06-14", "p": true, "v": 1850, "r": "AZ784 · seats 32A-B"}, {"w": "Hotel Gracery Tokyo", "c": "stays", "d": "2027-06-15", "p": true, "v": 720, "r": "HG-55821"}, {"w": "Ryokan Sakura Kyoto", "c": "stays", "d": "2027-06-19", "p": false, "v": 1100, "r": "pay at check-in"}, {"w": "JR Pass 14 days × 2", "c": "transport", "d": "2027-06-15", "p": true, "v": 640, "r": "exchange at Narita"}, {"w": "Sushi class", "c": "activities", "d": "2027-06-17", "p": true, "v": 180, "r": "TSK-1203"}, {"w": "Tea ceremony", "c": "activities", "d": "2027-06-21", "p": false, "v": 120, "r": "15:00"}, {"w": "Flight Osaka → Okinawa", "c": "flights", "d": "2027-06-24", "p": true, "v": 260, "r": "NH1731"}, {"w": "Beach Villa Okinawa", "c": "stays", "d": "2027-06-24", "p": false, "v": 1350, "r": "BV-0624"}], "pack": [{"n": "clothes", "items": [{"t": "swimsuits", "k": true}, {"t": "linen shirts", "k": true}, {"t": "light jacket", "k": false}, {"t": "sandals", "k": true}, {"t": "walking shoes", "k": false}, {"t": "something smart for dinner", "k": false}]}, {"n": "toiletries", "items": [{"t": "sunscreen", "k": false}, {"t": "toothbrushes", "k": true}, {"t": "medicines", "k": true}, {"t": "after-sun", "k": false}]}, {"n": "documents", "items": [{"t": "passports", "k": true}, {"t": "tickets", "k": true}, {"t": "travel insurance", "k": false}, {"t": "some yen in cash", "k": false}, {"t": "cards", "k": true}]}, {"n": "tech", "items": [{"t": "chargers", "k": false}, {"t": "plug adapter (type A)", "k": false}, {"t": "camera", "k": true}, {"t": "power bank", "k": false}]}, {"n": "beach", "items": [{"t": "snorkel", "k": false}, {"t": "sun hats", "k": true}, {"t": "sunglasses", "k": true}, {"t": "beach bag", "k": false}]}, {"n": "extras", "items": [{"t": "thank-you cards", "k": false}, {"t": "travel journal", "k": true}, {"t": "wedding photos", "k": false}]}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<0?null:n};
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const todayISO=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const D=s=>new Date(s+"T00:00");const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const diff=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const dd=s=>{if(!s)return"";const d=D(s);return WD[d.getDay()]+" "+d.getDate()+" "+MS[d.getMonth()]};
+function demo(){return {v:1,who:"Giulia and Marco",dep:"2027-06-14",ret:"2027-06-28",budget:9000,cur:"€",stops:JSON.parse(JSON.stringify(RAW.stops)),plans:Object.assign({},RAW.plans),cats:JSON.parse(JSON.stringify(RAW.cats)),books:JSON.parse(JSON.stringify(RAW.books)),pack:JSON.parse(JSON.stringify(RAW.pack))}}
+function blank(){return {v:1,who:"",dep:"",ret:"",budget:null,cur:"€",stops:[],plans:{},cats:[{n:"flights",b:null},{n:"stays",b:null},{n:"transport",b:null},{n:"food",b:null},{n:"activities",b:null}],books:[],pack:["clothes","toiletries","documents","tech","beach","extras"].map(n=>({n,items:[]}))}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.stops))S=demo();
+let VIEW="trip";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const m=v=>S.cur+" "+Math.round(v||0).toLocaleString("en-GB");
+function where(d){const st=S.stops.filter(s=>s.a&&s.a<=d).sort((a,b)=>a.a<b.a?-1:1).pop();if(!st||(st.l&&d>=st.l))return null;return st}
+function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of budget booked"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">BOOKED</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
+
+const SCOL=["#c9d4da","#60524b","#8e9ba2","#e3d9ce","#7a8b93","#b8b4b0","#dde4e8","#a9b6bd"];
+function route(st){if(!st.length)return "";const W=640,H=86,tot=st.reduce((a,s)=>a+Math.max(1,s.a&&s.l?diff(s.a,s.l):1),0);let acc=0;
+ const pts=st.map((s,k)=>{const n=Math.max(1,s.a&&s.l?diff(s.a,s.l):1),x=30+(acc+n/2)/tot*(W-60);acc+=n;return {x,n,s,k}});
+ const seq=[{x:10,y:60},...pts.map(p=>({x:p.x,y:52})),{x:W-10,y:60}];let path=`M${seq[0].x} ${seq[0].y}`;for(let j=1;j<seq.length;j++){const a=seq[j-1],b=seq[j],mx=(a.x+b.x)/2;path+=` Q ${mx.toFixed(1)} ${Math.max(4,52-(b.x-a.x)*0.35).toFixed(1)} ${b.x.toFixed(1)} ${b.y}`}
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="your route"><path d="${path}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-dasharray="4 6"/>
+  ${pts.map(p=>`<g><circle cx="${p.x.toFixed(1)}" cy="52" r="${9+Math.min(8,p.n)}" fill="${SCOL[p.k%SCOL.length]}" stroke="#60524b" stroke-width="3"/><text x="${p.x.toFixed(1)}" y="56" text-anchor="middle" font-size="11" font-family="Aileron" fill="#60524b" font-weight="700">${p.n}</text><text x="${p.x.toFixed(1)}" y="${80}" text-anchor="middle" font-size="12" font-family="Playfair Display,serif" fill="#fff">${esc(p.s.p)}</text></g>`).join("")}</svg>`}
+function donut(C,tot){const R=62,L=2*Math.PI*R;let off=0;const segs=C.filter(c=>c.v>0).map(c=>{const f=c.v/tot,s=`<circle cx="85" cy="85" r="${R}" fill="none" stroke="${c.col}" stroke-width="22" stroke-dasharray="${(f*L).toFixed(2)} ${L.toFixed(2)}" stroke-dashoffset="${(-off*L).toFixed(2)}" transform="rotate(-90 85 85)"><title>${esc(c.n)}</title></circle>`;off+=f;return s}).join("");
+ return `<svg viewBox="0 0 170 170" role="img" aria-label="bookings by category"><circle cx="85" cy="85" r="${R}" fill="none" stroke="#f1ede9" stroke-width="22"/>${segs}<text x="85" y="80" text-anchor="middle" font-size="10" font-family="Aileron" fill="#8f8a85" letter-spacing="2">BOOKED</text><text x="85" y="104" text-anchor="middle" font-size="22" font-family="Playfair Display,serif" fill="#60524b">${Math.round(tot).toLocaleString("en-GB")}</text></svg>`}
+function render(){save();const nights=S.dep&&S.ret?Math.max(0,diff(S.dep,S.ret)):0,booked=S.books.reduce((a,b)=>a+(+b.v||0),0),paid=S.books.filter(b=>b.p).reduce((a,b)=>a+(+b.v||0),0),T=todayISO(),togo=S.dep?diff(T,S.dep):null,items=S.pack.reduce((a,l)=>a+l.items.length,0),packed=S.pack.reduce((a,l)=>a+l.items.filter(i=>i.k).length,0);
+ $("when").textContent=S.dep&&S.ret?dd(S.dep)+" → "+dd(S.ret):"add your dates in Settings";
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["trip","money","pack"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ const st=S.stops.map((s,i)=>({...s,_i:i})).sort((a,b)=>(a.a||"")<(b.a||"")?-1:1),sn=st.reduce((a,s)=>a+(s.a&&s.l?Math.max(0,diff(s.a,s.l)):0),0);
+ const first=st[0],last=st[st.length-1];
+ $("pass").innerHTML=`<div class="main"><span class="k">boarding pass · ${esc(S.who||"your honeymoon")}</span>
+  <div class="ft"><div><small>depart</small><b>${S.dep?dd(S.dep).split(" ").slice(1).join(" "):"–"}</b><small>${first?esc(first.p):""}</small></div><div class="pl"></div><div style="text-align:right"><small>home</small><b>${S.ret?dd(S.ret).split(" ").slice(1).join(" "):"–"}</b><small>${last?"from "+esc(last.p):""}</small></div></div>
+  <div class="route">${route(st)}</div></div>
+  <div class="stub"><div><span>nights</span><b class="num">${nights}</b></div><div><span>days to go</span><b class="num">${togo==null?"–":togo>0?togo:(S.ret&&T>S.ret?"♡":"now")}</b></div><div><span>budget left</span><b class="num">${S.budget?m(S.budget-booked):"–"}</b></div><div><span>packed</span><b class="num">${packed}/${items}</b></div></div>`;
+ $("snote").textContent=nights?sn+" of "+nights+" nights planned":"";
+ $("stops").innerHTML=st.map((s,k)=>`<div class="hmsc"><span class="bd" style="background:${SCOL[k%SCOL.length]}"></span><div><span class="p"><input data-sk="p" data-i="${s._i}" value="${esc(s.p)}" aria-label="place"></span><span class="h"><input data-sk="h" data-i="${s._i}" value="${esc(s.h||"")}" placeholder="where you sleep" aria-label="where you sleep"></span>
+  <div class="dt"><input type="date" data-sk="a" data-i="${s._i}" value="${s.a||""}" aria-label="arrive"><input type="date" data-sk="l" data-i="${s._i}" value="${s.l||""}" aria-label="leave"><span class="nt">${s.a&&s.l?diff(s.a,s.l)+" n":""}</span></div>
+  <label class="bk ${s.b?"on":""}"><input type="checkbox" data-sb="${s._i}" ${s.b?"checked":""}> ${s.b?"booked ✓":"not booked yet"}</label></div><button class="x" data-sx="${s._i}" aria-label="delete ${esc(s.p)}">×</button></div>`).join("")||`<p class="lab">Add your first stop.</p>`;
+ let html="",cur=null,buf="",cnt=0;const flush=()=>{if(cur!==null)html+=`<div class="hmch"><h4 style="border-color:${cur.c}">${esc(cur.n)}<small>${cnt} day${cnt==1?"":"s"}</small></h4>${buf}</div>`};
+ if(S.dep&&S.ret){for(let k=0,d=D(S.dep);iso(d)<=S.ret&&k<60;k++,d.setDate(d.getDate()+1)){const ds=iso(d),w=where(ds),name=w?w.p:"on the way",ci=w?st.findIndex(s=>s._i==w._i):-1,col=ci>=0?SCOL[ci%SCOL.length]:"#e6e0d9";
+  if(!cur||cur.n!==name){flush();cur={n:name,c:col};buf="";cnt=0}cnt++;buf+=`<div class="hmd ${ds==T?"today":""}"><span class="n">${k+1}</span><span class="w">${dd(ds)}</span><input data-pl="${ds}" value="${esc(S.plans[ds]||"")}" placeholder="a free day" aria-label="plan for ${dd(ds)}"></div>`}flush()}
+ $("days").innerHTML=html||`<p class="lab">Add your dates in Settings.</p>`;
+ const nd=S.dep&&S.ret?diff(S.dep,S.ret)+1:0,pl=Object.keys(S.plans).filter(k=>S.plans[k]&&S.dep&&k>=S.dep&&k<=S.ret).length;$("dnote").textContent=nd?pl+" of "+nd+" days planned":"";
+ const CC=S.cats.map((c,i)=>({n:c.n,b:c.b,i,v:S.books.filter(x=>x.c==c.n).reduce((a,x)=>a+(+x.v||0),0),col:SCOL[i%SCOL.length]}));
+ $("cats").innerHTML=`${donut(CC,booked)}<div>${CC.map(c=>{const over=c.b&&c.v>c.b;return `<div class="hmcr"><i style="background:${c.col}"></i><span>${esc(c.n)}</span><input data-cb="${c.i}" value="${c.b??""}" inputmode="decimal" placeholder="budget" aria-label="budget for ${esc(c.n)}"><b class="num ${over?"late":""}">${m(c.v)}</b></div>`}).join("")}<p class="foot">${S.budget?"Categories add up to "+m(S.cats.reduce((a,c)=>a+(+c.b||0),0))+" of your "+m(S.budget)+" budget.":"Set your budget in Settings."}</p></div>`;
+ $("b-c").innerHTML=S.cats.map(c=>`<option>${esc(c.n)}</option>`).join("");
+ $("bnote").textContent=`${m(paid)} paid · ${m(booked-paid)} to pay`;
+ $("books").innerHTML=S.books.map((b,i)=>`<div class="hmtag ${b.p?"p":""}"><b>${esc(b.w)}</b><small>${esc(b.c)}${b.d?" · "+dd(b.d):""}${b.r?" · "+esc(b.r):""}</small><div class="ac"><label><input type="checkbox" data-bp="${i}" ${b.p?"checked":""} aria-label="paid"> ${b.p?"paid ✓":"to pay"}</label><b class="num">${m(b.v)}</b></div><button class="x" data-bx="${i}" aria-label="delete ${esc(b.w)}">×</button></div>`).join("")||`<p class="lab">No bookings yet.</p>`;
+ $("pnote").textContent=items?Math.round(packed/items*100)+"% packed":"";
+ $("pack").innerHTML=S.pack.map((l,j)=>{const d=l.items.filter(i=>i.k).length;return `<div class="hmcase"><h3>${esc(l.n)}<small>${d}/${l.items.length}</small></h3><div class="pb"><i style="width:${l.items.length?(d/l.items.length*100).toFixed(0):0}%"></i></div>${l.items.map((it,k)=>`<label class="pk ${it.k?"done":""}"><input type="checkbox" data-pj="${j}" data-pk="${k}" ${it.k?"checked":""}><span>${esc(it.t)}</span><button data-px="${j}" data-pk="${k}" aria-label="remove ${esc(it.t)}">×</button></label>`).join("")}<div class="padd"><input data-pa="${j}" placeholder="add a thing" aria-label="add to ${esc(l.n)}"><button data-pb="${j}">Add</button></div></div>`}).join("")}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
+$("stops").addEventListener("change",e=>{const d=e.target.dataset;if(d.sk!=null){S.stops[+d.i][d.sk]=e.target.value;render()}else if(d.sb!=null){S.stops[+d.sb].b=e.target.checked;render()}});
+$("stops").addEventListener("click",e=>{const x=e.target.closest("[data-sx]");if(x&&confirm("Delete this stop?")){S.stops.splice(+x.dataset.sx,1);render()}});
+$("s-add").onclick=()=>{const p=$("s-p").value.trim();if(!p)return;S.stops.push({p,a:$("s-a").value,l:$("s-l").value,h:"",b:false});$("s-p").value="";render()};
+$("days").addEventListener("change",e=>{const k=e.target.dataset.pl;if(k){S.plans[k]=e.target.value.trim();save();render()}});
+$("cats").addEventListener("change",e=>{const i=e.target.dataset.cb;if(i!=null){S.cats[+i].b=num(e.target.value);render()}});
+$("books").addEventListener("change",e=>{const i=e.target.dataset.bp;if(i!=null){S.books[+i].p=e.target.checked;render()}});
+$("books").addEventListener("click",e=>{const x=e.target.closest("[data-bx]");if(x&&confirm("Delete this booking?")){S.books.splice(+x.dataset.bx,1);render()}});
+$("b-add").onclick=()=>{const w=$("b-w").value.trim();if(!w)return;S.books.push({w,c:$("b-c").value,d:"",p:false,v:num($("b-v").value)||0,r:""});$("b-w").value="";$("b-v").value="";render()};
+$("pack").addEventListener("change",e=>{const d=e.target.dataset;if(d.pj!=null&&e.target.type=="checkbox"){S.pack[+d.pj].items[+d.pk].k=e.target.checked;render()}});
+$("pack").addEventListener("click",e=>{const x=e.target.closest("[data-px]");if(x){e.preventDefault();S.pack[+x.dataset.px].items.splice(+x.dataset.pk,1);render();return}const b=e.target.closest("[data-pb]");if(b){const j=+b.dataset.pb,inp=document.querySelector(`[data-pa="${j}"]`),t=inp.value.trim();if(t){S.pack[j].items.push({t,k:false});render()}}});
+$("pack").addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.dataset.pa!=null){const j=+e.target.dataset.pa,t=e.target.value.trim();if(t){S.pack[j].items.push({t,k:false});render()}}});
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("st-who").value=S.who||"";$("st-cur").value=S.cur||"€";$("st-dep").value=S.dep||"";$("st-ret").value=S.ret||"";$("st-bud").value=S.budget||"";$("sh").classList.add("on")};
+$("st-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("st-who").addEventListener("input",e=>{S.who=e.target.value.trim();save()});$("st-cur").addEventListener("input",e=>{S.cur=e.target.value.trim()||"€";save()});
+$("st-dep").onchange=e=>{S.dep=e.target.value;save()};$("st-ret").onchange=e=>{S.ret=e.target.value;save()};$("st-bud").addEventListener("input",e=>{S.budget=num(e.target.value);save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.stops))throw 0;S=o;close()}catch(e){alert("That doesn't look like Honeymoon Planner data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own honeymoon plan?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>

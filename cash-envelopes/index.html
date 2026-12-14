@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash Stuffing Envelopes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.weeks{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin-bottom:16px}
+.wk{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:0}
+.wk .k{font:700 10px Aileron;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.wk b{display:block;font:400 24px/1.15 "Playfair Display",serif;margin-top:2px}
+.wk small{font-size:12px;color:var(--mute);display:flex;justify-content:space-between;gap:6px}
+.wk.on{background:var(--plum);border-color:var(--plum);color:#fff}.wk.on .k,.wk.on small{color:#e6e0d9}
+.wk.next{border:1.5px solid var(--deep)}
+.sumrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.tile{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:14px 16px}
+.tile.p{background:var(--mist);border-color:var(--mist2)}
+.tile .k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.tile b{display:block;font:400 26px/1.15 "Playfair Display",serif;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile small{font-size:12px;color:var(--mute)}
+.env{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-bottom:16px}
+.ev{position:relative;background:#efe9e3;border-radius:6px 6px 14px 14px;padding:58px 16px 14px;cursor:pointer;border:0;text-align:left;font:inherit;color:var(--plum);min-height:168px;overflow:hidden}
+.ev:before{content:"";position:absolute;left:0;right:0;top:0;height:64px;background:linear-gradient(to bottom right,transparent 49.5%,#e3d9ce 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#e3d9ce 50%) right/50% 100% no-repeat;transform:scaleY(-1)}
+.ev.sink{background:#e4eaee}.ev.sink:before{background:linear-gradient(to bottom right,transparent 49.5%,#c9d4da 50%) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#c9d4da 50%) right/50% 100% no-repeat}
+.ev .nm{position:absolute;top:10px;left:16px;right:16px;display:flex;justify-content:space-between;font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;z-index:1}
+.ev .nm i{font-style:normal;font-weight:400;letter-spacing:.06em;color:var(--mute)}
+.ev b{display:block;font:400 30px/1.1 "Playfair Display",serif;position:relative}
+.ev.neg b{color:var(--late)}
+.ev .bar3{height:6px;border-radius:99px;background:rgba(255,255,255,.75);margin:8px 0 6px;overflow:hidden;position:relative}.ev .bar3 i{display:block;height:100%;background:var(--deep)}
+.ev small{font-size:12px;color:var(--mute);position:relative;display:block}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.form input,.form select{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;min-height:38px;padding:4px}
+.form .w{grid-column:1/-1}
+.line{display:grid;grid-template-columns:62px minmax(0,1fr) 78px 24px;gap:8px;align-items:center;border-bottom:1px solid #f0ece8;min-height:38px;font-size:13px}
+.line .d{color:var(--mute)}.line small{display:block;font-size:11px;color:var(--mute)}
+.r{text-align:right}
+.x{border:0;min-height:24px;padding:0;color:var(--line);font-size:15px}.x:hover{color:var(--late)}
+.feed{max-height:300px;overflow:auto;margin-top:12px}
+.notes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.note{border-radius:10px;background:var(--mist);padding:10px 6px;text-align:center}
+.note b{display:block;font:400 26px/1 "Playfair Display",serif}
+.note span{font-size:11px;color:var(--mute)}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(720px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}
+.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:15px}
+.er{display:grid;grid-template-columns:minmax(0,1.6fr) 80px 92px 80px 24px;gap:6px;align-items:center;border-bottom:1px solid var(--soft);min-height:38px}
+.er input,.er select{border:0;background:transparent;min-height:34px;width:100%;padding:2px 3px;font-size:13px}.er input:focus{outline:none;background:var(--mist);border-radius:6px}
+.er.hd{font:700 9px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);min-height:26px}
+.addc{border:1px dashed var(--line);min-height:30px;font-size:12px;color:var(--mute);border-radius:9px;margin-top:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.foot{font-size:12px;color:var(--mute);margin-top:14px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:1000px){.cols{grid-template-columns:1fr}.sumrow{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.logo{font-size:36px}.weeks{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}.wk{padding:8px}.wk b{font-size:17px}.wk .k{font-size:8.5px;letter-spacing:.08em}.wk small{font-size:10px;flex-direction:column;gap:0}.tile{padding:12px}.tile b{font-size:21px}.tile .k{font-size:9px;letter-spacing:.12em}.env{grid-template-columns:1fr 1fr;gap:10px}.ev{padding:50px 10px 10px;min-height:140px}.ev:before{height:54px}.ev .nm{left:10px;right:10px;font-size:9px;letter-spacing:.08em}.ev b{font-size:22px}.ev small{font-size:10.5px}.panel{padding:14px 12px}.note b{font-size:20px}.grid2{grid-template-columns:1fr 1fr}.pane{padding:18px 12px}.er{grid-template-columns:minmax(0,1fr) 62px 76px 20px}.er .hs{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/cash-envelopes/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Cash <span class="sig">envelopes</span></h1><span class="lab" id="mlab"></span></div>
+ <section class="weeks" id="weeks"></section>
+ <section class="sumrow" id="sum"></section>
+ <section class="env" id="env"></section>
+ <section class="cols">
+  <div class="panel"><div class="sec"><h2>Spend <span class="sig">cash</span></h2><span>tap an envelope to pick it</span></div>
+   <form class="form" id="f" autocomplete="off">
+    <label><span class="lab">date</span><input type="date" id="f-date" required></label>
+    <label><span class="lab">envelope</span><select id="f-e"></select></label>
+    <label><span class="lab">amount</span><input id="f-a" inputmode="decimal" placeholder="0" required></label>
+    <label><span class="lab">what</span><input id="f-w" maxlength="40"></label>
+    <button class="solid w" type="submit">Add</button>
+   </form>
+   <div class="feed" id="feed"></div></div>
+  <div class="panel"><div class="sec"><h2>Notes to <span class="sig">ask for</span></h2><span id="ntitle"></span></div><div class="notes" id="notes"></div>
+   <p class="foot">Each week's amounts are rounded to 5 so they're easy with notes; the last week takes the rest.</p></div>
+ </section>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2>Your <span class="sig">envelopes</span></h2>
+ <div class="er hd"><span>envelope</span><span class="r">each month</span><span>kind</span><span class="r hs">carried in</span><span></span></div>
+ <div id="elist"></div><button class="addc" id="adde">+ envelope</button>
+ <div class="grid2" style="margin-top:16px">
+  <label><span class="lab">Your name</span><input id="s-who" maxlength="20" autocomplete="off"></label>
+  <label><span class="lab">Currency</span><select id="s-cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+  <label><span class="lab">Month</span><input id="s-m" type="month"></label>
+  <label><span class="lab">Stuffing days</span><select id="s-n"><option>4</option><option>5</option></select></label>
+ </div>
+ <div class="acts"><button class="solid" id="copy">Copy my data</button><button id="load">Load data</button><button id="newm">New month</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button id="s-x">Close</button></div>
+ <p class="foot">Spend envelopes are for this month; sinking envelopes build up for later. "New month" moves to the next month and carries what's left of each envelope. Saved on this device only. A tool for organising your cash, not financial advice.</p>
+</div></div>
+<script>
+const KEY="planbymee-cash-envelopes";
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const $=id=>document.getElementById(id);
+let uid=1;const nid=p=>p+Date.now().toString(36)+(uid++);
+const num=v=>{if(v==null||v==="")return null;const n=parseFloat(String(v).replace(/[^0-9,.\-]/g,"").replace(",","."));return isNaN(n)?null:n};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>{const n=Math.round((v||0)*100)/100;const d=Math.abs(n%1)>0.001;return (n<0?"-":"")+(S.cur||"€")+" "+Math.abs(n).toLocaleString("en-GB",{minimumFractionDigits:d?2:0,maximumFractionDigits:2})};
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const TODAY=iso(new Date());
+const curYM=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)};
+function demo(){const ym=curYM();const E=[["Groceries",400,"spend",15],["Fuel",160,"spend",0],["Eating out",120,"spend",0],["Fun money",80,"spend",0],["Personal care",60,"spend",0],["Household",50,"spend",5],["Gifts",100,"sinking",220],["Car repairs",60,"sinking",180],["Holidays",150,"sinking",300]].map(([n,b,k,c])=>({id:nid("e"),n,b,k,c}));
+  const id=n=>E.find(e=>e.n==n).id;const P=[[1,"Groceries","weekly shop",86],[2,"Fuel","fuel",52],[3,"Eating out","lunch out",18],[4,"Fun money","cinema",22],[5,"Groceries","market",34],[6,"Household","cleaning things",19],[7,"Personal care","haircut",28],[8,"Groceries","top-up shop",62],[9,"Eating out","pizza night",28],[10,"Fuel","fuel",25],[11,"Gifts","birthday present",45],[12,"Fun money","books",14],[12,"Groceries","bakery",9.5],[13,"Eating out","coffee with Anna",7.5]];
+  const sp=P.map(([d,e,w,a])=>({id:nid("s"),date:ym+"-"+pad(d),e:id(e),w,a})).filter(s=>s.date<=TODAY);
+  const done=[1,8,15,22,29].map(d=>ym+"-"+pad(d)<=TODAY);done.length=5;const dn=[true,true,false,false,false].map((v,i)=>v&&done[i]);
+  return {v:1,who:"Sofia",cur:"€",ym,n:4,env:E,spends:sp,done:dn,sample:true}}
+function blank(){return {v:1,who:"",cur:"€",ym:curYM(),n:4,env:[{id:nid("e"),n:"Groceries",b:null,k:"spend",c:0}],spends:[],done:[false,false,false,false,false]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.env)||!Array.isArray(S.spends))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const plan=(e,k)=>{const A=+e.b||0,n=S.n||4;if(!A||k>=n)return 0;const base=Math.round(A/n/5)*5;return k<n-1?base:A-base*(n-1)};
+const inMonth=s=>s.date.slice(0,7)==S.ym;
+let pick=null;
+function render(){save();
+  const n=S.n||4,[yy,mm]=S.ym.split("-").map(Number);$("mlab").textContent=MONL[mm-1]+" "+yy+" · not financial advice";
+  document.documentElement.style.setProperty("--n",n);
+  const wtot=k=>S.env.reduce((a,e)=>a+plan(e,k),0);const nextk=Array.from({length:n},(_,k)=>k).find(k=>!S.done[k]);
+  $("weeks").innerHTML=Array.from({length:n},(_,k)=>{const d=new Date(yy,mm-1,1+7*k);return `<button class="wk${S.done[k]?" on":""}${k===nextk?" next":""}" data-w="${k}"><span class="k">week ${k+1} · ${d.getDate()} ${MON[d.getMonth()]}</span><b class="num">${money(wtot(k))}</b><small><span>${S.done[k]?"stuffed ✓":"tap when stuffed"}</span></small></button>`}).join("");
+  const stuffed=e=>Array.from({length:n},(_,k)=>S.done[k]?plan(e,k):0).reduce((a,b)=>a+b,0);
+  const spent=e=>S.spends.filter(s=>s.e==e.id&&inMonth(s)).reduce((a,s)=>a+(+s.a||0),0);
+  const T=S.env.reduce((a,e)=>a+(+e.b||0),0),ST=S.env.reduce((a,e)=>a+stuffed(e),0),SP=S.env.reduce((a,e)=>a+spent(e),0),C=S.env.reduce((a,e)=>a+(+e.c||0),0);
+  $("sum").innerHTML=`<div class="tile p"><span class="k">${esc(S.who?S.who+" · ":"")}cash this month</span><b class="num">${money(T)}</b><small>${money(ST)} stuffed so far</small></div>
+   <div class="tile"><span class="k">spent</span><b class="num">${money(SP)}</b><small>${S.spends.filter(inMonth).length} cash spends</small></div>
+   <div class="tile"><span class="k">left in envelopes</span><b class="num">${money(C+ST-SP)}</b><small>incl. ${money(C)} carried in</small></div>
+   <div class="tile"><span class="k">still to stuff</span><b class="num">${money(T-ST)}</b><small>${nextk==null?"all weeks done":"next: week "+(nextk+1)}</small></div>`;
+  $("env").innerHTML=S.env.map(e=>{const st=stuffed(e),sp=spent(e),left=(+e.c||0)+st-sp,den=(+e.c||0)+st;return `<button class="ev${e.k=="sinking"?" sink":""}${left<0?" neg":""}" data-e="${e.id}"><span class="nm"><span>${esc(e.n||"Envelope")}</span><i>${e.k}</i></span><b class="num">${money(left)}</b><div class="bar3"><i style="width:${den>0?Math.max(0,Math.min(100,left/den*100)):0}%"></i></div><small>spent ${money(sp)} of ${money(e.b)}</small></button>`}).join("");
+  const sel=pick||$("f-e").value;$("f-e").innerHTML=S.env.map(e=>`<option value="${e.id}">${esc(e.n||"Envelope")}</option>`).join("");if(sel&&S.env.some(e=>e.id==sel))$("f-e").value=sel;
+  const L=S.spends.filter(inMonth).sort((a,b)=>a.date<b.date?1:-1),nm=id=>(S.env.find(e=>e.id==id)||{}).n||"–";
+  $("feed").innerHTML=L.length?L.map(s=>`<div class="line"><span class="d num">${+s.date.slice(8)} ${MON[+s.date.slice(5,7)-1]}</span><span>${esc(nm(s.e))}<small>${esc(s.w||"")}</small></span><span class="r num">${money(s.a)}</span><button class="x" data-rm="${s.id}" aria-label="remove">×</button></div>`).join(""):`<p class="lab">No cash spends this month yet.</p>`;
+  const kk=nextk==null?n-1:nextk,tt=wtot(kk);$("ntitle").textContent=`week ${kk+1}: ${money(tt)}`;
+  let r=tt;const D=[50,20,10,5].map(d=>{const c=Math.floor(r/d+1e-9);r-=c*d;return [d,c]});
+  $("notes").innerHTML=D.map(([d,c])=>`<div class="note"><b class="num">${c}</b><span>× ${S.cur} ${d}</span></div>`).join("")+`<div class="note"><b class="num">${money(r).replace(S.cur+" ","")}</b><span>in coins</span></div>`;
+  if($("sh").classList.contains("on"))elist()}
+function elist(){$("elist").innerHTML=S.env.map((e,i)=>`<div class="er" data-i="${i}"><input data-k="n" value="${esc(e.n)}" placeholder="envelope" aria-label="envelope"><input class="r" data-k="b" inputmode="decimal" value="${e.b??""}" aria-label="each month"><select data-k="k" aria-label="kind"><option ${e.k=="spend"?"selected":""}>spend</option><option ${e.k=="sinking"?"selected":""}>sinking</option></select><input class="r hs" data-k="c" inputmode="decimal" value="${e.c??""}" aria-label="carried in"><button class="x" data-rme="${i}" aria-label="remove">×</button></div>`).join("")}
+$("weeks").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const k=+b.dataset.w;S.done[k]=!S.done[k];render()});
+$("env").addEventListener("click",e=>{const b=e.target.closest("[data-e]");if(!b)return;pick=b.dataset.e;$("f-e").value=pick;$("f-a").focus()});
+$("f").addEventListener("submit",e=>{e.preventDefault();const a=num($("f-a").value);if(a==null)return;S.spends.push({id:nid("s"),date:$("f-date").value||TODAY,e:$("f-e").value,w:$("f-w").value.trim(),a:Math.abs(a)});$("f-a").value="";$("f-w").value="";render()});
+$("feed").addEventListener("click",e=>{const x=e.target.closest("[data-rm]");if(!x)return;S.spends=S.spends.filter(s=>s.id!=x.dataset.rm);render()});
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-cur").value=S.cur;$("s-m").value=S.ym;$("s-n").value=S.n||4;elist();$("sh").classList.add("on")};
+$("elist").addEventListener("change",e=>{const r=e.target.closest("[data-i]");if(!r)return;const it=S.env[+r.dataset.i],k=e.target.dataset.k;it[k]=(k=="b"||k=="c")?num(e.target.value):e.target.value;save()});
+$("elist").addEventListener("click",e=>{const b=e.target.closest("[data-rme]");if(!b)return;const it=S.env[+b.dataset.rme];if(S.spends.some(s=>s.e==it.id)&&!confirm("Remove this envelope and its spends?"))return;S.spends=S.spends.filter(s=>s.e!=it.id);S.env.splice(+b.dataset.rme,1);save();elist()});
+$("adde").onclick=()=>{S.env.push({id:nid("e"),n:"",b:null,k:"spend",c:0});save();elist();const r=[...$("elist").querySelectorAll("[data-i]")].pop();r&&r.querySelector("input").focus()};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-who").oninput=e=>{S.who=e.target.value.trim();save()};$("s-cur").onchange=e=>{S.cur=e.target.value;save()};$("s-m").onchange=e=>{if(e.target.value)S.ym=e.target.value;save()};$("s-n").onchange=e=>{S.n=+e.target.value;save()};
+$("newm").onclick=()=>{if(!confirm("Move to the next month and carry over what's left in each envelope?"))return;const n=S.n||4;
+  S.env.forEach(e=>{const st=Array.from({length:n},(_,k)=>S.done[k]?plan(e,k):0).reduce((a,b)=>a+b,0),sp=S.spends.filter(s=>s.e==e.id&&inMonth(s)).reduce((a,s)=>a+(+s.a||0),0);e.c=Math.round(((+e.c||0)+st-sp)*100)/100});
+  const [y,m]=S.ym.split("-").map(Number);const d=new Date(y,m,1);S.ym=d.getFullYear()+"-"+pad(d.getMonth()+1);S.done=[false,false,false,false,false];$("s-m").value=S.ym;elist();render()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.env)||!Array.isArray(o.spends))throw 0;S=o;close()}catch(e){alert("That doesn't look like Cash Envelopes data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own envelopes?")){S=blank();elist();render()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();elist();render()}};
+$("f-date").value=TODAY;
+render();
+</script>
+</body>
+</html>

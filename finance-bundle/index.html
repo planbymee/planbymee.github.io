@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Bundle · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.hero{margin:22px 0 10px}.hero h1{font-size:clamp(44px,7vw,78px)}.hero h1 .sig{font-size:.72em;margin-left:.12em}
+.hero p{max-width:640px;color:var(--mute);margin:12px 0 0;font-size:16px}
+.note{background:var(--mist);border-radius:18px;padding:14px 18px;margin:18px 0 6px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}.chips a{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:#fff}
+h2.g{font-size:clamp(28px,4vw,38px);margin:38px 0 14px;scroll-margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.t{background:#fff;border:1px solid var(--soft);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.t img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:left top;display:block;border-bottom:1px solid var(--soft);background:var(--soft)}
+.t .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.t .n{font-size:11px;letter-spacing:.16em;color:var(--blue);font-weight:700}
+.t h3{font-size:22px}.t p{margin:0;color:var(--mute);font-size:13.5px;flex:1}
+.t .a{display:flex;gap:8px;margin-top:8px}.t .a a{flex:1;text-align:center;text-decoration:none;font-size:13px;border-radius:99px;min-height:38px;display:flex;align-items:center;justify-content:center;border:1px solid var(--plum);color:var(--plum)}
+.t .a a.s{background:var(--plum);color:#fff}
+footer{text-align:center;padding:40px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+</style></head><body><div class="wrap">
+<div class="bar"><div class="logo">planbymee</div><div class="r"><span class="pill num" id="cnt"></span></div></div>
+<div class="hero"><h1>Finance <span class="sig">bundle</span></h1>
+<p>Every money template in one place. Open the web app to start right away, or the guide to see how each one works.</p>
+<div class="chips" id="chips"></div></div>
+<div class="note">Each template opens with an example. Your numbers stay on your device. These are planners for your own numbers, not financial, tax or investment advice.</div>
+<div id="list"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+</div>
+<script>
+const T=[{"n": "01", "group": "Budgets", "title": "Annual Budget", "desc": "12 months, income, bills, expenses, savings and a yearly overview", "web": "../", "guide": "../guide.html"}, {"n": "02", "group": "Budgets", "title": "50/30/20 Budget", "desc": "Needs, wants and savings split automatically from your income", "web": "../50-30-20/", "guide": "../50-30-20/guide.html"}, {"n": "03", "group": "Budgets", "title": "Couples Budget", "desc": "Two incomes, shared bills, who paid what, fair split", "web": "../couples/", "guide": "../couples/guide.html"}, {"n": "11", "group": "Budgets", "title": "Monthly Budget", "desc": "One month at a time: income, bills, expenses, savings", "web": "../monthly-budget/", "guide": "../monthly-budget/guide.html"}, {"n": "12", "group": "Budgets", "title": "Monthly Budget v2", "desc": "Monthly budget with category goals and spending charts", "web": "../monthly-budget-v2/", "guide": "../monthly-budget-v2/guide.html"}, {"n": "13", "group": "Budgets", "title": "Simple Budget", "desc": "The easiest budget: one page, income minus spending", "web": "../simple-budget/", "guide": "../simple-budget/guide.html"}, {"n": "14", "group": "Budgets", "title": "Annual Budget v2", "desc": "Year at a glance with category budgets vs actuals", "web": "../annual-budget-v2/", "guide": "../annual-budget-v2/guide.html"}, {"n": "15", "group": "Budgets", "title": "Annual Planner", "desc": "Yearly plan by category with month columns", "web": "../annual-planner/", "guide": "../annual-planner/guide.html"}, {"n": "08", "group": "Budgets", "title": "Paycheck Budget", "desc": "Every payday of the year, bills on the right paycheck, short ones flagged", "web": "../paycheck-budget/", "guide": "../paycheck-budget/guide.html"}, {"n": "16", "group": "Budgets", "title": "Paycheck Split", "desc": "Two paydays a month: categories split by paycheck, log, calendar and subscriptions", "web": "../paycheck-split/", "guide": "../paycheck-split/guide.html"}, {"n": "17", "group": "Budgets", "title": "Paycheck Planner", "desc": "Paycheck plan with sinking funds and debt lines", "web": "../paycheck-planner/", "guide": "../paycheck-planner/guide.html"}, {"n": "18", "group": "Budgets", "title": "Zero-Based Budget", "desc": "Give every euro a job, paid twice a month", "web": "../zero-based/", "guide": "../zero-based/guide.html"}, {"n": "19", "group": "Budgets", "title": "Weekly Zero-Based Budget", "desc": "Give every euro a job, paid weekly", "web": "../weekly-zero/", "guide": "../weekly-zero/guide.html"}, {"n": "09", "group": "Track your money", "title": "Bill Tracker", "desc": "Every bill with due date, paid yes/no and monthly totals", "web": "../bill-tracker/", "guide": "../bill-tracker/guide.html"}, {"n": "10", "group": "Track your money", "title": "Bill Calendar", "desc": "Bills on a calendar view, month by month", "web": "../bill-calendar/", "guide": "../bill-calendar/guide.html"}, {"n": "20", "group": "Track your money", "title": "Income & Expenses Tracker", "desc": "Log money in and out, monthly totals and charts", "web": "../income-expenses/", "guide": "../income-expenses/guide.html"}, {"n": "21", "group": "Track your money", "title": "Cash Flow Tracker", "desc": "Income and expenses by category with yearly summary", "web": "../cash-flow/", "guide": "../cash-flow/guide.html"}, {"n": "24", "group": "Track your money", "title": "Expense Tracker", "desc": "Daily spending log, a calendar of the month against a daily allowance, and every category against its budget", "web": "../expense-tracker/", "guide": "../expense-tracker/guide.html"}, {"n": "25", "group": "Track your money", "title": "Subscription Tracker", "desc": "Every subscription with its real monthly and yearly cost, the next renewals and every charge of the year", "web": "../subscriptions/", "guide": "../subscriptions/guide.html"}, {"n": "06", "group": "Save", "title": "Savings Challenges", "desc": "52 weeks, 100 envelopes, no-spend days", "web": "../savings/", "guide": "../savings/guide.html"}, {"n": "22", "group": "Save", "title": "Sinking Funds Planner", "desc": "Save for planned expenses, fund by fund", "web": "../sinking-funds/", "guide": "../sinking-funds/guide.html"}, {"n": "23", "group": "Save", "title": "Savings Pots Tracker", "desc": "Savings pots with goals, every move in and out, a dashboard and one pot month by month", "web": "../savings-pots/", "guide": "../savings-pots/guide.html"}, {"n": "30", "group": "Save", "title": "Emergency Fund", "desc": "Essentials, a goal in months you choose, milestones, deposits and withdrawals, forecast to the goal", "web": "../emergency-fund/", "guide": "../emergency-fund/guide.html"}, {"n": "31", "group": "Save", "title": "Cash Stuffing Envelopes", "desc": "Up to 12 envelopes (spend or sinking), weekly stuffing plan rounded for notes, notes to ask for, cash log, what's left", "web": "../cash-envelopes/", "guide": "../cash-envelopes/guide.html"}, {"n": "07", "group": "Debt and loans", "title": "Debt Payoff", "desc": "Snowball or avalanche, debt-free date, schedule, interest saved", "web": "../debt-payoff/", "guide": "../debt-payoff/guide.html"}, {"n": "28", "group": "Debt and loans", "title": "Loan and Mortgage Calculator", "desc": "Monthly payment, full schedule, extra and one-off payments, years with vs without extras", "web": "../loan/", "guide": "../loan/guide.html"}, {"n": "29", "group": "Debt and loans", "title": "Credit Card Payoff", "desc": "Up to 8 cards, avalanche, snowball or your order, payoff month per card and interest saved vs minimums", "web": "../credit-cards/", "guide": "../credit-cards/guide.html"}, {"n": "05", "group": "Grow and plan", "title": "Net Worth Tracker", "desc": "Assets and debts month by month, net worth trend and milestones", "web": "../net-worth/", "guide": "../net-worth/guide.html"}, {"n": "26", "group": "Grow and plan", "title": "Investment Portfolio", "desc": "Holdings, every trade, value and gain from your prices, and your split vs the one you chose", "web": "../portfolio/", "guide": "../portfolio/guide.html"}, {"n": "27", "group": "Grow and plan", "title": "Dividend Tracker", "desc": "What pays you, every dividend with its tax, and each month vs expected and your income goal", "web": "../dividends/", "guide": "../dividends/guide.html"}, {"n": "32", "group": "Grow and plan", "title": "FIRE Calculator", "desc": "Savings rate, FI number, years to FI, lean/coast/fat, year-by-year path, savings-rate scenarios, milestones", "web": "../fire/", "guide": "../fire/guide.html"}, {"n": "33", "group": "Grow and plan", "title": "Retirement Planner", "desc": "Up to 6 accounts with rising contributions, pot at retirement, year-by-year plan, income from the pot, money lasts until, other retirement ages", "web": "../retirement/", "guide": "../retirement/guide.html"}, {"n": "34", "group": "Earn and celebrate", "title": "Freelancer Budget", "desc": "Invoice log with paid ticks, tax set-aside per payment, fixed salary from a buffer, months covered, work costs, month-by-month view", "web": "../freelancer/", "guide": "../freelancer/guide.html"}, {"n": "35", "group": "Earn and celebrate", "title": "Side Hustle Income", "desc": "Up to 6 hustles side by side, one income/cost log with hours, profit per hour ranking, monthly goal, month-by-month profit by hustle", "web": "../side-hustle/", "guide": "../side-hustle/guide.html"}, {"n": "36", "group": "Earn and celebrate", "title": "Holiday Gift Budget", "desc": "People with group and budget, gift list with bought/wrapped checkboxes, holiday extras, per-person status, countdown checklist", "web": "../holiday-gifts/", "guide": "../holiday-gifts/guide.html"}];
+const groups=[...new Set(T.map(t=>t.group))];
+const slug=s=>s.toLowerCase().replace(/[^a-z]+/g,'-');
+document.getElementById('cnt').textContent=T.length+' templates';
+document.getElementById('chips').innerHTML=groups.map(g=>`<a href="#${slug(g)}">${g}</a>`).join('');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.getElementById('list').innerHTML=groups.map(g=>`<h2 class="g" id="${slug(g)}">${g}</h2><div class="grid">`+
+ T.filter(t=>t.group===g).map(t=>`<article class="t"><img src="img/${t.n}.jpg" alt="${esc(t.title)} preview" loading="lazy" width="640" height="400">
+ <div class="b"><span class="n">${t.n}</span><h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p>
+ <div class="a"><a class="s" href="${t.web}">Open app</a><a href="${t.guide}">Guide</a></div></div></article>`).join('')+'</div>').join('');
+</script></body></html>

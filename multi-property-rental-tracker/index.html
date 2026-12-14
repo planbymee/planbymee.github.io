@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-Property Rental Tracker · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><body>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.mr-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+.lobby{background:#e6e0d9;background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(96,82,75,.06) 46px 48px);border-radius:26px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.lobby-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lobby-hd h3{font:400 24px "Playfair Display",serif}.lobby-hd>span{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.mbw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;background:#60524b;border-radius:14px;padding:14px;box-shadow:inset 0 0 0 4px #3f3632}
+.mb{position:relative;background:linear-gradient(#b8b4b0,#8f8a85);border-radius:8px;padding:10px 10px 12px;cursor:pointer;border:0;text-align:left;font:inherit;color:#3f3632;min-height:150px;display:flex;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 2px #dde4e8,0 3px 0 #3f3632}
+.mb:hover{filter:brightness(1.05)}
+.mb .plate{background:#f7f5f4;border-radius:3px;padding:3px 7px;font:700 10px Aileron;letter-spacing:.1em;text-transform:uppercase;box-shadow:inset 0 0 0 1px #60524b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb .slot{position:relative;height:14px;background:#3f3632;border-radius:3px;margin-top:28px;margin-right:30px;overflow:visible}
+.mb .env{position:absolute;left:10%;right:10%;bottom:6px;height:22px;background:#fffaf2;border:1px solid #b8b4b0;border-radius:2px;transform:rotate(-3deg);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.mb .env:after{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(160deg,transparent 48%,#e6e0d9 49% 51%,transparent 52%),linear-gradient(20deg,transparent 48%,#e6e0d9 49% 51%,transparent 52%)}
+.mb .env.half{right:45%}
+.mb .flag{position:absolute;right:12px;top:34px;width:5px;height:30px;background:#3f3632;border-radius:2px;transform-origin:50% 100%;transition:transform .3s}
+.mb .flag:before{content:"";position:absolute;left:6px;top:0;width:18px;height:12px;background:#e3d9ce;border-radius:0 3px 3px 0;box-shadow:inset 0 0 0 1px #60524b}
+.mb .flag.down{transform:rotate(-90deg) translateX(-14px)}.mb .flag.down:before{background:#b8b4b0}
+.mb small{font-size:11.5px;color:#3f3632}.mb b{font:400 17px "Playfair Display",serif}
+.mb .knob{width:10px;height:10px;border-radius:50%;background:#dde4e8;box-shadow:0 0 0 2px #60524b;align-self:flex-end;margin-top:auto}
+.mb.vac{opacity:.6}
+.lobby .lg4{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.desk{background:#3f3632;color:#fff;border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.desk .k2{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:#c9d4da}
+.desk .big{font:400 40px "Playfair Display",serif;line-height:1}.desk .big small{font:400 14px Aileron;color:#c9d4da}
+.prog{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.prog i{display:block;height:100%;background:#a9b6bd;border-radius:99px}
+.chase{display:flex;flex-direction:column;gap:6px}
+.chase div{display:flex;justify-content:space-between;gap:8px;background:rgba(255,255,255,.07);border-radius:10px;padding:8px 10px;font-size:13px}
+.chase div b{font:400 15px "Playfair Display",serif}.chase div span.lt2{font:700 9.5px Aileron;letter-spacing:.1em;text-transform:uppercase;background:#e3d9ce;color:#3f3632;border-radius:99px;padding:2px 8px;align-self:center}
+.st3b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st3b div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px}.st3b b{display:block;font:400 20px "Playfair Display",serif}.st3b small{font-size:11.5px;color:#c9d4da}
+.pc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.tkt{position:relative;background:#f4efea;border-radius:10px;padding:14px 16px 14px 22px;border:1px solid #e3d9ce;overflow:hidden}
+.tkt:before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:repeating-linear-gradient(#7a8b93 0 6px,#f4efea 6px 10px)}
+.tkt h3{font-size:20px}.tkt .sub{font-size:12px;color:var(--mute)}
+.holes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:12px 0 6px}
+.hl{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0;min-height:0;cursor:pointer;font:inherit}
+.hl i{width:20px;height:20px;border-radius:50%;border:1.5px dashed #b8b4b0;display:block}
+.hl.paid i{border:0;background:#fff;box-shadow:inset 0 2px 3px rgba(63,54,50,.35)}
+.hl.part i{border:0;background:linear-gradient(90deg,#fff 50%,#e6e0d9 50%);box-shadow:inset 0 2px 3px rgba(63,54,50,.25)}
+.hl.late i{border:2px solid #60524b;background:#e3d9ce}
+.hl.off{cursor:default;opacity:.35}
+.hl small{font:700 8.5px Aileron;letter-spacing:.06em;color:var(--mute)}
+.tkt .tot2{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute);border-top:1px dashed #b8b4b0;padding-top:8px}.tkt .tot2 b{font:400 16px "Playfair Display",serif;color:#60524b}
+.towers{display:flex;gap:18px;justify-content:space-around;align-items:flex-end;overflow-x:auto;padding:10px 4px 0;min-height:300px}
+.tw{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:96px}
+.tw .stk{display:flex;gap:4px;align-items:flex-end}
+.tw .col{display:flex;flex-direction:column-reverse;gap:2px}
+.tw .bk{width:30px;height:9px;border-radius:2px;background:#a9b6bd;box-shadow:inset 0 -2px 0 rgba(63,54,50,.15)}
+.tw .col.cost .bk{background:#e3d9ce}
+.tw b{font:400 16px "Playfair Display",serif;text-align:center}.tw small{font-size:11.5px;color:var(--mute);text-align:center}
+.tl3{position:relative;display:flex;flex-direction:column;gap:10px}
+.tl3 .row{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;gap:10px;align-items:center}
+.tl3 .lane{position:relative;height:26px;background:#f7f5f4;border-radius:8px}
+.tl3 .ls{position:absolute;top:3px;bottom:3px;border-radius:6px;background:#c9d4da;font:700 10px Aileron;color:#3f3632;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.tl3 .ls.soon{background:#a9b6bd;color:#fff}.tl3 .ls.over{background:#e3d9ce}
+.tl3 .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:#60524b}
+.tl3 .yrs{display:grid;grid-template-columns:150px minmax(0,1fr) 34px;gap:10px;font:700 10px Aileron;letter-spacing:.12em;color:var(--mute)}
+.tl3 .yrs div{display:flex;justify-content:space-between}
+.tl3 .nm{font:400 16px "Playfair Display",serif}.tl3 .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.x{border:0;min-height:24px;padding:0 4px;color:var(--mute);font-size:15px;background:transparent}
+.cl2{display:flex;flex-direction:column}.cl2 .ce{display:grid;grid-template-columns:80px minmax(0,1fr) auto 26px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed #e6e0d9;font-size:13.5px}
+.cl2 .ce .t{font:400 16px "Playfair Display",serif}.cl2 .ce .t small{display:block;font:400 12px Aileron;color:var(--mute)}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:14px}
+.adds input,.adds select{width:100%;border:1px solid var(--soft);border-radius:10px;padding:8px 10px;background:var(--bg);min-height:40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+.mrn{font-size:12px;color:var(--mute);margin-top:10px}
+@media (max-width:900px){.mr-top{grid-template-columns:1fr}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}.adds button{grid-column:1/-1}.mbw{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-g{grid-template-columns:1fr}.hl i{width:16px;height:16px}.tl3 .row,.tl3 .yrs{grid-template-columns:96px minmax(0,1fr) 26px}}
+</style>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/multi-property-rental-tracker/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Property <span class="sig">portfolio</span></h1><span class="lab" id="when"></span></div>
+ <section class="mr-top">
+  <div class="lobby"><div class="lobby-hd"><h3 id="hname"></h3><span id="mnote"></span></div><div class="mbw" id="mbw"></div>
+   <div class="lg4"><span>tap a mailbox when this month's rent arrives</span><span>envelope in = paid · half = partly · flag up = late</span></div></div>
+  <div class="desk"><span class="k2" id="dk"></span><div class="big" id="big"></div><div class="prog"><i id="prog"></i></div><div class="chase" id="chase"></div><div class="st3b" id="st3b"></div></div>
+ </section>
+ <div class="seg" id="seg"><button data-v="cards" class="on">Punch cards</button><button data-v="towers">Compare</button><button data-v="leases">Leases</button><button data-v="costs">Costs</button></div>
+ <div class="view on" id="v-cards"><div class="panel"><div class="sec"><h2>Rent <span class="sig">punch cards</span></h2><span class="lab">one hole per month: punched when paid · tap a hole to change it</span></div><div class="pc-g" id="cards"></div></div></div>
+ <div class="view" id="v-towers"><div class="panel"><div class="sec"><h2>Side by <span class="sig">side</span></h2><span class="lab" id="bsum"></span></div><div class="towers" id="towers"></div><p class="mrn">Each blue brick is rent collected this year, each beige brick a cost. A planner, not tax advice.</p></div></div>
+ <div class="view" id="v-leases"><div class="panel"><div class="sec"><h2>The <span class="sig">leases</span></h2><span class="lab">last year, this year and next · the line is today</span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.2fr) 100px 140px 140px auto"><label class="lab">place<input id="p-n" maxlength="30"></label><label class="lab">type<select id="p-t"><option>flat</option><option>house</option><option>studio</option><option>room</option><option>loft</option><option>shop</option><option>office</option><option>garage</option><option>other</option></select></label><label class="lab">tenant<input id="p-ten" maxlength="40"></label><label class="lab">rent<input id="p-r" inputmode="decimal"></label><label class="lab">lease start<input id="p-s" type="date"></label><label class="lab">lease end<input id="p-e" type="date"></label><button class="solid" id="p-add">Add</button></div>
+  <div class="tl3" id="tl3"></div></div></div>
+ <div class="view" id="v-costs"><div class="panel"><div class="sec"><h2>What it <span class="sig">costs</span></h2><span class="lab" id="csum"></span></div>
+  <div class="adds" style="grid-template-columns:140px minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) 110px auto"><label class="lab">date<input id="c-d" type="date"></label><label class="lab">place<select id="c-p"></select></label><label class="lab">category<select id="c-c"><option>repairs</option><option>maintenance</option><option>insurance</option><option>property tax</option><option>utilities</option><option>management</option><option>cleaning</option><option>furnishing</option><option>legal &amp; admin</option><option>other</option></select></label><label class="lab">what<input id="c-w" maxlength="50"></label><label class="lab">amount<input id="c-a" inputmode="decimal"></label><button class="solid" id="c-add">Add</button></div>
+  <div class="cl2" id="cl2"></div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Portfolio name</span><input id="s-name" maxlength="40"></label>
+  <label><span class="lab">Currency</span><input id="s-cur" maxlength="4"></label>
+  <label><span class="lab">Rent is late after (days)</span><input id="s-grace" inputmode="numeric"></label>
+ </div>
+ <p class="foot">Add, change or remove places in Leases. Rent is expected every month a place has a tenant and a running lease. A planner, not tax or legal advice.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-multi-property-rental-tracker";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<0?null:n};
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const dt=s=>new Date(s+"T12:00");const days=s=>Math.round((dt(s)-today())/864e5);
+const fd=s=>s?dt(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit"}):"";
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const mk=(y,m)=>y+"-"+String(m+1).padStart(2,"0");
+function demo(){const Y=today().getFullYear(),M=today().getMonth(),D=(y,m,d)=>iso(new Date(y,m,d||1,12));
+ const P=[{n:"Via Roma flat",t:"flat",ten:"Giulia Neri",ls:D(Y-2,2),le:D(Y+1,1,28),r:950},{n:"Seaside studio",t:"studio",ten:"Mark Evans",ls:D(Y-1,5),le:D(Y+2,4,31),r:650},{n:"Garden house",t:"house",ten:"The Okafor family",ls:D(Y-3,8),le:D(Y+1,7,31),r:1400},{n:"City garage",t:"garage",ten:"Luca Bassi",ls:D(Y-1,1),le:iso(new Date(today().getTime()+40*864e5)),r:120},{n:"Loft 3B",t:"loft",ten:"",ls:D(Y-2,10),le:D(Y,9,31),r:1100}];
+ const pay={};for(let m=0;m<=M;m++)P.forEach(p=>{if(p.n=="Loft 3B"&&m>9)return;let a=p.r;if(m==M&&p.n=="Seaside studio")return;if(m==M&&p.n=="Garden house")a=700;pay[p.n+"|"+mk(Y,m)]={a,d:D(Y,m,m==10&&p.n=="City garage"?19:3)}});
+ const C=[[0,15,"Garden house","insurance","building insurance",420],[1,10,"Via Roma flat","repairs","kitchen tap",85],[2,20,"Loft 3B","maintenance","boiler service",110],[3,2,"Via Roma flat","management","agency fee, quarter",180],[4,12,"Seaside studio","repairs","window seal",240],[5,16,"Garden house","maintenance","gutter cleaning",130],[5,30,"Via Roma flat","property tax","first instalment",380],[6,2,"Via Roma flat","management","agency fee, quarter",180],[7,8,"City garage","repairs","door motor",160],[8,1,"Seaside studio","insurance","contents insurance",150],[9,2,"Via Roma flat","management","agency fee, quarter",180],[10,5,"Loft 3B","cleaning","end of lease clean",220],[10,18,"Loft 3B","furnishing","new sofa bed",540],[11,1,"Garden house","property tax","second instalment",460],[11,3,"Loft 3B","legal & admin","new lease draft",150]];
+ const T=iso(today());return {name:"Our",cur:"€",grace:5,places:P,pay,costs:C.map(([m,d,p,c,w,a])=>({d:D(Y,m,d),p,c,w,a})).filter(c=>c.d<=T)}}
+function blank(){return {name:"",cur:"€",grace:5,places:[],pay:{},costs:[]}}
+let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.places))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let VIEW="cards";
+const money=v=>(v<0?"-":"")+(S.cur||"")+Math.round(Math.abs(v)).toLocaleString("en-GB");
+function expected(p,y,m){const k=mk(y,m),T=today();if(!p.ten||!p.r)return false;if(new Date(y,m,1)>T)return false;if(p.ls&&p.ls.slice(0,7)>k)return false;if(p.le&&p.le.slice(0,7)<k)return false;return true}
+function cell(p,y,m){const k=p.n+"|"+mk(y,m),x=S.pay[k],ex=expected(p,y,m);if(x&&x.a>=p.r)return {st:"paid",a:x.a};if(x&&x.a>0)return {st:"part",a:x.a};if(!ex)return {st:"off",a:0};const late=today()>new Date(y,m,1+(+S.grace||5),23);return {st:late?"late":"due",a:0}}
+function pstat(p){const T=iso(today());if(!p.ten||(p.le&&p.le<T))return "vacant";if(p.le&&days(p.le)<=60)return "ends soon";return "let"}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+function render(){save();
+ const Y=today().getFullYear(),M=today().getMonth(),mname=today().toLocaleDateString("en-GB",{month:"long"});
+ const yr=S.places.map(p=>{let got=0,due=0;for(let m=0;m<=M;m++){const c=cell(p,Y,m);got+=c.a;if(expected(p,Y,m))due+=p.r}const cost=S.costs.filter(c=>c.p==p.n&&dt(c.d).getFullYear()==Y).reduce((a,c)=>a+(+c.a||0),0);return {p,got,due,cost,net:got-cost}});
+ const tg=yr.reduce((a,x)=>a+x.got,0),tc=yr.reduce((a,x)=>a+x.cost,0);
+ $("when").textContent=S.places.length+" places · "+money(tg)+" collected this year · "+money(tg-tc)+" net";
+ $("hname").innerHTML=(S.name?esc(S.name):"The")+" <span class=\"sig\">mailboxes</span>";
+ $("mnote").textContent=mname+" "+Y;
+ $("mbw").innerHTML=S.places.map((p,k)=>{const c=cell(p,Y,M),vac=pstat(p)=="vacant";return `<button class="mb${vac?" vac":""}" data-box="${k}"><span class="plate">${esc(p.n)}</span><span class="slot">${c.st=="paid"?`<span class="env"></span>`:c.st=="part"?`<span class="env half"></span>`:""}</span><span class="flag${c.st=="late"||c.st=="part"?"":" down"}"></span><b>${vac?"vacant":money(p.r)}</b><small>${vac?esc(p.t):esc(p.ten)}</small><small>${c.st=="paid"?"rent in ✓":c.st=="part"?money(c.a)+" of "+money(p.r):c.st=="late"?"late":c.st=="due"?"due":"no rent due"}</small><span class="knob"></span></button>`}).join("")||`<p class="lab" style="color:#e6e0d9">Add your places in Leases.</p>`;
+ // desk
+ let due=0,got=0;const ch=[];S.places.forEach(p=>{if(expected(p,Y,M)||S.pay[p.n+"|"+mk(Y,M)]){const c=cell(p,Y,M);if(expected(p,Y,M))due+=p.r;got+=c.a;if(c.st=="late"||c.st=="part"||c.st=="due")ch.push([p,c])}});
+ $("dk").textContent="this month · "+mname;$("big").innerHTML=money(got)+` <small>of ${money(due)} collected</small>`;$("prog").style.width=(due?Math.min(100,got/due*100):0)+"%";
+ $("chase").innerHTML=ch.map(([p,c])=>`<div><span><b>${esc(p.ten||p.n)}</b><br><small style="color:#c9d4da">${esc(p.n)} · ${c.st=="part"?money(p.r-c.a)+" missing":money(p.r)}</small></span><span class="lt2">${c.st=="part"?"partly":c.st}</span></div>`).join("")||`<div><span>Every rent is in this month.</span></div>`;
+ $("st3b").innerHTML=`<div><b>${money(tg)}</b><small>collected this year</small></div><div><b>${money(tc)}</b><small>costs this year</small></div><div><b>${S.places.filter(p=>pstat(p)=="vacant").length}</b><small>vacant</small></div>`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));
+ ["cards","towers","leases","costs"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ const cp=$("c-p").value;$("c-p").innerHTML=S.places.map(p=>`<option${p.n==cp?" selected":""}>${esc(p.n)}</option>`).join("");
+ // punch cards
+ $("cards").innerHTML=yr.map(({p,got,due},k)=>`<div class="tkt"><h3>${esc(p.n)}</h3><span class="sub">${esc(p.t)} · ${p.ten?esc(p.ten):"vacant"} · ${money(p.r)} a month</span><div class="holes">${MS.map((m,i)=>{const c=cell(p,Y,i);return `<button class="hl ${c.st}" ${c.st=="off"&&i>M?"disabled":""} data-hole="${k}|${i}" title="${m} · ${c.st}"><i></i><small>${m}</small></button>`}).join("")}</div><div class="tot2"><span>collected <b>${money(got)}</b></span><span>${due>got?money(due-got)+" missing":"all in"}</span></div></div>`).join("")||`<p class="lab">No places yet.</p>`;
+ // towers
+ const brick=Math.max(50,Math.ceil(Math.max(1,...yr.map(x=>x.got))/30/50)*50),nb=v=>v>0?Math.max(1,Math.round(v/brick)):0;
+ $("bsum").textContent="one brick = "+money(brick);
+ $("towers").innerHTML=yr.map(x=>`<div class="tw"><div class="stk"><div class="col">${"<span class='bk'></span>".repeat(nb(x.got))}</div><div class="col cost">${"<span class='bk'></span>".repeat(nb(x.cost))}</div></div><b>${money(x.net)}</b><small>${esc(x.p.n)}<br>${money(x.got)} in · ${money(x.cost)} out</small></div>`).join("")||`<p class="lab">No places yet.</p>`;
+ // leases
+ const a=new Date(Y-1,0,1).getTime(),b=new Date(Y+2,0,1).getTime(),pos=s=>Math.max(0,Math.min(100,(dt(s).getTime()-a)/(b-a)*100)),nowp=(today().getTime()-a)/(b-a)*100;
+ $("tl3").innerHTML=`<div class="yrs"><span></span><div><span>${Y-1}</span><span>${Y}</span><span>${Y+1}</span><span></span></div><span></span></div>`+S.places.map((p,k)=>{const st=pstat(p),l=p.ls?pos(p.ls):0,r=p.le?pos(p.le):100;
+  return `<div class="row"><span class="nm">${esc(p.n)}<small>${p.ten?esc(p.ten):"vacant"} · ${st}</small></span><div class="lane">${p.ls?`<span class="ls ${st=="ends soon"?"soon":st=="vacant"?"over":""}" style="left:${l}%;width:${Math.max(2,r-l)}%">${p.le?"until "+fd(p.le):"open"}</span>`:""}<span class="now" style="left:${nowp}%"></span></div><button class="x" data-pdel="${k}" aria-label="remove">×</button></div>`}).join("");
+ // costs
+ const cl=S.costs.map((c,k)=>[c,k]).sort((a,b)=>b[0].d.localeCompare(a[0].d));
+ $("csum").textContent=money(tc)+" this year · "+S.costs.length+" costs";
+ $("cl2").innerHTML=cl.map(([c,k])=>`<div class="ce"><span>${fd(c.d)}</span><span class="t">${esc(c.w||c.c)}<small>${esc(c.p)} · ${esc(c.c)}</small></span><span>${money(c.a)}</span><button class="x" data-cdel="${k}" aria-label="remove">×</button></div>`).join("")||`<p class="lab" style="padding:12px 0">No costs yet.</p>`;
+}
+function setPaid(p,y,m){const k=p.n+"|"+mk(y,m),c=cell(p,y,m);if(c.st=="paid"){delete S.pay[k];toast(p.n+" · "+MS[m]+" unpaid")}else{S.pay[k]={a:p.r,d:iso(today())};toast(p.n+" · "+MS[m]+" rent in")}}
+document.addEventListener("click",e=>{const bx=e.target.closest("[data-box]");if(bx){const p=S.places[+bx.dataset.box];if(pstat(p)=="vacant"&&!S.pay[p.n+"|"+mk(today().getFullYear(),today().getMonth())]){toast(p.n+" is vacant");return}setPaid(p,today().getFullYear(),today().getMonth());render();return}
+ const h=e.target.closest("[data-hole]");if(h){const [k,m]=h.dataset.hole.split("|").map(Number),p=S.places[k];if(m>today().getMonth())return;setPaid(p,today().getFullYear(),m);render();return}
+ const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.v){VIEW=d.v;render();return}
+ if(d.pdel!=null){if(confirm("Remove this place? Its rents and costs stay in your data.")){S.places.splice(+d.pdel,1);render()}return}
+ if(d.cdel!=null){if(confirm("Remove this cost?")){S.costs.splice(+d.cdel,1);render()}return}
+});
+$("p-add").onclick=()=>{const n=$("p-n").value.trim();if(!n)return;if(S.places.some(p=>p.n==n)){toast("That name is already used");return}S.places.push({n,t:$("p-t").value,ten:$("p-ten").value.trim(),r:num($("p-r").value)||0,ls:$("p-s").value,le:$("p-e").value});["p-n","p-ten","p-r","p-s","p-e"].forEach(id=>$(id).value="");render()};
+$("c-add").onclick=()=>{const a=num($("c-a").value),p=$("c-p").value;if(!a||!p)return;S.costs.push({d:$("c-d").value||iso(today()),p,c:$("c-c").value,w:$("c-w").value.trim(),a});["c-d","c-w","c-a"].forEach(id=>$(id).value="");render()};
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-cur").value=S.cur||"";$("s-grace").value=S.grace||5;$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("s-cur").addEventListener("input",e=>{S.cur=e.target.value.trim();save()});
+$("s-grace").addEventListener("input",e=>{S.grace=Math.min(28,num(e.target.value)||5);save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.places))throw 0;S=o;close()}catch(e){alert("That doesn't look like Property Portfolio data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own places?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>

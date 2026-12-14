@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep Cleaning · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.row{display:grid;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.row.cr{grid-template-columns:minmax(0,1fr) 84px 100px 26px}.row.ex{grid-template-columns:minmax(0,1fr) 78px 98px 92px 26px}
+.row.bl{grid-template-columns:minmax(0,1fr) auto}.row.ac{grid-template-columns:52px minmax(0,1fr) 64px 24px 26px}.row.tk{grid-template-columns:24px minmax(0,1fr) 86px 26px}
+.row .nm{font:400 15.5px "Playfair Display",serif;line-height:1.2;min-width:0}.row .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.row input:not([type=checkbox]),.row select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.row select{border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 8px;font:400 12.5px Aileron}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#788991}
+.row.off .nm{color:var(--mute);font-style:italic}.row.done .nm{color:var(--mute);text-decoration:line-through}
+.x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) auto}
+.adds input,.adds select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.room{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}.room h3{margin:0 0 6px;font:400 17px "Playfair Display",serif}
+.room .bd{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.room .who{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.room .who span{background:var(--mist);border-radius:99px;padding:3px 9px;font-size:12px}.room .who span.free{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.room.over{border-color:var(--late)}
+.day{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.tm{font:700 13px Aileron;color:var(--plum)}
+.ph{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.ph .tr{height:8px;border-radius:99px;background:#efebe7;overflow:hidden}.ph .tr i{display:block;height:100%;background:#a9b6bd;border-radius:99px}
+.st{font-size:11px;font-weight:700}.okc{color:#788991}.late{color:var(--late)}.mistb{background:var(--mist);border-radius:99px;padding:2px 8px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.row.ex{grid-template-columns:minmax(0,1fr) 78px 26px}.row.ex .sel{grid-column:1/-1;order:9;display:grid;grid-template-columns:1fr 1fr;gap:8px}.row.cr{grid-template-columns:minmax(0,1fr) 80px 26px}.row.cr .rmsel{grid-column:1/-1;order:9}}
+.row.ex .sel{display:contents}
+@media(max-width:900px){.row.ex .sel{display:grid}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.gc h3{margin:0;font:400 16px "Playfair Display",serif}.gc .fr{font-size:12px;color:var(--mute)}.gc label{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.gc.ok{background:#fbfaf9}.gc.ok h3{color:var(--mute)}.gc .top{display:flex;justify-content:space-between;align-items:start;gap:6px}
+.bar2{height:8px;border-radius:99px;background:#efebe7;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:#a9b6bd;border-radius:99px}.bar2 i.over{background:var(--late)}
+.row.gu{grid-template-columns:minmax(0,1fr) 56px 56px 92px 26px}.row.cat{grid-template-columns:minmax(0,1fr) 80px}.row.wi{grid-template-columns:minmax(0,1fr) 64px 120px 26px}
+@media(max-width:900px){.row.gu{grid-template-columns:minmax(0,1fr) 48px 48px 26px}.row.gu select{grid-column:1/-1;order:9}.row.wi{grid-template-columns:minmax(0,1fr) 64px 26px}.row.wi select{grid-column:1/-1;order:9}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips button{min-height:32px;border-radius:99px;padding:0 13px;font-size:12.5px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.shop{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.row.it{grid-template-columns:24px minmax(0,1fr) 54px 84px 26px}.row.ds{grid-template-columns:24px minmax(0,1fr) 60px 70px 26px}.row.dy{grid-template-columns:56px minmax(0,1fr) 26px}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0ece8}.step .wh{font:700 11px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}.step .wh small{display:block;font:400 11px Aileron;letter-spacing:0;text-transform:none;color:var(--mute)}
+.step .row{border:0;padding:3px 0}
+@media(max-width:900px){.row.it{grid-template-columns:24px minmax(0,1fr) 84px 26px}.row.it .q{display:none}.step{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}.vc.off{background:#fbfaf9}.vc.off h3{color:var(--mute)}
+.vc h3{margin:0;font:400 16px "Playfair Display",serif}.vc .top{display:flex;justify-content:space-between;align-items:start}.vc .fr{font-size:12px;color:var(--mute)}
+.vc .ln2{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.vc label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.vc input[type=checkbox]{width:17px;height:17px;accent-color:#788991}.vc input.q{width:84px;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right}
+.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 70px 26px}.row.ev{grid-template-columns:56px minmax(0,1fr) 26px}
+.row.ev.sp{background:#f4efea;border-radius:10px}
+@media(max-width:900px){.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 26px}.row.ex2 .est{display:none}}
+</style><style>
+.mh{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
+.mt{background:#fff;border:1px solid var(--soft);border-radius:26px;padding:18px 20px}
+.mt .k2{font:700 10.5px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.jars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:10px}
+.jar{position:relative;height:104px;border-radius:18px;border:1px solid var(--soft);background:var(--bg);overflow:hidden;cursor:pointer;padding:0;text-align:left;color:var(--plum)}
+.jar .lv{position:absolute;left:0;right:0;bottom:0;background:#c9d4da;transition:height .3s}
+.jar.past .lv{background:#a9b6bd}
+.jar.late{border-color:#e3d9ce;border-width:2px}.jar.late .tx small:after{content:" · late";color:var(--late);font-weight:700}
+.jar .tx{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:9px 10px}
+.jar .tx b{font:400 20px "Playfair Display",serif}
+.jar .tx small{font-size:11px;color:var(--plum)}
+.jar.sel{border:2px solid var(--plum)}
+.jar.now:after{content:"now";position:absolute;top:8px;right:9px;font:700 9px Aileron;letter-spacing:.1em;text-transform:uppercase;background:var(--plum);color:#fff;padding:2px 6px;border-radius:99px}
+.yr b.big{display:block;font:400 64px/1 "Playfair Display",serif;margin:8px 0 2px}
+.yr .sg{font:400 28px "Mrs Saint Delafield",cursive;color:#8e9ba2}
+.seas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.se{background:var(--bg);border-radius:14px;padding:10px;text-align:center}
+.se b{display:block;font:400 18px "Playfair Display",serif}
+.se small{font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.se .vb{height:40px;display:flex;align-items:flex-end;justify-content:center;margin:6px 0}
+.se .vb i{display:block;width:14px;border-radius:5px 5px 0 0;background:#7a8b93}
+.se.on{background:var(--mist)}
+.yrstats{display:flex;gap:18px;margin-top:12px;font-size:12.5px;color:var(--mute)}
+.yrstats b{display:block;font:400 22px "Playfair Display",serif;color:var(--plum)}
+.rgrid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.rb{background:#fff;border:1px solid var(--soft);border-radius:22px;padding:14px}
+.rb h3{font:400 22px "Playfair Display",serif;display:flex;justify-content:space-between;align-items:baseline}
+.rb h3 span{font:400 12px Aileron;color:var(--mute)}
+.job{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg);border:1px solid var(--soft);border-radius:14px;padding:10px 12px;margin-top:8px;color:var(--plum);min-height:56px}
+.job .c{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid #c9d4da;display:grid;place-items:center;color:#fff;font-size:13px}
+.job.ok{background:var(--mist);border-color:var(--mist)}.job.ok .c{background:#7a8b93;border-color:#7a8b93}.job.ok b{text-decoration:line-through;color:var(--mute)}
+.job.late{border-color:#e3d9ce;background:#f7f5f4}
+.job b{display:block;font:400 15px "Playfair Display",serif;line-height:1.2}
+.job small{font-size:11.5px;color:var(--mute)}
+.gantt{overflow-x:auto}
+.gt{display:grid;grid-template-columns:minmax(190px,1.6fr) 90px repeat(12,minmax(30px,1fr)) 54px 26px;gap:4px;align-items:center;min-width:820px;padding:4px 0;border-bottom:1px solid #f3efec}
+.gt.hd{font:700 10px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border:0}
+.gt.hd span{text-align:center}.gt.hd span:first-child,.gt.hd span:nth-child(2){text-align:left}
+.gt.hd .now{background:var(--plum);color:#fff;border-radius:8px;padding:3px 0}
+.gt .nm{font:400 14.5px "Playfair Display",serif;line-height:1.15}
+.gt .nm small{display:block;font:400 11px Aileron;color:var(--mute)}
+.gt .fq{font-size:11.5px;color:var(--mute)}
+.gt .cell{height:26px;border-radius:8px;background:transparent;border:0;padding:0;min-height:0}
+.gt .cell.due{background:var(--soft);cursor:pointer}
+.gt .cell.due.late{background:#e3d9ce}
+.gt .cell.due.ok{background:#7a8b93}
+.gt .cell.due.ok:after{content:"✓";color:#fff;font-size:12px}
+.gt .pc{font:400 15px "Playfair Display",serif;text-align:right}
+.hm{overflow-x:auto}
+.hr{display:grid;grid-template-columns:minmax(120px,1fr) repeat(12,minmax(34px,1fr)) 70px;gap:5px;align-items:center;min-width:680px;margin-bottom:5px}
+.hr .hn{font:400 15px "Playfair Display",serif}
+.hr .hc{height:34px;border-radius:9px;display:grid;place-items:center;font-size:11px;color:var(--plum)}
+.hr.hd span{font:700 10px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:center}
+.hr .tot{text-align:right;font:400 15px "Playfair Display",serif}
+@media (max-width:860px){.mh{grid-template-columns:1fr}.jars{grid-template-columns:repeat(4,minmax(0,1fr))}.jar{height:84px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/monthly-cleaning/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Deep <span class="sig">cleaning</span></h1><span class="lab" id="when"></span></div>
+ <section class="mh">
+  <div class="mt"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k2">the year, month by month</span><span class="lab">tap a month · the jar fills as jobs get done</span></div><div class="jars" id="jars"></div></div>
+  <div class="mt yr" id="yr"></div>
+ </section>
+ <div class="seg" id="seg"><button data-v="month" class="on">The month</button><button data-v="plan">Year plan</button><button data-v="rooms">Rooms</button></div>
+ <div class="view on" id="v-month"><div class="panel"><div class="sec"><h2 id="mtitle"></h2><span class="lab" id="mnote"></span></div><div class="rgrid" id="month"></div></div></div>
+ <div class="view" id="v-plan"><div class="panel"><div class="sec"><h2>Year <span class="sig">plan</span></h2><span class="lab" id="pnote"></span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 90px 70px auto"><label class="lab">job<input id="j-n" maxlength="40"></label><label class="lab">room<select id="j-r"></select></label><label class="lab">how often<select id="j-f"><option value="1">monthly</option><option value="2">every 2 months</option><option value="3" selected>quarterly</option><option value="6">twice a year</option><option value="12">yearly</option></select></label><label class="lab">first<select id="j-s"></select></label><label class="lab">min<input id="j-m" inputmode="numeric"></label><button class="solid" id="j-add">Add</button></div>
+  <div class="gantt" id="plan"></div><p class="foot">Each shaded box is a month when the job is due. Tap it when it's done.</p></div></div>
+ <div class="view" id="v-rooms"><div class="panel"><div class="sec"><h2>Rooms <span class="sig">across the year</span></h2><span class="lab" id="rnote"></span></div><div class="hm" id="rooms"></div><p class="foot">Darker squares: more minutes of deep cleaning that month. A tick means everything due there is done.</p></div></div>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Home</span><input id="s-home" maxlength="40"></label>
+  <label><span class="lab">Year</span><input id="s-year" inputmode="numeric"></label>
+  <label style="grid-column:1/-1"><span class="lab">Rooms (comma separated)</span><input id="s-rooms" maxlength="200"></label>
+ </div>
+ <div class="acts"><button id="newyr">New year</button><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only. New year clears every tick and moves to next year.</p>
+</div></div>
+<script>
+const KEY="planbymee-monthly-cleaning";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<0?null:n};
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MF=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const FN={1:"monthly",2:"every 2 months",3:"quarterly",6:"twice a year",12:"yearly"};
+const C=o=>JSON.parse(JSON.stringify(o));
+const RAW={"rooms": ["kitchen", "bathroom", "bedroom", "living room", "hall", "laundry", "outside"], "tasks": [{"n": "Clean the oven", "r": "kitchen", "f": 3, "s": 1, "m": 45, "d": {}}, {"n": "Defrost the freezer", "r": "kitchen", "f": 6, "s": 3, "m": 40, "d": {}}, {"n": "Descale kettle and coffee machine", "r": "kitchen", "f": 1, "s": 1, "m": 10, "d": {}}, {"n": "Clean behind the fridge", "r": "kitchen", "f": 12, "s": 4, "m": 30, "d": {}}, {"n": "Wash the shower curtain", "r": "bathroom", "f": 2, "s": 2, "m": 15, "d": {}}, {"n": "Descale taps and showerhead", "r": "bathroom", "f": 1, "s": 1, "m": 15, "d": {}}, {"n": "Scrub the grout", "r": "bathroom", "f": 3, "s": 3, "m": 40, "d": {}}, {"n": "Wash pillows and duvets", "r": "bedroom", "f": 6, "s": 4, "m": 30, "d": {}}, {"n": "Rotate the mattress", "r": "bedroom", "f": 3, "s": 1, "m": 10, "d": {}}, {"n": "Clear out the wardrobes", "r": "bedroom", "f": 12, "s": 9, "m": 45, "d": {}}, {"n": "Wash the curtains", "r": "living room", "f": 6, "s": 5, "m": 40, "d": {}}, {"n": "Clean the windows", "r": "living room", "f": 3, "s": 3, "m": 60, "d": {}}, {"n": "Vacuum under the sofa", "r": "living room", "f": 1, "s": 1, "m": 20, "d": {}}, {"n": "Wipe skirting boards and doors", "r": "hall", "f": 2, "s": 1, "m": 25, "d": {}}, {"n": "Clean the washing machine", "r": "laundry", "f": 1, "s": 1, "m": 10, "d": {}}, {"n": "Sweep the balcony", "r": "outside", "f": 6, "s": 4, "m": 45, "d": {}}]};
+function demo(){const y=new Date().getFullYear(),cm=new Date().getMonth()+1;let seed=5;const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};const t=C(RAW.tasks).map((x,k)=>{x.d={};for(let m=1;m<=12;m++){if((m-x.s)%x.f==0||((m-x.s)%x.f+x.f)%x.f==0){if(m<cm&&rnd()<0.82)x.d[m]=true;else if(m==cm&&k%3==0)x.d[m]=true}}return x});return {v:1,home:"Casa Rossi",year:y,rooms:C(RAW.rooms),tasks:t}}
+function blank(){return {v:1,home:"",year:new Date().getFullYear(),rooms:C(RAW.rooms),tasks:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.tasks))S=demo();
+let VIEW="month",SEL=new Date().getMonth()+1;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const due=(t,m)=>(((m-t.s)%t.f)+t.f)%t.f==0;
+const CM=()=>{const y=new Date().getFullYear();return S.year<y?13:S.year>y?0:new Date().getMonth()+1};
+function render(){save();const cm=CM(),T=S.tasks;
+ $("when").textContent=(S.home?S.home+" · ":"")+S.year;
+ const mon=[];for(let m=1;m<=12;m++){const d=T.filter(t=>due(t,m)),k=d.filter(t=>t.d[m]).length;mon.push({m,n:d.length,k,min:d.reduce((a,t)=>a+(+t.m||0),0),late:m<cm&&k<d.length})}
+ $("jars").innerHTML=mon.map(x=>`<button class="jar ${x.m==SEL?"sel":""} ${x.m==cm?"now":""} ${x.m<cm?"past":""} ${x.late?"late":""}" data-m="${x.m}"><span class="lv" style="height:${x.n?Math.round(x.k/x.n*100):0}%"></span><span class="tx"><b>${MS[x.m-1]}</b><small>${x.k}/${x.n} · ${x.min} min</small></span></button>`).join("");
+ const tot=mon.reduce((a,x)=>a+x.n,0),dn=mon.reduce((a,x)=>a+x.k,0),late=mon.filter(x=>x.m<cm).reduce((a,x)=>a+x.n-x.k,0),hrs=T.reduce((a,t)=>a+(+t.m||0)*12/t.f,0)/60;
+ const SE=[["winter",[12,1,2]],["spring",[3,4,5]],["summer",[6,7,8]],["autumn",[9,10,11]]];const smax=Math.max(1,...SE.map(s=>s[1].reduce((a,m)=>a+mon[m-1].n,0)));
+ $("yr").innerHTML=`<span class="k2">${S.year} so far</span><b class="big">${tot?Math.round(dn/tot*100):0}%</b><span class="sg">of the year's jobs done</span>
+  <div class="yrstats"><div><b>${dn}/${tot}</b>jobs</div><div><b style="color:${late?"var(--late)":"inherit"}">${late}</b>late</div><div><b>${hrs.toFixed(1)} h</b>a year</div></div>
+  <div class="seas">${SE.map(([n,ms])=>{const nn=ms.reduce((a,m)=>a+mon[m-1].n,0),kk=ms.reduce((a,m)=>a+mon[m-1].k,0);return `<div class="se ${ms.includes(SEL)?"on":""}"><small>${n}</small><div class="vb"><i style="height:${Math.round(nn/smax*40)}px;background:#c9d4da"></i><i style="height:${Math.round(kk/smax*40)}px;margin-left:3px"></i></div><b>${kk}/${nn}</b></div>`}).join("")}</div>`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["month","plan","rooms"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ const L=T.map((t,i)=>({...t,_i:i})).filter(t=>due(t,SEL));
+ $("mtitle").innerHTML=`${MF[SEL-1]} <span class="sig">jobs</span>`;
+ $("mnote").textContent=`${L.filter(t=>t.d[SEL]).length} of ${L.length} done · ${L.filter(t=>!t.d[SEL]).reduce((a,t)=>a+(+t.m||0),0)} min left`;
+ const rs=[...new Set([...S.rooms,...L.map(t=>t.r)])].filter(r=>L.some(t=>t.r==r));
+ $("month").innerHTML=rs.map(r=>{const J=L.filter(t=>t.r==r);return `<div class="rb"><h3>${esc(r)}<span>${J.filter(t=>t.d[SEL]).length}/${J.length}</span></h3>${J.map(t=>{const ok=!!t.d[SEL],lt=!ok&&SEL<cm;return `<button class="job ${ok?"ok":""} ${lt?"late":""}" data-tg="${t._i}:${SEL}"><span class="c">${ok?"✓":""}</span><span><b>${esc(t.n)}</b><small>${FN[t.f]} · ${t.m||0} min${lt?" · late":""}</small></span></button>`}).join("")}</div>`}).join("")||`<p class="lab">Nothing due in ${MF[SEL-1]}.</p>`;
+ $("j-r").innerHTML=S.rooms.map(r=>`<option>${esc(r)}</option>`).join("");$("j-s").innerHTML=MS.map((m,i)=>`<option value="${i+1}" ${i+1==SEL?"selected":""}>${m}</option>`).join("");
+ $("pnote").textContent=`${T.length} jobs · ${hrs.toFixed(1)} hours a year`;
+ $("plan").innerHTML=`<div class="gt hd"><span>job</span><span>often</span>${MS.map((m,i)=>`<span class="${i+1==cm?"now":""}">${m}</span>`).join("")}<span style="text-align:right">done</span><span></span></div>`+T.map((t,i)=>{const n=12/t.f,k=Object.keys(t.d).filter(m=>t.d[m]&&due(t,+m)).length;return `<div class="gt"><span class="nm">${esc(t.n)}<small>${esc(t.r)} · ${t.m||0} min</small></span><span class="fq">${FN[t.f]}</span>${MS.map((m,j)=>{const mm=j+1;if(!due(t,mm))return `<span class="cell"></span>`;const ok=!!t.d[mm];return `<button class="cell due ${ok?"ok":""} ${!ok&&mm<cm?"late":""}" data-tg="${i}:${mm}" aria-label="${esc(t.n)} ${MF[j]}"></button>`}).join("")}<span class="pc">${Math.round(k/n*100)}%</span><button class="x" data-jx="${i}" aria-label="delete">×</button></div>`}).join("");
+ const R=S.rooms.map(r=>{const J=T.filter(t=>t.r==r);const ms=Array.from({length:12},(_,j)=>{const d=J.filter(t=>due(t,j+1));return {min:d.reduce((a,t)=>a+(+t.m||0),0),all:d.length&&d.every(t=>t.d[j+1]),n:d.length}});return {r,ms,y:J.reduce((a,t)=>a+(+t.m||0)*12/t.f,0)}});
+ const mx=Math.max(1,...R.flatMap(x=>x.ms.map(c=>c.min)));
+ $("rnote").textContent=`${R.filter(x=>x.y).length} rooms`;
+ $("rooms").innerHTML=`<div class="hr hd"><span></span>${MS.map((m,i)=>`<span style="${i+1==cm?"color:var(--plum)":""}">${m}</span>`).join("")}<span style="text-align:right">a year</span></div>`+R.map(x=>`<div class="hr"><span class="hn">${esc(x.r)}</span>${x.ms.map((c,j)=>{const a=c.min/mx;const bg=c.min?`rgba(122,139,147,${(0.18+a*0.82).toFixed(2)})`:"var(--bg)";return `<span class="hc" style="background:${bg};color:${a>0.55?"#fff":"var(--plum)"}" title="${c.min} min">${c.n?(c.all?"✓":c.min):""}</span>`}).join("")}<span class="tot">${(x.y/60).toFixed(1)} h</span></div>`).join("")}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
+$("jars").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(b){SEL=+b.dataset.m;if(VIEW!="month")VIEW="month";render()}});
+document.addEventListener("click",e=>{let x;if(x=e.target.closest("[data-tg]")){const [i,m]=x.dataset.tg.split(":").map(Number);const t=S.tasks[i];if(t.d[m])delete t.d[m];else t.d[m]=true;render()}else if(x=e.target.closest("[data-jx]")){if(confirm("Delete this job?")){S.tasks.splice(+x.dataset.jx,1);render()}}});
+$("j-add").onclick=()=>{const n=$("j-n").value.trim();if(!n)return;S.tasks.push({n,r:$("j-r").value,f:+$("j-f").value,s:+$("j-s").value,m:num($("j-m").value)||0,d:{}});$("j-n").value="";$("j-m").value="";render()};
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("s-home").value=S.home||"";$("s-year").value=S.year||"";$("s-rooms").value=S.rooms.join(", ");$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-home").addEventListener("input",e=>{S.home=e.target.value.trim();save()});$("s-year").addEventListener("input",e=>{const v=parseInt(e.target.value);if(v>1999&&v<2100){S.year=v;save()}});
+$("s-rooms").addEventListener("change",e=>{const p=e.target.value.split(",").map(x=>x.trim()).filter(Boolean);if(p.length)S.rooms=p;save()});
+$("newyr").onclick=()=>{if(confirm("Start a new year? Every tick is cleared.")){S.year=(+S.year||new Date().getFullYear())+1;S.tasks.forEach(t=>t.d={});close()}};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.tasks))throw 0;S=o;close()}catch(e){alert("That doesn't look like Deep Cleaning data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own plan?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>

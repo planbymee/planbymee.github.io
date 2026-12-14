@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to use your Monthly Budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&family=Kristi&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f4,#241e1b);--card:light-dark(#fffefb,#332b26);--ink:light-dark(#3d3530,#f7f5f4);--mute:light-dark(#7a634c,#c3b5aa);--line:light-dark(#e6e0d9,#4e433c);--gold:light-dark(#5f7079,#b5bec3);--plum:light-dark(#60524b,#e6e0d9);--soft:light-dark(#ece8e4,#3f3631);--blue:light-dark(#788991,#b5bec3);--cream:light-dark(#e6e0d9,#2c2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance;color:var(--plum)}
+a{color:var(--gold)}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(5vw,18px)}
+.hero{background:linear-gradient(180deg,var(--cream),var(--bg));padding:clamp(36px,6vw,72px) 0 28px;text-align:center}
+.hero .s{font-family:Kristi,cursive;font-size:clamp(46px,8vw,76px);color:var(--blue);line-height:1.2;padding:.1em 0}
+.hero h1{font-size:clamp(34px,5vw,50px)}
+.hero p{color:var(--mute);max-width:52ch;margin:14px auto 0}
+.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--plum);color:var(--bg);text-decoration:none;margin-top:20px}
+.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.toc a{flex:none;font-size:14px;text-decoration:none;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:6px 13px}
+section{padding:34px 0 6px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--plum);color:var(--bg);font:400 20px "Playfair Display",serif}
+.step h2{font-size:28px;margin-bottom:6px}
+.step ul{margin:8px 0 0;padding-left:20px}
+.step li{margin:5px 0}
+.tip{margin-top:12px;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.tip b{color:var(--plum)}
+kbd{font:13px Aileron,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 7px;background:var(--card);white-space:nowrap}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-top:10px}
+.faq summary{cursor:pointer;font-weight:700}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:40px 0 50px}
+footer .s{font-family:Kristi,cursive;font-size:34px;color:var(--gold)}
+@media(max-width:520px){.step{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="s">how to use</div>
+  <h1>Your free Monthly Budget</h1>
+  <p>Plan a normal month, write down what really happens and see what's left over, one month at a time. Here's how, in five minutes.</p>
+  <a class="cta" href="./">Open the budget →</a>
+</div></header>
+<nav class="toc"><div class="wrap"><a href="#start">Start</a><a href="#plan">My plan</a><a href="#add">Add a line</a><a href="#month">Your month</a><a href="#strip">The months</a><a href="#devices">Other devices</a><a href="#faq">FAQ</a></div></nav>
+<main class="wrap">
+<section id="start"><div class="step"><div class="n">1</div><div><h2>Make it yours</h2>
+<ul><li>The page opens with an example so you can see everything working.</li><li>Press <kbd>My plan</kbd> at the top, then <kbd>Start fresh</kbd> at the bottom: the example goes away and your plan is ready to fill in.</li><li>Write your <b>name</b>, the <b>year</b> and your <b>currency</b>.</li></ul><div class="tip"><b>Tip:</b> save it like an app. On iPhone tap Share → <i>Add to Home Screen</i>. On Android tap ⋮ → <i>Add to Home screen</i>.</div></div></div></section>
+<section id="plan"><div class="step"><div class="n">2</div><div><h2>Plan a normal month</h2>
+<ul><li>In <kbd>My plan</kbd>, one line per category: a <b>name</b>, a <b>group</b> (income, bills, spending or savings) and what you expect <b>a month</b>.</li><li>The boxes above add it all up. <b>Not planned yet</b> is what's left of your income: above zero, give it a job; below zero, you planned more than you earn.</li><li>Use <kbd>+ category</kbd> for more lines, × to remove one.</li></ul></div></div></section>
+<section id="add"><div class="step"><div class="n">3</div><div><h2>Add a line for every money move</h2>
+<ul><li>Tap <kbd>+ add a line</kbd> (bottom right): the date, a few words, the amount and the category.</li><li>Your pay, a bill, the supermarket, money moved to savings: it all goes here, always as a positive number. A refund? The same category, with a minus.</li><li><kbd>Add and keep going</kbd> keeps the window open, handy with your bank app next to you.</li></ul><div class="tip"><b>Tip:</b> two minutes a day, or once a week, is all it takes.</div></div></div></section>
+<section id="month"><div class="step"><div class="n">4</div><div><h2>Read your month</h2>
+<ul><li>The big number is what's <b>left over</b>: income minus bills, spending and savings. The bar under it shows where your income went.</li><li>Four cards: <b>income</b>, <b>bills</b>, <b>spending</b> and <b>savings</b>, each against your plan. Rose means over plan. Open a card to see every category.</li><li>Below, <b>line by line</b>: everything you wrote this month, newest first. × removes a line.</li><li>On the right: where it went, what's <b>still to spend</b> (with a daily amount in the current month) and what your plan leaves over.</li></ul></div></div></section>
+<section id="strip"><div class="step"><div class="n">5</div><div><h2>Move through the months</h2>
+<ul><li>The row of months at the top: tap one to open it. The little bar shows how much was left over, rose when it went below zero.</li><li>On a computer the ← and → keys work too.</li></ul></div></div></section>
+<section id="devices"><div class="step"><div class="n">6</div><div><h2>Use it on another device</h2>
+<ul><li>Your budget saves itself in this browser, on this device.</li><li>To move it, open <kbd>My plan</kbd>, press <kbd>Copy my data</kbd>, send the text to yourself, open the page on the other device, press <kbd>Load data</kbd> and paste it.</li><li><kbd>Show example</kbd> brings the example back if you want to look at it again.</li></ul></div></div></section>
+<section id="faq" class="faq"><h2>Questions</h2>
+<details><summary>Is my data private?</summary><p>Yes. Nothing is sent anywhere: there's no account and no server. Everything stays in your browser.</p></details>
+<details><summary>Can I lose my data?</summary><p>Only if you clear your browser's data or use private browsing. Press Copy my data from time to time and keep the text somewhere safe as a backup.</p></details>
+<details><summary>Does it connect to my bank?</summary><p>No. You write the lines yourself: it takes a minute and keeps you close to your money.</p></details>
+<details><summary>I removed a category. What happens to its lines?</summary><p>They stay, but they don't count until you add a category back and pick it again.</p></details>
+<details><summary>Is this financial advice?</summary><p>No. It's a tool for organising your money.</p></details>
+<details><summary>Is it really free?</summary><p>Yes, for personal use. Please don't resell it.</p></details>
+</section>
+</main>
+<footer><div class="wrap"><a class="cta" href="./">Open the budget →</a><p>Made with love by <span class="s">planbymee</span><br>Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></p></div></footer>
+</body>
+</html>

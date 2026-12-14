@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freelancer Budget</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.hero{background:var(--plum);color:#fff;border-radius:24px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.hero .k,.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero .k{color:#e6e0d9}
+.ring{width:120px;height:120px}
+.hero b{display:block;font:400 46px/1 "Playfair Display",serif;margin:6px 0}
+.hero .s{font-size:13px;color:#e6e0d9}
+.tile{background:#fff;border:1px solid var(--soft);border-radius:24px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;justify-content:space-between}
+.tile b{font:400 32px/1.05 "Playfair Display",serif;color:var(--plum)}
+.tile .s{font-size:12.5px;color:var(--mute)}.tile.warn b{color:var(--late)}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px}
+.mt{border:1px solid var(--soft);border-radius:14px;padding:8px 6px 10px;display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:center;background:#fff;min-width:0}
+.mt.now{border-color:var(--plum)}
+.mt .n{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.12em}
+.tank{height:110px;border-radius:10px;background:#f3f1ef;position:relative;overflow:hidden}
+.tank i{position:absolute;left:0;right:0;bottom:0;background:var(--mist2)}
+.tank i.low{background:#e3d9ce}
+.tank em{position:absolute;left:0;right:0;top:6px;font:400 14px "Playfair Display",serif;font-style:normal;color:var(--plum);font-variant-numeric:tabular-nums}
+.mt .in{font-size:11.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mt .ok{font-size:12px;color:#788991}.mt .ok.sh{color:var(--late);font-weight:700}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) 110px 140px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add.c{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 90px}
+.add label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mute)}
+.add input,.add select{border:0;border-bottom:1px solid var(--line);background:transparent;min-height:36px;padding:0 4px;font:inherit;color:var(--plum);width:100%}
+.iv{display:grid;grid-template-columns:62px minmax(0,1fr) 90px 128px 30px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.iv .d{font-size:12px;color:var(--mute)}.iv .a{text-align:right;font-variant-numeric:tabular-nums;font-family:"Playfair Display",serif;font-size:16px}
+.iv.open .a,.iv.open .cl{color:var(--late)}
+.pay{min-height:32px;border-radius:99px;font-size:12px;padding:0 10px;border:1px solid var(--line);color:var(--mute);background:#fff}
+.pay.on{background:#788991;border-color:#788991;color:#fff}
+.x{min-height:30px;width:30px;padding:0;border:0;color:var(--mute);font-size:18px}
+.list{max-height:520px;overflow:auto}
+.co{display:grid;grid-template-columns:62px minmax(0,1fr) 86px 30px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.co .a{text-align:right;font-variant-numeric:tabular-nums}
+.sum{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}.sum b{color:var(--plum);font:400 18px "Playfair Display",serif}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}
+.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}
+.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:1100px){.top{grid-template-columns:1fr 1fr}.hero{grid-column:1/-1}.cols{grid-template-columns:1fr}.months{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){.logo{font-size:36px}.top{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px}.tile b{font-size:24px}.hero{grid-template-columns:1fr;justify-items:start}.ring{width:96px;height:96px}.hero b{font-size:38px}.panel{padding:14px 12px}
+.months{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tank{height:80px}
+.add,.add.c{grid-template-columns:1fr 1fr}.add button{grid-column:1/-1}
+.iv{grid-template-columns:minmax(0,1fr) auto 30px;gap:4px 8px}.iv .d{grid-column:1/-1;order:-1}.iv .wf{grid-column:1/2}.iv .a{grid-column:2/3}.iv .pw{grid-column:1/3}.iv .x{grid-column:3;grid-row:2}
+.grid2{grid-template-columns:1fr}.pane{padding:18px 12px}#t3{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/freelancer/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Freelancer <span class="sig">budget</span></h1><span class="lab">tax set-aside: your own estimate · not financial or tax advice</span></div>
+ <section class="top">
+  <div class="hero" id="hero"></div>
+  <div class="tile" id="t1"></div><div class="tile" id="t2"></div><div class="tile" id="t3"></div>
+ </section>
+ <section class="panel"><div class="sec"><h2>Your <span class="sig">year</span></h2><span id="ynote"></span></div>
+  <div class="months" id="months"></div>
+  <div class="legend"><span><i style="background:var(--mist2)"></i>buffer at the end of the month</span><span><i style="background:#e3d9ce"></i>under your target</span><span>✓ salary paid in full</span></div></section>
+ <section class="cols">
+  <div class="panel"><div class="sec"><h2>Money <span class="sig">in</span></h2><span>tap “paid” when the money is in</span></div>
+   <div class="add" id="addi"><label>client<input id="i-cl" list="clients" maxlength="28" autocomplete="off"></label><label>what for<input id="i-wf" maxlength="40"></label><label>amount<input id="i-am" inputmode="decimal"></label><label>sent<input id="i-dt" type="date"></label><button class="solid" id="i-add">Add</button></div>
+   <datalist id="clients"></datalist>
+   <div class="list" id="invs"></div>
+   <div class="sum" id="isum"></div></div>
+  <div class="panel"><div class="sec"><h2>Work <span class="sig">costs</span></h2><span>this year</span></div>
+   <div class="add c"><label>category<input id="c-ca" list="cats" maxlength="24"></label><label>note<input id="c-no" maxlength="40"></label><label>amount<input id="c-am" inputmode="decimal"></label><label>date<input id="c-dt" type="date"></label><button class="solid" id="c-add">Add</button></div>
+   <datalist id="cats"><option>Software</option><option>Equipment</option><option>Coworking</option><option>Accountant</option><option>Travel</option><option>Training</option></datalist>
+   <div class="list" id="costs"></div>
+   <div class="sum" id="csum"></div></div>
+ </section>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Your name</span><input id="s-who" maxlength="20" autocomplete="off"></label>
+  <label><span class="lab">Currency</span><select id="s-cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+  <label><span class="lab">Year</span><input id="s-year" inputmode="numeric"></label>
+  <label><span class="lab">Tax set-aside % (your estimate)</span><input id="s-tax" inputmode="decimal"></label>
+  <label><span class="lab">Salary you pay yourself / month</span><input id="s-sal" inputmode="decimal"></label>
+  <label><span class="lab">Buffer on 1 January</span><input id="s-buf" inputmode="decimal"></label>
+  <label><span class="lab">Buffer target, in months</span><input id="s-tgt" inputmode="decimal"></label>
+  <label><span class="lab">Client with its own tax % (e.g. Verde Tech 30)</span><input id="s-rates" placeholder="Client 30, Other 20"></label>
+ </div>
+ <div class="acts"><button class="solid" id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button id="s-x">Close</button></div>
+ <p class="foot">Every payment lands in your buffer, minus the share you set aside for taxes. Each month you pay yourself the same salary from the buffer (or what's left, if it's less). Months covered = buffer at the end of the month ÷ salary. Amounts count in the month you were paid. Your tax set-aside is an estimate you choose: ask an accountant what you really owe. Saved on this device only. Not financial or tax advice.</p>
+</div></div>
+<script>
+const KEY="planbymee-freelancer";
+const $=id=>document.getElementById(id);
+const num=v=>{if(v==null||v==="")return null;const n=parseFloat(String(v).replace(/[^0-9,.\-]/g,"").replace(",","."));return isNaN(n)?null:n};
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=v=>{const n=Math.round(v||0);return (n<0?"-":"")+(S.cur||"€")+" "+Math.abs(n).toLocaleString("en-GB")};
+const r1=v=>(Math.round((v||0)*10+1e-9)/10).toFixed(1);
+const fmt=v=>Math.round(v||0).toLocaleString("en-GB");
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const dfmt=d=>{if(!d)return"";const p=d.split("-");return +p[2]+" "+MS[+p[1]-1]};
+const today=()=>new Date().toISOString().slice(0,10);
+function demo(){const y=2026,d=(m,dd)=>`${y}-${String(m).padStart(2,"0")}-${String(dd).padStart(2,"0")}`;
+ const I=[[d(1,8),"Studio Nord","Brand refresh",2400,d(1,30)],[d(1,20),"Bloom Café","Menu design",650,d(2,12)],[d(2,3),"Atelier Rossi","Website",3200,d(3,5)],[d(2,25),"Luna Books","Cover",900,d(3,18)],[d(3,14),"Verde Tech","UI kit",1800,d(4,20)],[d(4,2),"Studio Nord","Spring campaign",1500,d(4,28)],[d(4,22),"Bloom Café","Social pack",480,d(5,15)],[d(5,10),"Atelier Rossi","Maintenance",400,d(6,2)],[d(5,28),"Verde Tech","Dashboard",2600,d(7,1)],[d(6,15),"Luna Books","Series covers",2700,d(7,10)],[d(7,5),"Studio Nord","Packaging",1900,d(8,2)],[d(7,30),"Bloom Café","Summer menu",350,d(8,25)],[d(8,20),"Verde Tech","Onboarding screens",1200,d(9,22)],[d(9,9),"Atelier Rossi","Shop pages",2100,d(10,6)],[d(9,30),"Luna Books","Catalogue",1100,d(10,28)],[d(10,14),"Studio Nord","Annual report",3400,d(11,12)],[d(10,29),"Verde Tech","Icon set",700,d(11,20)],[d(11,12),"Bloom Café","Christmas menu",520,d(12,4)],[d(11,25),"Atelier Rossi","Newsletter",800,null],[d(12,3),"Luna Books","Illustrations",1600,null],[d(12,10),"Verde Tech","App screens",2200,null]];
+ const C=[];for(let m=1;m<=12;m++)C.push([d(m,5),"Software","Design apps",45]);
+ [[d(1,15),"Coworking","Quarter desk",300],[d(3,20),"Accountant","Yearly return",600],[d(4,15),"Coworking","Quarter desk",300],[d(6,12),"Equipment","New laptop",1200],[d(7,15),"Coworking","Quarter desk",300],[d(9,18),"Training","Online course",250],[d(10,8),"Travel","Client visit",180],[d(10,15),"Coworking","Quarter desk",300]].forEach(c=>C.push(c));
+ return {v:1,who:"Sofia",cur:"€",year:y,tax:25,sal:1600,buf:6000,tgt:3,rates:{"Verde Tech":30},sample:true,
+  inv:I.map(r=>({d:r[0],c:r[1],w:r[2],a:r[3],p:r[4]})),cost:C.map(r=>({d:r[0],k:r[1],n:r[2],a:r[3]}))}}
+function blank(){return {v:1,who:"",cur:"€",year:new Date().getFullYear(),tax:25,sal:2000,buf:0,tgt:3,rates:{},inv:[],cost:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.inv))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rate=c=>{const r=S.rates&&S.rates[c];return (r!=null&&r!==""&&+r)?+r/100:(+S.tax||0)/100};
+const ym=d=>d?(+d.slice(0,4))*100+(+d.slice(5,7)):0;
+function calc(){const Y=+S.year||0,sal=+S.sal||0,M=[];let b=+S.buf||0;
+  for(let m=1;m<=12;m++){const k=Y*100+m;let inv=0,paid=0,tax=0,cost=0;
+   S.inv.forEach(i=>{const a=+i.a||0;if(ym(i.d)==k)inv+=a;if(i.p&&ym(i.p)==k){paid+=a;tax+=a*rate(i.c)}});
+   S.cost.forEach(c=>{if(ym(c.d)==k)cost+=+c.a||0});
+   const to=paid-tax-cost,start=b,s=Math.min(sal,Math.max(0,start+to)),end=start+to-s;b=end;
+   M.push({inv,paid,tax,cost,to,start,s,end,cov:sal?Math.max(0,end)/sal:0,ok:s>=sal-0.5})}
+  return M}
+function render(){save();const M=calc(),Y=+S.year||0,sal=+S.sal||0,tgt=+S.tgt||0;
+  const now=new Date(),mi=now.getFullYear()==Y?now.getMonth():11,B=M[mi],cov=B.cov;
+  const open=S.inv.filter(i=>!i.p),openA=open.reduce((t,i)=>t+(+i.a||0),0);
+  const taxY=M.reduce((t,m)=>t+m.tax,0),paidY=M.reduce((t,m)=>t+m.paid,0),costY=M.reduce((t,m)=>t+m.cost,0);
+  const f=tgt?Math.min(1,cov/tgt):0,R=50,C=2*Math.PI*R;
+  $("hero").innerHTML=`<svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="10"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="#c9d4da" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="58" text-anchor="middle" fill="#fff" font-family="Playfair Display,serif" font-size="26">${r1(cov)}</text><text x="60" y="78" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron,Arial">months</text></svg>
+   <div><span class="k">${esc(S.who?S.who+" · ":"")}your buffer now</span><b class="num">${money(B.end)}</b><span class="s">${r1(cov)} of ${tgt} months of salary · ${cov>=tgt?"on target ✓":money(Math.max(0,tgt*sal-B.end))+" to your target"}</span></div>`;
+  $("t1").className="tile"+(openA>0?" warn":"");$("t1").innerHTML=`<span class="k">still to collect</span><b class="num">${money(openA)}</b><span class="s">${open.length} invoice${open.length==1?"":"s"} open</span>`;
+  $("t2").innerHTML=`<span class="k">tax pot</span><b class="num">${money(taxY)}</b><span class="s">set aside this year · your estimate</span>`;
+  $("t3").innerHTML=`<span class="k">your salary</span><b class="num">${money(sal)}</b><span class="s">${M.filter(m=>m.ok).length} of 12 months paid in full</span>`;
+  const mx=Math.max(...M.map(m=>m.end),sal*tgt,1);
+  $("months").innerHTML=M.map((m,i)=>`<div class="mt${i==mi&&now.getFullYear()==Y?" now":""}"><span class="n">${MS[i]}</span><div class="tank"><i class="${sal&&m.cov<tgt?"low":""}" style="height:${Math.max(0,m.end)/mx*100}%"></i><em>${fmt(m.end)}</em></div><span class="in">in ${fmt(m.paid)}</span><span class="ok${m.ok?"":" sh"}">${sal?(m.ok?"✓":"short"):""}</span></div>`).join("");
+  $("ynote").textContent=`${Y} · paid in ${money(paidY)} · costs ${money(costY)}`;
+  const iv=[...S.inv.map((x,i)=>[x,i])].sort((a,b)=>(b[0].d||"").localeCompare(a[0].d||""));
+  $("invs").innerHTML=iv.map(([x,i])=>`<div class="iv${x.p?"":" open"}" data-i="${i}"><span class="d">${dfmt(x.d)}</span><span class="cl wf">${esc(x.c)}<span class="d"> · ${esc(x.w)}</span></span><span class="a">${fmt(x.a)}</span><span class="pw"><button class="pay${x.p?" on":""}" data-pay="${i}">${x.p?"paid "+dfmt(x.p):"paid?"}</button></span><button class="x" data-dx="${i}" aria-label="delete invoice">×</button></div>`).join("")||`<p class="lab">No invoices yet: add your first one above.</p>`;
+  $("isum").innerHTML=`<span>paid this year <b class="num">${money(paidY)}</b></span><span>to collect <b class="num">${money(openA)}</b></span>`;
+  const cs=[...S.cost.map((x,i)=>[x,i])].sort((a,b)=>(b[0].d||"").localeCompare(a[0].d||""));
+  $("costs").innerHTML=cs.map(([x,i])=>`<div class="co"><span class="lab">${dfmt(x.d)}</span><span>${esc(x.k)}<span class="lab"> · ${esc(x.n)}</span></span><span class="a">${fmt(x.a)}</span><button class="x" data-cx="${i}" aria-label="delete cost">×</button></div>`).join("")||`<p class="lab">No costs yet.</p>`;
+  $("csum").innerHTML=`<span>this year <b class="num">${money(costY)}</b></span>`;
+  $("clients").innerHTML=[...new Set(S.inv.map(i=>i.c))].map(c=>`<option>${esc(c)}</option>`).join("")}
+$("i-dt").value=today();$("c-dt").value=today();
+$("i-add").onclick=()=>{const a=num($("i-am").value),c=$("i-cl").value.trim();if(!a||!c){$("i-am").focus();return}S.inv.push({d:$("i-dt").value||today(),c,w:$("i-wf").value.trim(),a,p:null});$("i-am").value="";$("i-wf").value="";render()};
+$("c-add").onclick=()=>{const a=num($("c-am").value);if(!a){$("c-am").focus();return}S.cost.push({d:$("c-dt").value||today(),k:$("c-ca").value.trim()||"Other",n:$("c-no").value.trim(),a});$("c-am").value="";$("c-no").value="";render()};
+$("invs").addEventListener("click",e=>{const p=e.target.closest("[data-pay]"),x=e.target.closest("[data-dx]");
+  if(p){const i=S.inv[+p.dataset.pay];if(i.p)i.p=null;else{const t=prompt("Paid on (YYYY-MM-DD):",today());if(!t)return;i.p=/^\d{4}-\d{2}-\d{2}$/.test(t)?t:today()}render()}
+  if(x&&confirm("Delete this invoice?")){S.inv.splice(+x.dataset.dx,1);render()}});
+$("costs").addEventListener("click",e=>{const x=e.target.closest("[data-cx]");if(x){S.cost.splice(+x.dataset.cx,1);render()}});
+const close=()=>{$("sh").classList.remove("on");render()};
+const SET=[["s-year","year"],["s-tax","tax"],["s-sal","sal"],["s-buf","buf"],["s-tgt","tgt"]];
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-cur").value=S.cur;SET.forEach(([id,k])=>$(id).value=S[k]??"");$("s-rates").value=Object.entries(S.rates||{}).map(([c,r])=>c+" "+r).join(", ");$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-who").addEventListener("input",e=>{S.who=e.target.value.trim();save()});SET.forEach(([id,k])=>$(id).addEventListener("input",e=>{S[k]=num(e.target.value);save()}));
+$("s-rates").addEventListener("input",e=>{const o={};e.target.value.split(",").forEach(p=>{const m=p.trim().match(/^(.*\S)\s+(\d+(?:[.,]\d+)?)%?$/);if(m)o[m[1]]=num(m[2])});S.rates=o;save()});
+$("s-cur").onchange=e=>{S.cur=e.target.value;save()};
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.inv))throw 0;S=o;close()}catch(e){alert("That doesn't look like Freelancer Budget data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start with your own numbers?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>

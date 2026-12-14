@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garden Planner · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style><style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.gd-top{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+.yard{background:#dde4e8;background-image:radial-gradient(rgba(122,139,147,.18) 1px,transparent 1.5px);background-size:14px 14px;border-radius:26px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.yard-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.yard-hd h3{font:400 24px "Playfair Display",serif}.yard-hd>span{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.beds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.bd{border:7px solid #8f8a85;border-radius:8px;background:#c9bfb3;background-image:radial-gradient(rgba(96,82,75,.25) 1px,transparent 1.6px);background-size:9px 9px;box-shadow:inset 0 0 0 2px #b8b4b0,0 6px 0 -1px #60524b;cursor:pointer;min-height:118px;display:flex;flex-direction:column;padding:6px;position:relative;text-align:left;font:inherit;color:inherit}
+.bd.sel{border-color:#60524b}.bd .lb{align-self:flex-start;font:700 10px Aileron;letter-spacing:.12em;text-transform:uppercase;background:#f7f5f4;border-radius:4px;padding:2px 7px;color:#60524b}
+.bd .pl{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;justify-content:center;flex:1;padding-top:6px}
+.sp{position:relative;display:flex;flex-direction:column;align-items:center;width:46px}
+.sp svg{display:block}.sp small{font:700 9px Aileron;color:#3f3632;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.sp .dr{position:absolute;top:-4px;right:2px;width:14px;height:18px;animation:bob 1.6s ease-in-out infinite}
+.sp .bk{position:absolute;top:-2px;right:0;font:700 8.5px Aileron;background:#e3d9ce;color:#60524b;border-radius:99px;padding:1px 5px}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.yard .lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mute)}
+.alm{background:#3f3632;color:#fff;border-radius:26px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.alm .k2{font:700 10.5px Aileron;letter-spacing:.16em;text-transform:uppercase;color:#e6e0d9}
+.alm svg{width:100%;max-width:260px;height:auto;display:block;margin:0 auto}
+.alm .st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.alm .st3 div{background:rgba(255,255,255,.07);border-radius:12px;padding:8px 10px}.alm .st3 b{display:block;font:400 22px "Playfair Display",serif}.alm .st3 small{font-size:11.5px;color:#c9d4da}
+.alm .st3 div.hot{background:#e3d9ce;color:#3f3632}.alm .st3 div.hot small{color:#60524b}
+.pk-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.pk{position:relative;background:#f4efea;border-radius:4px 4px 12px 12px;padding:30px 12px 12px;display:flex;flex-direction:column;gap:6px;border:1px solid #e3d9ce}
+.pk:before{content:"";position:absolute;left:0;right:0;top:0;height:20px;background:repeating-linear-gradient(90deg,#e3d9ce 0 6px,#d6c8b8 6px 7px);clip-path:polygon(0 0,100% 0,100% 70%,96% 100%,92% 70%,88% 100%,84% 70%,80% 100%,76% 70%,72% 100%,68% 70%,64% 100%,60% 70%,56% 100%,52% 70%,48% 100%,44% 70%,40% 100%,36% 70%,32% 100%,28% 70%,24% 100%,20% 70%,16% 100%,12% 70%,8% 100%,4% 70%,0 100%)}
+.pk .art{height:70px;border-radius:8px;background:#dde4e8;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.pk h3{font-size:19px;line-height:1.15}.pk .ty{font:700 10px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.pk .tl{position:relative;height:8px;border-radius:9px;background:#e6e0d9;margin:6px 0 2px}.pk .tl i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:#a9b6bd}.pk .tl b{position:absolute;top:-4px;width:3px;height:16px;background:#60524b;border-radius:2px}
+.pk .dt{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.pk .ac{display:flex;gap:6px;justify-content:space-between;align-items:center;margin-top:4px}.pk .ac button{min-height:32px;font-size:12px;padding:0 10px}
+.pk .stt{font:700 10px Aileron;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:2px 8px;align-self:flex-start}
+.stt.water{background:#e3d9ce;color:#60524b}.stt.harvest{background:var(--mist);color:#60524b}.stt.growing{color:#788991}.stt.plant{color:#8f8a85;border:1px dashed #b8b4b0}
+.pk .x{border:0;min-height:24px;padding:0 4px;color:var(--mute);font-size:15px;background:transparent}
+.diary{background:#fffefb;border:1px solid #e6e0d9;border-radius:10px;padding:6px 18px;background-image:linear-gradient(90deg,transparent 54px,#e3d9ce 54px 55px,transparent 55px)}
+.en{display:grid;grid-template-columns:44px minmax(0,1fr) auto 26px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px dashed #e6e0d9;font-size:13.5px}
+.en .d{font:400 15px "Playfair Display",serif;text-align:center;line-height:1}.en .d small{display:block;font:700 9px Aileron;letter-spacing:.12em;color:var(--mute)}
+.en .t{font:400 16px "Playfair Display",serif}.en .t small{display:block;font:400 12px Aileron;color:var(--mute)}
+.en .ac2{font:700 10px Aileron;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:3px 9px;background:#e6e0d9}.ac2.water{background:#dde4e8}.ac2.harvest{background:#7a8b93;color:#fff}
+.en .x{border:0;min-height:24px;padding:0 4px;color:var(--mute);font-size:15px;background:transparent}
+.bsk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.jar{display:flex;flex-direction:column;align-items:center;gap:6px}
+.jar svg{width:96px;height:auto}.jar b{font:400 18px "Playfair Display",serif}.jar small{font-size:12px;color:var(--mute)}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:14px}
+.adds input,.adds select{width:100%;border:1px solid var(--soft);border-radius:10px;padding:8px 10px;background:var(--bg);min-height:40px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#3f3632;color:#fff;border-radius:99px;padding:10px 18px;font-size:13.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}.toast.on{opacity:1}
+@media (max-width:900px){.gd-top{grid-template-columns:1fr}.beds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}.adds button{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/garden-planner/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Garden <span class="sig">planner</span></h1><span class="lab" id="when"></span></div>
+ <section class="gd-top">
+  <div class="yard"><div class="yard-hd"><h3 id="gname"></h3><span id="ynote">tap a bed · tap a drop to water</span></div><div class="beds" id="beds"></div>
+   <div class="lg"><span>plants grow as harvest gets closer</span><span><svg viewBox="0 0 14 18" width="10" height="13" style="vertical-align:-2px"><path d="M7 1 C7 1 1 8 1 11.5 A6 6 0 0 0 13 11.5 C13 8 7 1 7 1z" fill="#7a8b93"/></svg> water today</span><span><b style="font:700 10px Aileron;background:#e3d9ce;color:#60524b;border-radius:99px;padding:1px 6px">PICK</b> ready</span></div></div>
+  <div class="alm" id="alm"></div>
+ </section>
+ <div class="seg" id="seg"><button data-v="packets" class="on">Seed packets</button><button data-v="journal">Journal</button><button data-v="harvest">Harvest</button></div>
+ <div class="view on" id="v-packets"><div class="panel"><div class="sec"><h2 id="pt">Seed <span class="sig">packets</span></h2><span class="lab">the bar runs from sowing to harvest; the line is today</span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 140px 100px 100px auto"><label class="lab">plant<input id="p-n" maxlength="30"></label><label class="lab">bed<select id="p-b"></select></label><label class="lab">type<select id="p-t"><option>vegetable</option><option>herb</option><option>fruit</option><option>flower</option><option>bulb</option><option>shrub</option><option>tree</option><option>houseplant</option></select></label><label class="lab">sown<input id="p-s" type="date"></label><label class="lab">days to harvest<input id="p-d" inputmode="numeric"></label><label class="lab">water every<input id="p-w" inputmode="numeric" value="3"></label><button class="solid" id="p-add">Add</button></div>
+  <div class="pk-g" id="packets"></div></div></div>
+ <div class="view" id="v-journal"><div class="panel"><div class="sec"><h2>Garden <span class="sig">journal</span></h2><span class="lab">every day in the garden</span></div>
+  <div class="adds" style="grid-template-columns:140px minmax(0,1.2fr) minmax(0,1fr) 100px minmax(0,1.4fr) auto"><label class="lab">date<input id="j-d" type="date"></label><label class="lab">plant<select id="j-p"></select></label><label class="lab">what you did<select id="j-a"><option>water</option><option>harvest</option><option>sow</option><option>plant</option><option>feed</option><option>prune</option><option>weed</option><option>other</option></select></label><label class="lab">kg<input id="j-k" inputmode="decimal"></label><label class="lab">note<input id="j-n" maxlength="60"></label><button class="solid" id="j-add">Add</button></div>
+  <div class="diary" id="diary"></div></div></div>
+ <div class="view" id="v-harvest"><div class="panel"><div class="sec"><h2>The <span class="sig">harvest</span></h2><span class="lab" id="hsum"></span></div>
+  <div class="bsk" id="jars"></div></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Garden name</span><input id="s-name" maxlength="40"></label>
+  <label><span class="lab">Beds (comma separated)</span><input id="s-beds" maxlength="200"></label>
+ </div>
+ <p class="foot">Each bed, pot or border is a raised bed in the drawing. Days to harvest come from your seed packets.</p>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-garden-planner";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{const n=parseFloat(String(v).replace(",","."));return isNaN(n)||n<0?null:n};
+const iso=d=>{const z=new Date(d);z.setMinutes(z.getMinutes()-z.getTimezoneOffset());return z.toISOString().slice(0,10)};
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+const ago=n=>{const d=today();d.setDate(d.getDate()-n);return iso(d)};
+const dt=s=>new Date(s+"T12:00");const plus=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+n);return iso(d)};
+const days=s=>Math.round((dt(s)-today())/864e5);
+function demo(){const P=[["Garlic","bed 1","vegetable",60,1,210,0],["Broad beans","bed 1","vegetable",45,1,150,7],["Winter lettuce","greenhouse","vegetable",40,1,55,3],["Spinach","greenhouse","vegetable",35,1,45,3],["Kale","bed 2","vegetable",120,1,110,5],["Leeks","bed 2","vegetable",150,1,140,7],["Rosemary","herb spiral","herb",400,1,0,10],["Thyme","herb spiral","herb",380,1,0,10],["Parsley","pots","herb",70,1,75,3],["Lemon tree","pots","fruit",700,1,0,7],["Tulips","front border","bulb",30,1,0,0],["Hellebores","front border","flower",300,1,0,14],["Tomatoes","greenhouse","vegetable",null,0,80,2],["Sweet peas","front border","flower",null,0,90,4]];
+ const J=[[60,"Garlic","plant"],[45,"Broad beans","sow"],[40,"Winter lettuce","sow"],[35,"Spinach","sow"],[20,"Kale","harvest",.8],[14,"Leeks","harvest",1.5],[10,"Parsley","harvest",.2],[9,"Kale","harvest",.6],[8,"Lemon tree","water"],[6,"Winter lettuce","water"],[6,"Spinach","water"],[5,"Kale","water"],[4,"Parsley","water"],[3,"Broad beans","water"],[2,"Rosemary","water"],[2,"Thyme","water"],[1,"Leeks","water"],[1,"Hellebores","feed"],[1,"Winter lettuce","harvest",.3]];
+ return {v:1,name:"Our garden",beds:["bed 1","bed 2","herb spiral","pots","front border","greenhouse"],plants:P.map(p=>({n:p[0],b:p[1],t:p[2],s:p[3]==null?"":ago(p[3]),in:!!p[4],h:p[5],w:p[6]})),journal:J.map(j=>({d:ago(j[0]),p:j[1],a:j[2],kg:j[3]||0,n:""}))}}
+function blank(){return {v:1,name:"",beds:["bed 1","bed 2","pots"],plants:[],journal:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!Array.isArray(S.plants))S=demo();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let VIEW="packets",BED=null;
+const fd=s=>s?dt(s).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"";
+function lastW(p){const ws=S.journal.filter(j=>j.p==p.n&&j.a=="water").map(j=>j.d).sort();return ws.length?ws[ws.length-1]:""}
+function info(p){const hv=p.s&&p.h?plus(p.s,p.h):"",lw=lastW(p),nw=lw&&p.w?plus(lw,p.w):"";
+ let st=!p.in?"plant":hv&&days(hv)<=0?"harvest":nw&&days(nw)<=0?"water":"growing";
+ const g=!p.in?0:p.h&&p.s?Math.max(.15,Math.min(1,(today()-dt(p.s))/864e5/p.h)):1;return {hv,lw,nw,st,g}}
+function sprout(g,t,w){const h=Math.round(16+g*34),c=t=="flower"||t=="bulb"?"#e3d9ce":t=="fruit"?"#c9bfb3":"#7a8b93",c2=t=="herb"?"#a9b6bd":"#8e9ba2";
+ return `<svg width="${w||40}" height="${h+6}" viewBox="0 0 40 ${h+6}"><path d="M20 ${h+6} V${h*0.35}" stroke="#60524b" stroke-width="2"/><ellipse cx="13" cy="${h*0.55}" rx="${6+g*5}" ry="${3+g*2.5}" fill="${c2}" transform="rotate(-30 13 ${h*0.55})"/><ellipse cx="27" cy="${h*0.45}" rx="${6+g*5}" ry="${3+g*2.5}" fill="${c2}" transform="rotate(30 27 ${h*0.45})"/>${g>.6?`<circle cx="20" cy="${h*0.3}" r="${3+g*4}" fill="${c}" stroke="#60524b" stroke-width="1"/>`:`<ellipse cx="20" cy="${h*0.28}" rx="4" ry="6" fill="${c2}"/>`}</svg>`}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(window._tt);window._tt=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+function render(){save();
+ const I=S.plants.map(info),thirsty=I.filter(x=>x.st=="water").length,ready=I.filter(x=>x.st=="harvest").length,picked=S.journal.filter(j=>j.a=="harvest").reduce((s,j)=>s+(+j.kg||0),0);
+ $("when").textContent=S.plants.length+" plants · "+picked.toFixed(1)+" kg picked";
+ $("gname").innerHTML=(S.name?esc(S.name):"The garden")+" <span class=\"sig\">from above</span>";
+ $("ynote").textContent=BED?"showing "+BED+" · tap again for all":"tap a bed · tap a drop to water";
+ $("beds").innerHTML=S.beds.map(b=>{const ps=S.plants.map((p,k)=>[p,k]).filter(([p])=>p.b==b);
+  return `<button class="bd${BED==b?" sel":""}" data-bed="${esc(b)}"><span class="lb">${esc(b)} · ${ps.length}</span><span class="pl">${ps.map(([p,k])=>{const o=I[k];return `<span class="sp">${o.st=="water"?`<span class="dr" data-water="${k}" title="water ${esc(p.n)}"><svg viewBox="0 0 14 18" width="14" height="18"><path d="M7 1 C7 1 1 8 1 11.5 A6 6 0 0 0 13 11.5 C13 8 7 1 7 1z" fill="#7a8b93" stroke="#fff" stroke-width="1.5"/></svg></span>`:o.st=="harvest"?`<span class="bk">PICK</span>`:""}${p.in?sprout(o.g,p.t):`<svg width="40" height="22" viewBox="0 0 40 22"><ellipse cx="20" cy="18" rx="9" ry="3" fill="#8f8a85"/><circle cx="20" cy="15" r="2.5" fill="#60524b"/></svg>`}<small>${esc(p.n)}</small></span>`}).join("")||`<small style="font:400 12px Aileron;color:#60524b;opacity:.7">empty</small>`}</span></button>`}).join("");
+ // almanac wheel
+ const now=today(),cx=130,cy=130,R=104,r=74,mn=["J","F","M","A","M","J","J","A","S","O","N","D"];let seg="";
+ for(let m=0;m<12;m++){const a0=(m/12)*2*Math.PI-Math.PI/2,a1=((m+1)/12)*2*Math.PI-Math.PI/2,on=m==now.getMonth();
+  const p=(rr,a)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];const [x0,y0]=p(R,a0),[x1,y1]=p(R,a1),[x2,y2]=p(r,a1),[x3,y3]=p(r,a0);
+  seg+=`<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="${on?"#a9b6bd":m%2?"#4a403b":"#544944"}" stroke="#3f3632" stroke-width="1.5"/>`;
+  const [tx,ty]=p((R+r)/2,(a0+a1)/2);seg+=`<text x="${tx}" y="${ty+4}" text-anchor="middle" font-family="Aileron" font-size="11" font-weight="700" fill="${on?"#3f3632":"#e6e0d9"}">${mn[m]}</text>`}
+ const dots=S.plants.map((p,k)=>[p,I[k]]).filter(([p,o])=>o.hv).map(([p,o],i)=>{const d=dt(o.hv),a=((d.getMonth()+(d.getDate()-1)/31)/12)*2*Math.PI-Math.PI/2,rr=R+10+(i%3)*7;return `<circle cx="${cx+rr*Math.cos(a)}" cy="${cy+rr*Math.sin(a)}" r="4.5" fill="${o.st=="harvest"?"#e3d9ce":"#c9d4da"}" stroke="#3f3632" stroke-width="1"><title>${esc(p.n)} · ${fd(o.hv)}</title></circle>`}).join("");
+ const ta=((now.getMonth()+(now.getDate()-1)/31)/12)*2*Math.PI-Math.PI/2;
+ $("alm").innerHTML=`<span class="k2">the almanac · harvests around the year</span><svg viewBox="0 0 260 260">${seg}${dots}<line x1="${cx}" y1="${cy}" x2="${cx+(r-6)*Math.cos(ta)}" y2="${cy+(r-6)*Math.sin(ta)}" stroke="#e3d9ce" stroke-width="3" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="30" fill="#3f3632" stroke="#e3d9ce" stroke-width="1.5"/><text x="${cx}" y="${cy-2}" text-anchor="middle" font-family="Playfair Display" font-size="20" fill="#fff">${now.getDate()}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-family="Aileron" font-size="9" font-weight="700" letter-spacing="1.5" fill="#c9d4da">${now.toLocaleDateString("en-GB",{month:"short"}).toUpperCase()}</text></svg>
+ <div class="st3"><div class="${thirsty?"hot":""}"><b>${thirsty}</b><small>to water today</small></div><div><b>${ready}</b><small>ready to pick</small></div><div><b>${picked.toFixed(1)}</b><small>kg picked</small></div></div>`;
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));
+ ["packets","journal","harvest"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ const cb=$("p-b").value;$("p-b").innerHTML=S.beds.map(b=>`<option${b==(BED||cb)?" selected":""}>${esc(b)}</option>`).join("");
+ const cp=$("j-p").value;$("j-p").innerHTML=S.plants.map(p=>`<option${p.n==cp?" selected":""}>${esc(p.n)}</option>`).join("");
+ // packets
+ $("pt").innerHTML=BED?esc(BED)+" <span class=\"sig\">packets</span>":"Seed <span class=\"sig\">packets</span>";
+ const order={water:0,harvest:1,growing:2,plant:3};
+ $("packets").innerHTML=S.plants.map((p,k)=>[p,k,I[k]]).filter(([p])=>!BED||p.b==BED).sort((a,b)=>order[a[2].st]-order[b[2].st]).map(([p,k,o])=>{const pr=p.s&&p.h?Math.max(0,Math.min(1,(today()-dt(p.s))/864e5/p.h)):0;
+  return `<div class="pk"><div class="art">${p.in?sprout(Math.max(o.g,.5),p.t,64):sprout(.2,p.t,48)}</div><span class="ty">${esc(p.t)} · ${esc(p.b)}</span><h3>${esc(p.n)}</h3><span class="stt ${o.st}">${{water:"water today",harvest:"ready to pick",growing:"growing",plant:"to plant"}[o.st]}</span>
+  ${p.h&&p.s?`<div class="tl"><i style="width:${(pr*100).toFixed(0)}%"></i><b style="left:calc(${(pr*100).toFixed(0)}% - 1px)"></b></div><div class="dt"><span>sown ${fd(p.s)}</span><span>pick ${fd(o.hv)}</span></div>`:`<div class="dt"><span>${p.s?"since "+fd(p.s):"not sown yet"}</span><span>${p.w?"water every "+p.w+" d":""}</span></div>`}
+  <div class="dt"><span>${o.lw?"watered "+fd(o.lw):"no watering yet"}</span><span>${o.nw?"next "+fd(o.nw):""}</span></div>
+  <div class="ac">${p.in?`<button class="solid" data-water="${k}">Watered</button>${o.st=="harvest"?`<button data-pick="${k}">Picked</button>`:""}`:`<button class="solid" data-plant="${k}">Planted</button>`}<button class="x" data-pdel="${k}" aria-label="remove">×</button></div></div>`}).join("")||`<p class="lab">Add your first plant above.</p>`;
+ // journal
+ $("diary").innerHTML=S.journal.map((j,k)=>[j,k]).filter(([j])=>!BED||(S.plants.find(p=>p.n==j.p)||{}).b==BED).sort((a,b)=>String(b[0].d).localeCompare(String(a[0].d))).slice(0,80).map(([j,k])=>{const d=dt(j.d);
+  return `<div class="en"><span class="d">${d.getDate()}<small>${d.toLocaleDateString("en-GB",{month:"short"}).toUpperCase()}</small></span><span class="t">${esc(j.p)}<small>${esc((S.plants.find(p=>p.n==j.p)||{}).b||"")}${j.n?" · "+esc(j.n):""}</small></span><span class="ac2 ${j.a}">${esc(j.a)}${j.a=="harvest"&&j.kg?" · "+(+j.kg).toFixed(1)+" kg":""}</span><button class="x" data-jdel="${k}" aria-label="remove">×</button></div>`}).join("")||`<p class="lab" style="padding:12px 0">Nothing written yet.</p>`;
+ // harvest jars
+ const by={};S.journal.filter(j=>j.a=="harvest").forEach(j=>by[j.p]=(by[j.p]||0)+(+j.kg||0));const arr=Object.entries(by).sort((a,b)=>b[1]-a[1]),mx=Math.max(.1,...arr.map(a=>a[1]));
+ $("hsum").textContent=picked.toFixed(1)+" kg from "+arr.length+" plants";
+ $("jars").innerHTML=arr.map(([n,kg])=>{const f=kg/mx,h=Math.round(f*78);return `<div class="jar"><svg viewBox="0 0 96 120"><rect x="30" y="4" width="36" height="12" rx="3" fill="#8f8a85"/><path d="M24 18 h48 v8 q10 6 10 18 v62 q0 10 -10 10 h-48 q-10 0 -10 -10 v-62 q0 -12 10 -18z" fill="#f7f5f4" stroke="#b8b4b0" stroke-width="2.5"/><clipPath id="c${esc(n).replace(/\W/g,"")}"><path d="M26 28 q-8 5 -8 16 v62 q0 6 6 6 h48 q6 0 6 -6 v-62 q0 -11 -8 -16z"/></clipPath><rect x="14" y="${112-h}" width="70" height="${h}" fill="#a9b6bd" clip-path="url(#c${esc(n).replace(/\W/g,"")})"/><rect x="30" y="56" width="36" height="22" rx="3" fill="#e3d9ce" stroke="#60524b" stroke-width="1"/><text x="48" y="71" text-anchor="middle" font-family="Aileron" font-size="9" font-weight="700" fill="#60524b">${(+kg).toFixed(1)} kg</text></svg><b>${esc(n)}</b></div>`}).join("")||`<p class="lab">Log a harvest in the journal to fill the first jar.</p>`;
+}
+function logJ(k,a,kg){const p=S.plants[k];S.journal.push({d:iso(today()),p:p.n,a,kg:kg||0,n:""})}
+document.addEventListener("click",e=>{const w=e.target.closest("[data-water]");if(w){e.stopPropagation();logJ(+w.dataset.water,"water");toast("Watered "+S.plants[+w.dataset.water].n);render();return}
+ const bd=e.target.closest("[data-bed]");if(bd){BED=BED==bd.dataset.bed?null:bd.dataset.bed;render();return}
+ const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.v){VIEW=d.v;render();return}
+ if(d.pick!=null){const kg=num(prompt("How many kilos did you pick?","0.5"));if(kg==null)return;logJ(+d.pick,"harvest",kg);const p=S.plants[+d.pick];p.s=iso(today());toast("Picked "+kg+" kg of "+p.n);render();return}
+ if(d.plant!=null){const p=S.plants[+d.plant];p.in=true;if(!p.s)p.s=iso(today());logJ(+d.plant,"plant");render();return}
+ if(d.pdel!=null){if(confirm("Remove this plant? Its journal lines stay.")){S.plants.splice(+d.pdel,1);render()}return}
+ if(d.jdel!=null){if(confirm("Remove this line?")){S.journal.splice(+d.jdel,1);render()}return}
+});
+$("p-add").onclick=()=>{const n=$("p-n").value.trim();if(!n)return;const s=$("p-s").value;S.plants.push({n,b:$("p-b").value,t:$("p-t").value,s,in:!!s,h:num($("p-d").value)||0,w:num($("p-w").value)||0});["p-n","p-s","p-d"].forEach(id=>$(id).value="");render()};
+$("j-add").onclick=()=>{const p=$("j-p").value;if(!p)return;S.journal.push({d:$("j-d").value||iso(today()),p,a:$("j-a").value,kg:num($("j-k").value)||0,n:$("j-n").value.trim()});["j-d","j-k","j-n"].forEach(id=>$(id).value="");render()};
+function close(){$("sh").classList.remove("on");render()}
+$("openset").onclick=()=>{$("s-name").value=S.name||"";$("s-beds").value=S.beds.join(", ");$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-name").addEventListener("input",e=>{S.name=e.target.value.trim();save()});
+$("s-beds").addEventListener("change",e=>{const r=e.target.value.split(",").map(x=>x.trim()).filter(Boolean);if(r.length){S.beds=r.slice(0,12);BED=null;save()}});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.plants))throw 0;S=o;close()}catch(e){alert("That doesn't look like Garden Planner data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own garden?")){S=blank();BED=null;close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();BED=null;close()}};
+render();
+</script>
+</body>
+</html>

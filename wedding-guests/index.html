@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Guest List · planbymee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5f4;--card:#fff;--ink:#60524b;--mute:#8f8a85;--line:#b8b4b0;--soft:#e6e0d9;--mist:#dde4e8;--mist2:#c9d4da;--blue:#8e9ba2;--deep:#7a8b93;--beige:#e3d9ce;--plum:#60524b;--late:#60524b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+input,select,button{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;border-radius:12px;border:1px solid var(--plum);background:transparent;padding:0 16px;color:var(--plum);-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
+button.solid{background:var(--plum);color:#fff}
+.lab{font-size:12px;color:var(--mute)}
+.sig{font-family:"Mrs Saint Delafield",cursive;color:var(--blue);font-weight:400;text-transform:none}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 6px;flex-wrap:wrap}
+.logo{font:400 46px/1 "Mrs Saint Delafield",cursive;color:var(--plum)}
+.bar .r{display:flex;gap:8px;align-items:center}
+.pill{font-size:13px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:0 14px;min-height:36px;display:inline-flex;align-items:center;background:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin:14px 0 18px}
+.head h1{font-size:clamp(40px,6vw,64px)}.head h1 .sig{font-size:.7em;margin-left:.12em}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--soft);border-radius:99px;padding:4px;gap:4px}
+.seg button{border:0;min-height:34px;border-radius:99px;padding:0 18px;font-size:14px}
+.seg button.on{background:var(--plum);color:#fff}
+.k{font:700 10.5px Aileron;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.hero{background:var(--plum);color:#fff;border-radius:26px;padding:22px 26px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:16px}
+.hero .k{color:#e6e0d9}.hero .big{font:400 clamp(44px,7vw,72px)/1 "Playfair Display",serif;margin:6px 0 2px}.hero .sub{font:400 30px "Mrs Saint Delafield",cursive;color:#c9d4da}
+.hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hstats div{border-left:1px solid rgba(255,255,255,.18);padding-left:12px}.hstats b{display:block;font:400 22px "Playfair Display",serif;margin-top:4px}.hstats small{font-size:12px;color:#e6e0d9}
+.donut{width:150px;height:150px}
+.panel{background:#fff;border:1px solid var(--soft);border-radius:20px;padding:16px 18px;margin-bottom:16px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.sec h2{font-size:26px}.sec>span{font-size:12px;color:var(--mute)}
+.coin{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr)) 110px minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.coin.h{font-size:11px;color:var(--mute);padding-top:0}.coin>*:not(:first-child){text-align:right}
+.coin .nm{font:400 18px "Playfair Display",serif;line-height:1.1}.coin .nm small{display:block;font:700 10.5px Aileron;letter-spacing:.14em;color:var(--blue)}
+.coin input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.coin input:focus{outline:none;background:var(--mist);border-radius:6px}
+.coin .sh{display:flex;flex-direction:column;gap:4px;align-items:flex-end}.sh i{display:block;height:5px;border-radius:99px;background:var(--deep)}
+.neg{color:var(--late);font-weight:700}.pos{font-weight:700}
+.tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13px;color:var(--mute);flex-wrap:wrap}.tot b{font:400 18px "Playfair Display",serif;color:var(--plum)}
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+.add{display:grid;grid-template-columns:120px minmax(0,1fr) 90px repeat(3,minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:10px}
+.add input,.add select,.grid2 input,.grid2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.tr{display:grid;grid-template-columns:78px minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.tr .ty{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--soft)}.tr .ty.sell{background:var(--mist)}
+.tr .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.tr .warn{grid-column:2/-1;color:var(--late);font-size:12px;font-weight:700}
+.list{max-height:520px;overflow:auto}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);margin-top:6px}.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.note{background:var(--mist);border-radius:16px;padding:12px 16px;font-size:13px;margin-bottom:16px}
+.sheet{position:fixed;inset:0;background:rgba(96,82,75,.28);display:none;align-items:flex-end;justify-content:center;z-index:10}.sheet.on{display:flex}
+.pane{background:var(--bg);width:min(620px,100%);border-radius:22px 22px 0 0;padding:22px 22px 28px;max-height:92vh;overflow:auto}.pane h2{font-size:28px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.foot{font-size:12px;color:var(--mute);margin-top:12px}
+footer{text-align:center;padding:10px 0 40px;font-size:12px;color:var(--mute)}footer a{color:var(--plum)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.donut,.ring{justify-self:center}.cols{grid-template-columns:1fr}
+ .coin{grid-template-columns:minmax(0,1.15fr) 84px minmax(0,.8fr) minmax(0,.8fr);gap:8px}.coin .nm{font-size:16px}.coin .hide{display:none}.coin.h{display:none}
+ .add{grid-template-columns:repeat(3,minmax(0,1fr))}.add button{grid-column:1/-1}}
+@media(max-width:520px){.hstats{gap:8px}.hstats div{padding-left:8px}.hstats b{font-size:18px}.hero{padding:20px}.grid2{grid-template-columns:1fr}}
+.cat{display:grid;grid-template-columns:minmax(0,1.5fr) 70px repeat(4,minmax(0,1fr)) minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #f0ece8;font-size:14px}
+.cat.h{font-size:11px;color:var(--mute);padding-top:0}.cat>*:not(:first-child){text-align:right}
+.cat .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.cat .nm i{display:block;height:4px;border-radius:99px;background:var(--soft);margin-top:6px;overflow:hidden}.cat .nm i b{display:block;height:100%;background:var(--deep)}.cat .nm i b.o{background:var(--late)}
+.cat input{border:0;border-bottom:1px dashed var(--line);background:transparent;text-align:right;font:400 16px "Playfair Display",serif;color:var(--plum);width:100%;min-height:32px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.it .st{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--soft);white-space:nowrap}.st.late{background:#e3d9ce;color:var(--late);font-weight:700}.st.soon{background:var(--mist);font-weight:700}.st.paid{color:var(--blue)}
+.it .x{min-height:26px;width:26px;padding:0;border:0;color:var(--mute);font-size:16px}
+.it .pay{min-height:26px;padding:0 10px;font-size:11px}
+.nx{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.add2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) repeat(2,minmax(0,.8fr)) 130px auto;gap:8px;align-items:end;margin-bottom:10px}
+.add2 input,.add2 select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.ring{width:150px;height:150px}
+@media(max-width:900px){.cat{grid-template-columns:minmax(0,1.3fr) 60px minmax(0,1fr) minmax(0,.9fr);gap:8px}.cat .hide{display:none}.add2{grid-template-columns:repeat(2,minmax(0,1fr))}.add2 button{grid-column:1/-1}}
+@media (max-width:700px){.adds{grid-template-columns:1fr 1fr!important}}
+</style>
+<style>
+.seg{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}.seg button{min-height:38px;border-radius:99px;padding:0 18px;font-size:14px}.seg button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.view{display:none}.view.on{display:block}
+.duo{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.row{display:grid;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece8;font-size:13.5px}
+.row.cr{grid-template-columns:minmax(0,1fr) 84px 100px 26px}.row.ex{grid-template-columns:minmax(0,1fr) 78px 98px 92px 26px}
+.row.bl{grid-template-columns:minmax(0,1fr) auto}.row.ac{grid-template-columns:52px minmax(0,1fr) 64px 24px 26px}.row.tk{grid-template-columns:24px minmax(0,1fr) 86px 26px}
+.row .nm{font:400 15.5px "Playfair Display",serif;line-height:1.2;min-width:0}.row .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.row input:not([type=checkbox]),.row select{width:100%;min-width:0;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);min-height:30px}
+.row select{border:1px solid var(--line);border-radius:99px;background:#fff;padding:0 8px;font:400 12.5px Aileron}
+.row input[type=checkbox]{width:18px;height:18px;accent-color:#788991}
+.row.off .nm{color:var(--mute);font-style:italic}.row.done .nm{color:var(--mute);text-decoration:line-through}
+.x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute);font-size:16px;background:transparent}
+.adds{display:grid;gap:8px;align-items:end;margin-bottom:12px;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr) auto}
+.adds input,.adds select{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line);padding:5px 4px;min-height:36px;font-size:14px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.room{border:1px solid var(--line);border-radius:16px;padding:12px;background:#fff}.room h3{margin:0 0 6px;font:400 17px "Playfair Display",serif}
+.room .bd{font-size:11px;color:var(--mute);letter-spacing:.08em;text-transform:uppercase}.room .who{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.room .who span{background:var(--mist);border-radius:99px;padding:3px 9px;font-size:12px}.room .who span.free{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.room.over{border-color:var(--late)}
+.day{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.tm{font:700 13px Aileron;color:var(--plum)}
+.ph{display:grid;grid-template-columns:110px minmax(0,1fr) 46px;gap:10px;align-items:center;padding:6px 0;font-size:13px}
+.ph .tr{height:8px;border-radius:99px;background:#efebe7;overflow:hidden}.ph .tr i{display:block;height:100%;background:#a9b6bd;border-radius:99px}
+.st{font-size:11px;font-weight:700}.okc{color:#788991}.late{color:var(--late)}.mistb{background:var(--mist);border-radius:99px;padding:2px 8px}
+@media(max-width:900px){.duo{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr}.adds button{grid-column:1/-1}.row.ex{grid-template-columns:minmax(0,1fr) 78px 26px}.row.ex .sel{grid-column:1/-1;order:9;display:grid;grid-template-columns:1fr 1fr;gap:8px}.row.cr{grid-template-columns:minmax(0,1fr) 80px 26px}.row.cr .rmsel{grid-column:1/-1;order:9}}
+.row.ex .sel{display:contents}
+@media(max-width:900px){.row.ex .sel{display:grid}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.gc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.gc h3{margin:0;font:400 16px "Playfair Display",serif}.gc .fr{font-size:12px;color:var(--mute)}.gc label{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.gc.ok{background:#fbfaf9}.gc.ok h3{color:var(--mute)}.gc .top{display:flex;justify-content:space-between;align-items:start;gap:6px}
+.bar2{height:8px;border-radius:99px;background:#efebe7;overflow:hidden;margin-top:4px}.bar2 i{display:block;height:100%;background:#a9b6bd;border-radius:99px}.bar2 i.over{background:var(--late)}
+.row.gu{grid-template-columns:minmax(0,1fr) 56px 56px 92px 26px}.row.cat{grid-template-columns:minmax(0,1fr) 80px}.row.wi{grid-template-columns:minmax(0,1fr) 64px 120px 26px}
+@media(max-width:900px){.row.gu{grid-template-columns:minmax(0,1fr) 48px 48px 26px}.row.gu select{grid-column:1/-1;order:9}.row.wi{grid-template-columns:minmax(0,1fr) 64px 26px}.row.wi select{grid-column:1/-1;order:9}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.chips button{min-height:32px;border-radius:99px;padding:0 13px;font-size:12.5px}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.shop{margin:14px 0 2px;font:700 11px Aileron;letter-spacing:.14em;text-transform:uppercase;color:var(--plum);display:flex;justify-content:space-between}
+.row.it{grid-template-columns:24px minmax(0,1fr) 54px 84px 26px}.row.ds{grid-template-columns:24px minmax(0,1fr) 60px 70px 26px}.row.dy{grid-template-columns:56px minmax(0,1fr) 26px}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid #f0ece8}.step .wh{font:700 11px Aileron;letter-spacing:.1em;text-transform:uppercase;color:var(--plum)}.step .wh small{display:block;font:400 11px Aileron;letter-spacing:0;text-transform:none;color:var(--mute)}
+.step .row{border:0;padding:3px 0}
+@media(max-width:900px){.row.it{grid-template-columns:24px minmax(0,1fr) 84px 26px}.row.it .q{display:none}.step{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px}.vc.off{background:#fbfaf9}.vc.off h3{color:var(--mute)}
+.vc h3{margin:0;font:400 16px "Playfair Display",serif}.vc .top{display:flex;justify-content:space-between;align-items:start}.vc .fr{font-size:12px;color:var(--mute)}
+.vc .ln2{display:flex;justify-content:space-between;align-items:center;font-size:13px;gap:8px}.vc label{display:flex;align-items:center;gap:6px;font-size:12.5px}
+.vc input[type=checkbox]{width:17px;height:17px;accent-color:#788991}.vc input.q{width:84px;border:0;border-bottom:1px dashed var(--line);background:transparent;font:400 14px "Playfair Display",serif;color:var(--plum);text-align:right}
+.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 70px 26px}.row.ev{grid-template-columns:56px minmax(0,1fr) 26px}
+.row.ev.sp{background:#f4efea;border-radius:10px}
+@media(max-width:900px){.row.ex2{grid-template-columns:24px minmax(0,1fr) 70px 26px}.row.ex2 .est{display:none}}
+</style><style>
+.wgh{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-bottom:16px}
+.wgc{background:var(--plum);color:#fff;border-radius:28px;padding:20px 22px}
+.wgc .k,.wgf .k{font:700 10.5px Aileron;letter-spacing:.14em;text-transform:uppercase;color:#e6e0d9}
+.wgc .top{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap}
+.wgc .big{font:400 clamp(46px,6.5vw,70px)/1 "Playfair Display",serif;margin-top:6px}.wgc .big small{font:400 28px "Mrs Saint Delafield",cursive;color:#c9d4da;margin-left:8px}
+.wgc .lg{display:flex;gap:14px;font-size:11.5px;color:#e6e0d9;flex-wrap:wrap}.wgc .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.wgdots{display:flex;flex-wrap:wrap;gap:6px 4px;margin-top:18px;align-items:flex-end}
+.wgdots .pp{width:24px;height:36px}.wgdots .pp.k{width:17px;height:25px}
+.wgdots i{width:15px;height:15px;border-radius:50%;background:rgba(255,255,255,.16)}
+.wgdots i.y{background:#c9d4da}.wgdots i.w{background:#e3d9ce}.wgdots i.m{background:#e3d9ce;opacity:.6}.wgdots i.n{background:transparent;border:1.5px solid rgba(255,255,255,.35)}.wgdots i.k{transform:scale(.72)}
+.wgdots i.ch{background:#60524b}
+.wgf{background:#fff;border:1px solid var(--soft);border-radius:28px;padding:20px 22px;display:flex;flex-direction:column}
+.wgf .k{color:var(--mute)}
+.wgfun{display:grid;gap:8px;margin-top:14px}
+.wgfun div{margin:0 auto;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;align-items:baseline;color:var(--plum);min-width:150px}
+.wgfun b{font:400 24px "Playfair Display",serif}.wgfun span{font-size:12px}
+.wgf .ft{margin-top:auto;padding-top:12px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.wgv{display:none}.wgv.on{display:block}
+.wgl{display:grid;gap:8px}
+.wgr{display:grid;grid-template-columns:44px minmax(0,1.3fr) auto minmax(0,1.6fr) 26px;gap:12px;align-items:center;background:#fff;border:1px solid var(--soft);border-radius:18px;padding:10px 12px}
+.wgr.off{opacity:.6;background:var(--bg)}
+.wgr .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 18px "Playfair Display",serif;background:var(--bg)}
+.wgr.yes .av{background:#c9d4da}.wgr.no .av{background:#e3d9ce}.wgr.chase .av{background:#efebe6}
+.wgr .nm{font:400 17px "Playfair Display",serif;line-height:1.15}.wgr .nm small{display:block;font:400 11.5px Aileron;color:var(--mute)}
+.wgr .st{font-weight:700}.wgr .st.chase{color:var(--late)}.wgr .st.chk{color:var(--late)}.wgr .st.ok{color:#5f7a83}
+.wgseg{display:flex;border:1px solid var(--soft);border-radius:999px;overflow:hidden}
+.wgseg button{border:0;border-radius:0;min-height:32px;padding:0 11px;font:700 11px Aileron;background:#fff;color:var(--mute)}
+.wgseg button+button{border-left:1px solid var(--soft)}
+.wgseg button.on.yes{background:#7a8b93;color:#fff}.wgseg button.on.maybe{background:#e3d9ce;color:var(--plum)}.wgseg button.on.no{background:#e3d9ce;color:var(--plum)}
+.wgr .ml{display:flex;flex-wrap:wrap;gap:6px}
+.wgr .ml label{display:flex;flex-direction:column;font:700 9.5px Aileron;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);gap:2px}
+.wgr .ml input{width:46px;border:1px solid var(--soft);border-radius:8px;padding:5px 6px;font:400 14px Aileron;background:var(--bg);color:var(--plum)}
+.wgr .ml .inv{flex-direction:row;align-items:center;gap:6px;font-size:11px}
+.wgr .x{border:0;min-height:26px;width:26px;padding:0;color:var(--mute)}
+.wgms{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.wgm{background:#fff;border:1px solid var(--soft);border-radius:22px;padding:16px}
+.wgm b{font:400 44px "Playfair Display",serif;line-height:1;display:block}.wgm span{font-size:12px;color:var(--mute)}
+.wgm .pl{display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}.wgm .pl i{width:14px;height:14px;border-radius:50%;border:3px double #b8b4b0}
+.wgchk{margin:12px 0 18px;padding:12px 16px;border-radius:16px;background:var(--mist);font-size:13px}.wgchk.bad{background:#e3d9ce;color:var(--late)}
+.wggr{display:grid;gap:10px}
+.wgg{display:grid;grid-template-columns:160px minmax(0,1fr) 110px;gap:12px;align-items:center}
+.wgg b{font:400 16px "Playfair Display",serif}
+.wgg .sb{display:flex;height:22px;border-radius:9px;overflow:hidden;background:var(--bg)}
+.wgg .sb i{display:block;height:100%}
+.wgg span{font-size:12px;color:var(--mute);text-align:right}
+.wggf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.wgtc{background:#fff;border:1px solid var(--soft);border-radius:6px 22px 22px 22px;padding:14px 16px;position:relative;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.wgtc:before{content:"";position:absolute;left:0;top:0;width:40px;height:4px;background:#c9d4da}
+.wgtc.ok:before{background:#7a8b93}.wgtc.late:before{background:var(--late)}
+.wgtc b{font:400 17px "Playfair Display",serif}.wgtc small{font-size:11.5px;color:var(--mute)}
+.wgtc .ac{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.wgtc label{display:flex;align-items:center;gap:6px;font-size:12px}
+.wgtc input{width:18px;height:18px;accent-color:#7a8b93}
+.wgtc .x{border:0;min-height:24px;width:24px;padding:0;color:var(--mute)}
+@media (max-width:900px){.wgh{grid-template-columns:1fr}.wgr{grid-template-columns:40px minmax(0,1fr) 26px}.wgr .wgseg,.wgr .ml{grid-column:1/-1}.wgr .av{width:40px;height:40px}.wgg{grid-template-columns:1fr 90px}.wgg .sb{grid-column:1/-1;grid-row:2}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="bar"><span class="logo">planbymee</span><div class="r"><a class="pill" href="https://planbymee.github.io/wedding-guests/guide.html">How to use</a><button class="pill" id="openset">Settings</button></div></div>
+ <div class="head"><h1>Guest <span class="sig">list</span></h1><span class="lab" id="when"></span></div>
+ <section class="wgh"><div class="wgc" id="crowd"></div><div class="wgf" id="funnel"></div></section>
+ <div class="seg" id="seg"><button data-v="inv" class="on">Invitations</button><button data-v="meal">Meals and groups</button><button data-v="gift">Gifts</button></div>
+ <div class="wgv on" id="v-inv"><div class="panel"><div class="sec"><h2>Every <span class="sig">invitation</span></h2><span class="lab" id="gnote"></span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) 90px 90px auto"><label class="lab">name<input id="a-n" maxlength="40"></label><label class="lab">group<select id="a-g"></select></label><label class="lab">adults<input id="a-a" inputmode="numeric" value="2"></label><label class="lab">children<input id="a-k" inputmode="numeric" value="0"></label><button class="solid" id="a-add">Add</button></div>
+  <div class="chips" id="chips" style="margin:6px 0 12px"></div><div class="wgl" id="list"></div></div></div>
+ <div class="wgv" id="v-meal"><div class="panel"><div class="sec"><h2>Meal <span class="sig">count</span></h2><span class="lab">from the guests who said yes</span></div><div id="meals"></div>
+  <div class="sec" style="margin-top:8px"><h2>By <span class="sig">group</span></h2><span class="lab"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#7a8b93"></i> coming <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e3d9ce;margin-left:8px"></i> waiting <i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#e3d9ce;margin-left:8px"></i> can't come</span></div><div class="wggr" id="groups"></div></div></div>
+ <div class="wgv" id="v-gift"><div class="panel"><div class="sec"><h2>Gifts <span class="sig">and thank-yous</span></h2><span class="lab" id="fnote"></span></div>
+  <div class="adds" style="grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) 110px auto"><label class="lab">from<select id="f-f"></select></label><label class="lab">gift<input id="f-g" maxlength="40"></label><label class="lab">value<input id="f-v" inputmode="decimal"></label><button class="solid" id="f-add">Add</button></div>
+  <div class="wggf" id="gifts"></div></div></div>
+</div>
+<footer>Made with love by <span style="font:400 28px &quot;Mrs Saint Delafield&quot;,cursive;color:var(--plum)">planbymee</span> · Follow <a href="https://www.instagram.com/planbymee/">@planbymee</a></footer>
+<div class="sheet" id="sh"><div class="pane" role="dialog" aria-label="Settings">
+ <h2><span class="sig">Settings</span></h2>
+ <div class="grid2">
+  <label><span class="lab">Your names</span><input id="s-who" maxlength="40" autocomplete="off"></label>
+  <label><span class="lab">Wedding date</span><input id="s-date" type="date"></label>
+  <label><span class="lab">RSVP by</span><input id="s-rsvp" type="date"></label>
+  <label><span class="lab">Guests (about)</span><input id="s-t" inputmode="numeric"></label>
+  <label style="grid-column:1/-1"><span class="lab">Groups (comma separated)</span><input id="s-groups" maxlength="160"></label>
+  <label style="grid-column:1/-1"><span class="lab">Meal options (up to 4, comma separated)</span><input id="s-meals" maxlength="120"></label>
+ </div>
+ <div class="acts"><button id="copy">Copy my data</button><button id="load">Load data</button><button id="fresh">Start fresh</button><button id="demo">Show example</button><button class="solid" id="s-x">Close</button></div>
+ <p class="foot">One line per invitation. Untick invited for your B-list: they stay on the list without counting. Saved on this device only.</p>
+</div></div>
+<script>
+const KEY="planbymee-wedding-guests";
+const RAW={"g": [{"n": "Rossi family", "g": "Giulia's family", "a": 2, "k": 2, "i": true, "c": "rossi@mail.com", "r": "yes", "ca": 2, "ck": 2, "m": [1, 1, 0, 2], "no": ""}, {"n": "Nonna Lucia", "g": "Giulia's family", "a": 1, "k": 0, "i": true, "c": "333 120 4455", "r": "yes", "ca": 1, "ck": 0, "m": [0, 1, 0, 0], "no": "soft food"}, {"n": "Zia Paola and Carlo", "g": "Giulia's family", "a": 2, "k": 0, "i": true, "c": "paola@mail.com", "r": "yes", "ca": 2, "ck": 0, "m": [2, 0, 0, 0], "no": ""}, {"n": "Bianchi family", "g": "Marco's family", "a": 2, "k": 1, "i": true, "c": "bianchi@mail.com", "r": "yes", "ca": 2, "ck": 1, "m": [1, 1, 0, 1], "no": ""}, {"n": "Nonno Piero", "g": "Marco's family", "a": 1, "k": 0, "i": true, "c": "348 555 0192", "r": "", "ca": 0, "ck": 0, "m": [0, 0, 0, 0], "no": ""}, {"n": "Elena and Luca", "g": "Marco's family", "a": 2, "k": 0, "i": true, "c": "elena@mail.com", "r": "yes", "ca": 2, "ck": 0, "m": [0, 0, 2, 0], "no": "vegetarian"}, {"n": "Uncle Franco", "g": "Marco's family", "a": 1, "k": 0, "i": true, "c": "franco@mail.com", "r": "no", "ca": 0, "ck": 0, "m": [0, 0, 0, 0], "no": ""}, {"n": "Sara and Tom", "g": "friends", "a": 2, "k": 0, "i": true, "c": "sara@mail.com", "r": "yes", "ca": 2, "ck": 0, "m": [1, 1, 0, 0], "no": ""}, {"n": "Chiara", "g": "friends", "a": 1, "k": 0, "i": true, "c": "chiara@mail.com", "r": "yes", "ca": 1, "ck": 0, "m": [0, 0, 1, 0], "no": "gluten free"}, {"n": "Davide and Anna", "g": "friends", "a": 2, "k": 1, "i": true, "c": "davide@mail.com", "r": "maybe", "ca": 0, "ck": 0, "m": [0, 0, 0, 0], "no": ""}, {"n": "Matteo", "g": "friends", "a": 1, "k": 0, "i": true, "c": "matteo@mail.com", "r": "", "ca": 0, "ck": 0, "m": [0, 0, 0, 0], "no": ""}, {"n": "Giorgia and Paolo", "g": "friends", "a": 2, "k": 0, "i": true, "c": "giorgia@mail.com", "r": "yes", "ca": 2, "ck": 0, "m": [2, 0, 0, 0], "no": ""}, {"n": "Federica", "g": "friends", "a": 1, "k": 0, "i": true, "c": "fede@mail.com", "r": "", "ca": 0, "ck": 0, "m": [0, 0, 0, 0], "no": ""}, {"n": "Marta and Leo", "g": "work", "a": 2, "k": 0, "i": true, "c": "marta@work.com", "r": "yes", "ca": 2, "ck": 0, "m": [1, 0, 1, 0], "no": ""}, {"n": "Andrea", "g": "work", "a": 1, "k": 0, "i": true, "c": "andrea@work.com", "r": "no", "ca": 0, "ck": 0, "m": [0, 0, 0, 0], "no": ""}, {"n": "Silvia", "g": "work", "a": 1, "k": 0, "i": true, "c": "silvia@work.com", "r": "", "ca": 0, "ck": 0, "m": [0, 0, 0, 0], "no": ""}, {"n": "Verdi family", "g": "neighbours", "a": 2, "k": 2, "i": true, "c": "verdi@mail.com", "r": "", "ca": 0, "ck": 0, "m": [0, 0, 0, 0], "no": ""}, {"n": "Mrs Galli", "g": "neighbours", "a": 1, "k": 0, "i": false, "c": "", "r": "", "ca": 0, "ck": 0, "m": [0, 0, 0, 0], "no": "if numbers allow"}], "f": [{"f": "Rossi family", "g": "Espresso machine", "v": 250, "d": "2026-11-20", "t": true}, {"f": "Uncle Franco", "g": "Cheque", "v": 200, "d": "2026-11-25", "t": true}, {"f": "Bianchi family", "g": "Linen set", "v": 180, "d": "2026-11-26", "t": false}, {"f": "Andrea", "g": "Wine case", "v": 90, "d": "2026-12-08", "t": false}]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const int=v=>{const n=parseInt(v,10);return isNaN(n)||n<0?0:n};
+const MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const todayISO=()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")};
+const days=s=>Math.round((new Date(s+"T00:00")-new Date(todayISO()+"T00:00"))/864e5);
+const dd=s=>{const p=(s||"").split("-");return p.length<3?"":(+p[2])+" "+MS[+p[1]-1]+" "+p[0].slice(2)};
+function demo(){return {v:1,who:"Giulia and Marco",date:"2027-06-12",rsvp:"2027-04-30",target:40,groups:["Giulia's family","Marco's family","friends","work","neighbours"],meals:["meat","fish","vegetarian","kids menu"],guests:JSON.parse(JSON.stringify(RAW.g)),gifts:JSON.parse(JSON.stringify(RAW.f))}}
+function blank(){return {v:1,who:"",date:"",rsvp:"",target:null,groups:["family","friends","work"],meals:["meat","fish","vegetarian","kids menu"],guests:[],gifts:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!Array.isArray(S.guests))S=demo();
+let FIL="all";
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const people=g=>g.i?(+g.a||0)+(+g.k||0):0;
+function st(g){if(!g.i)return ["not invited",""];if(g.r=="yes"){const m=g.m.reduce((a,b)=>a+(+b||0),0);return m!=(+g.ca||0)+(+g.ck||0)?["check meals","chk"]:["coming ✓","ok"]}if(g.r=="no")return ["can't come",""];if(S.rsvp&&todayISO()>S.rsvp)return ["chase","chase"];return [g.r=="maybe"?"maybe":"waiting",""]}
+function ring(p){const R=60,L=2*Math.PI*R,f=Math.max(0,Math.min(1,p));return `<svg class="ring" viewBox="0 0 150 150" role="img" aria-label="share of invitations replied"><circle cx="75" cy="75" r="${R}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="14"/><circle cx="75" cy="75" r="${R}" fill="none" stroke="#c9d4da" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(f*L).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 75 75)"/><text x="75" y="72" text-anchor="middle" fill="#e6e0d9" font-size="10" font-family="Aileron" letter-spacing="2">REPLIED</text><text x="75" y="96" text-anchor="middle" fill="#fff" font-size="26" font-family="Playfair Display,serif">${Math.round(f*100)}%</text></svg>`}
+
+let VIEW="inv";
+function render(){save();const G=S.guests,inv=G.filter(g=>g.i),invP=inv.reduce((a,g)=>a+people(g),0),yes=inv.filter(g=>g.r=="yes"),coming=yes.reduce((a,g)=>a+(+g.ca||0)+(+g.ck||0),0),no=inv.filter(g=>g.r=="no"),wait=inv.filter(g=>!g.r||g.r=="maybe"),replied=inv.length-wait.length;
+ $("when").textContent=S.date?dd(S.date)+(S.rsvp?" · RSVP by "+dd(S.rsvp):""):"add your date in Settings";
+ document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.v==VIEW));["inv","meal","gift"].forEach(v=>$("v-"+v).classList.toggle("on",v==VIEW));
+ const chase=S.rsvp&&todayISO()>S.rsvp;
+ const fig=(c,k)=>`<svg class="pp ${k?"k":""}" viewBox="0 0 20 30" style="color:${c}"><use href="#wgp"/></svg>`,O=[];
+ inv.forEach(g=>{if(g.r=="yes"){for(let j=0;j<(+g.ca||0);j++)O.push([0,"#e6e0d9",0]);for(let j=0;j<(+g.ck||0);j++)O.push([0,"#e6e0d9",1])}else{const o=g.r=="no"?[4,"rgba(255,255,255,.22)"]:g.r=="maybe"?[2,"#8a7c73"]:chase?[3,"#60524b"]:[1,"#a2948b"];for(let j=0;j<(+g.a||0);j++)O.push([o[0],o[1],0]);for(let j=0;j<(+g.k||0);j++)O.push([o[0],o[1],1])}});
+ O.sort((a,b)=>a[0]-b[0]);const dots=`<svg width="0" height="0" style="position:absolute"><symbol id="wgp" viewBox="0 0 20 30"><circle cx="10" cy="7" r="6" fill="currentColor"/><path d="M1 30 v-7 a9 9 0 0 1 18 0 v7z" fill="currentColor"/></symbol></svg>`+O.map(o=>fig(o[1],o[2])).join("");
+ $("crowd").innerHTML=`<div class="top"><div><span class="k">${esc(S.who||"your wedding")} · coming</span><div class="big num">${coming}<small>of ${invP} invited</small></div></div><div class="lg"><span><i style="background:#e6e0d9"></i>coming</span><span><i style="background:#a2948b"></i>waiting</span>${chase?'<span><i style="background:#60524b"></i>to chase</span>':""}<span><i style="background:rgba(255,255,255,.22)"></i>can't come</span></div></div>
+  <div class="wgdots" title="one dot per person, smaller dots are children">${dots}</div>`;
+ const rows=[["invited",invP,"#e6e0d9"],["replied",inv.filter(g=>g.r&&g.r!="maybe").reduce((a,g)=>a+people(g),0),"#dde4e8"],["coming",coming,"#c9d4da"]],mx=Math.max(1,invP);
+ $("funnel").innerHTML=`<span class="k">from invitation to yes</span><div class="wgfun">${rows.map(([l,v,c])=>`<div style="width:${Math.max(45,v/mx*100).toFixed(0)}%;background:${c}"><span>${l}</span><b class="num">${v}</b></div>`).join("")}</div>
+  <div class="ft"><span>${inv.length} invitations · ${Math.round(inv.length?replied/inv.length*100:0)}% replied</span><span>${S.target?(S.target-invP>=0?(S.target-invP)+" places free of "+S.target:(invP-S.target)+" over the target of "+S.target):"set a target in Settings"}</span><span>${S.rsvp?(days(S.rsvp)<0?"RSVP date passed":days(S.rsvp)+" days to RSVP"):""}</span></div>`;
+ $("a-g").innerHTML=S.groups.map(g=>`<option>${esc(g)}</option>`).join("");
+ $("f-f").innerHTML=G.map(g=>`<option>${esc(g.n)}</option>`).join("");
+ $("chips").innerHTML=["all","coming","waiting","can't come","not invited"].map(c=>`<button class="${FIL==c?"on":""}" data-f="${c}">${c}</button>`).join("");
+ const pass=g=>{const s=st(g)[0];return FIL=="all"||(FIL=="coming"&&g.i&&g.r=="yes")||(FIL=="waiting"&&["waiting","maybe","chase"].includes(s))||FIL==s};
+ $("gnote").textContent=`${G.length} on your list · ${invP} people invited`;
+ $("list").innerHTML=G.map((g,i)=>({...g,_i:i})).filter(pass).map(g=>{const s=st(g),ini=(g.n||"?").replace(/^the /i,"").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
+  return `<div class="wgr ${g.i?"":"off"} ${g.r=="yes"?"yes":g.r=="no"?"no":s[1]=="chase"?"chase":""}"><span class="av">${esc(ini)}</span><span class="nm">${esc(g.n)}<small>${esc(g.g||"")} · ${g.a} adult${g.a==1?"":"s"}${g.k?" · "+g.k+" child"+(g.k==1?"":"ren"):""} · <span class="st ${s[1]}">${s[0]}</span></small></span>
+  ${g.i?`<span class="wgseg">${["yes","maybe","no"].map(o=>`<button class="${o} ${g.r==o?"on":""}" data-rr="${g._i}:${o}">${o}</button>`).join("")}</span>`:"<span></span>"}
+  <span class="ml">${g.r=="yes"&&g.i?`<label>adults<input data-ca="${g._i}" value="${g.ca||0}" inputmode="numeric"></label><label>children<input data-ck="${g._i}" value="${g.ck||0}" inputmode="numeric"></label>`+S.meals.map((m,j)=>`<label>${esc(m)}<input data-m="${g._i}" data-j="${j}" value="${g.m[j]||0}" inputmode="numeric"></label>`).join(""):`<label class="inv"><input type="checkbox" data-i="${g._i}" ${g.i?"checked":""} style="width:18px;height:18px;accent-color:#788991"> ${g.i?"invited":"B-list: tick to invite"}</label>`}</span>
+  <button class="x" data-x="${g._i}" aria-label="delete invitation">×</button></div>`}).join("")||`<p class="lab">Nobody here.</p>`;
+ const mt=S.meals.map((m,j)=>yes.reduce((a,g)=>a+(+g.m[j]||0),0)),ms=mt.reduce((a,b)=>a+b,0);
+ $("meals").innerHTML=`<div class="wgms">${S.meals.map((m,j)=>`<div class="wgm"><span>${esc(m)}</span><b class="num">${mt[j]}</b><div class="pl">${"<i></i>".repeat(Math.min(mt[j],60))}</div></div>`).join("")}</div><div class="wgchk ${ms==coming?"":"bad"}">${ms==coming?"✓ Meals match the "+coming+" guests coming.":"Meals ("+ms+") and guests coming ("+coming+") don't match yet: check the invitations marked check meals."}</div>`;
+ $("groups").innerHTML=S.groups.map(gr=>{const L=inv.filter(g=>g.g==gr),p=L.reduce((a,g)=>a+people(g),0),c=L.filter(g=>g.r=="yes").reduce((a,g)=>a+(+g.ca||0)+(+g.ck||0),0),n=L.filter(g=>g.r=="no").reduce((a,g)=>a+people(g),0),w=Math.max(0,p-c-n),t=Math.max(1,p);
+  return `<div class="wgg"><b>${esc(gr)}</b><span class="sb"><i style="width:${c/t*100}%;background:#7a8b93"></i><i style="width:${w/t*100}%;background:#e3d9ce"></i><i style="width:${n/t*100}%;background:#e3d9ce"></i></span><span>${c} of ${p} coming</span></div>`}).join("");
+ const th=S.gifts.filter(f=>f.t).length;$("fnote").textContent=`${S.gifts.length} gifts · ${th} thanked`;
+ $("gifts").innerHTML=S.gifts.map((f,k)=>{const late=!f.t&&f.d&&days(f.d)<-14;return `<div class="wgtc ${f.t?"ok":late?"late":""}"><b>${esc(f.g)}</b><small>from ${esc(f.f)}${f.d?" · arrived "+dd(f.d):""}</small><small class="${late?"neg":""}">${f.t?"thanked ✓":late?"thank-you overdue":"to thank"}</small>
+  <div class="ac"><label><input type="checkbox" data-t="${k}" ${f.t?"checked":""} aria-label="thank-you sent"> thank-you sent</label><span><span class="num">${f.v?Math.round(f.v).toLocaleString("en-GB"):""}</span><button class="x" data-xf="${k}" aria-label="delete gift">×</button></span></div></div>`}).join("")||`<p class="lab">No gifts yet.</p>`}
+$("seg").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b){VIEW=b.dataset.v;render()}});
+$("list").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(!b)return;const [i,o]=b.dataset.rr.split(":"),g=S.guests[+i];g.r=g.r==o?"":o;if(g.r=="yes"&&!g.ca&&!g.ck){g.ca=g.a;g.ck=g.k}render()});
+document.querySelector(".chips")||0;
+$("chips").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){FIL=b.dataset.f;render()}});
+$("list").addEventListener("change",e=>{const t=e.target,d=t.dataset;if(d.r!=null){const g=S.guests[+d.r];g.r=t.value;if(t.value=="yes"&&!g.ca&&!g.ck){g.ca=g.a;g.ck=g.k}render()}else if(d.ca!=null){S.guests[+d.ca].ca=int(t.value);render()}else if(d.ck!=null){S.guests[+d.ck].ck=int(t.value);render()}else if(d.m!=null){S.guests[+d.m].m[+d.j]=int(t.value);render()}else if(d.i!=null){S.guests[+d.i].i=t.checked;render()}});
+$("list").addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x&&confirm("Delete this invitation?")){S.guests.splice(+x.dataset.x,1);render()}});
+$("a-add").onclick=()=>{const n=$("a-n").value.trim();if(!n)return;S.guests.push({n,g:$("a-g").value,a:int($("a-a").value),k:int($("a-k").value),i:true,c:"",r:"",ca:0,ck:0,m:[0,0,0,0],no:""});$("a-n").value="";render()};
+$("gifts").addEventListener("change",e=>{const k=e.target.dataset.t;if(k!=null){S.gifts[+k].t=e.target.checked;render()}});
+$("gifts").addEventListener("click",e=>{const x=e.target.closest("[data-xf]");if(x&&confirm("Delete this gift?")){S.gifts.splice(+x.dataset.xf,1);render()}});
+$("f-add").onclick=()=>{const g=$("f-g").value.trim();if(!g)return;S.gifts.push({f:$("f-f").value,g,v:parseFloat($("f-v").value)||0,d:todayISO(),t:false});$("f-g").value="";$("f-v").value="";render()};
+const close=()=>{$("sh").classList.remove("on");render()};
+$("openset").onclick=()=>{$("s-who").value=S.who||"";$("s-date").value=S.date||"";$("s-rsvp").value=S.rsvp||"";$("s-t").value=S.target||"";$("s-groups").value=S.groups.join(", ");$("s-meals").value=S.meals.join(", ");$("sh").classList.add("on")};
+$("s-x").onclick=close;$("sh").addEventListener("click",e=>{if(e.target==$("sh"))close()});document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("sh").classList.contains("on"))close()});
+$("s-who").addEventListener("input",e=>{S.who=e.target.value.trim();save()});$("s-date").onchange=e=>{S.date=e.target.value;save()};$("s-rsvp").onchange=e=>{S.rsvp=e.target.value;save()};
+$("s-t").addEventListener("input",e=>{S.target=int(e.target.value)||null;save()});
+$("s-groups").addEventListener("change",e=>{const p=e.target.value.split(",").map(x=>x.trim()).filter(Boolean);if(p.length)S.groups=p;save()});
+$("s-meals").addEventListener("change",e=>{const p=e.target.value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,4);if(p.length){while(p.length<4)p.push("meal "+(p.length+1));S.meals=p}save()});
+$("copy").onclick=async()=>{const txt=JSON.stringify(S);try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied ✓"}catch(e){prompt("Copy this text:",txt)}setTimeout(()=>$("copy").textContent="Copy my data",1600)};
+$("load").onclick=()=>{const t=prompt("Paste the text you copied on your other device:");if(!t)return;try{const o=JSON.parse(t);if(!Array.isArray(o.guests))throw 0;S=o;close()}catch(e){alert("That doesn't look like Guest List data.")}};
+$("fresh").onclick=()=>{if(confirm("Clear the example and start your own guest list?")){S=blank();close()}};
+$("demo").onclick=()=>{if(confirm("Replace everything with the example?")){S=demo();close()}};
+render();
+</script>
+</body>
+</html>
