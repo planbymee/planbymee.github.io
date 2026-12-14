@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wedding Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Mrs+Saint+Delafield&family=Kristi&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/aileron@5.3.1/700.css" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f5f4,#241e1b);--card:light-dark(#fffefb,#332b26);--ink:light-dark(#3d3530,#f7f5f4);
+--mute:light-dark(#7a634c,#c3b5aa);--line:light-dark(#e6e0d9,#4e433c);--gold:light-dark(#5f7079,#b5bec3);
+--plum:light-dark(#60524b,#e6e0d9);--soft:light-dark(#ece8e4,#3f3631);--blue:light-dark(#788991,#b5bec3);--sage:light-dark(#b5bec3,#788991);--tan:#c3b5aa;--red:light-dark(#9a4a3c,#e09a8c);--cream:light-dark(#e6e0d9,#2c2420)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Aileron,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3.5vw,44px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.script{font-family:Kristi,cursive;font-weight:400}
+input,select,button,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:6px 2px;min-height:40px;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:1px solid var(--plum);background:transparent;padding:0 18px;color:var(--plum)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button.solid{background:var(--plum);color:var(--bg)}
+.lab{font-size:13px;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.card h2{font-size:28px;color:var(--plum)}
+.card h3{font-size:22px;color:var(--plum)}
+.chk{width:22px;height:22px;min-height:0;accent-color:#788991;cursor:pointer}
+.del{border:0;min-height:36px;min-width:32px;padding:0;color:var(--mute);font-size:18px}
+.add{min-height:40px;border-style:dashed;border-color:var(--line);font-size:14px}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--plum);white-space:nowrap}
+.pill.late{background:light-dark(#f3dcd6,#5a3029);color:var(--red)}
+.pill.ok{background:light-dark(#e0e5e7,#3a454a);color:var(--gold)}
+.sample{font-size:13px;color:var(--gold);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50"></canvas>
+
+<style>
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--cream),var(--bg));text-align:center;padding-top:clamp(36px,6vw,80px);padding-bottom:clamp(28px,4vw,52px)}
+.petals span{position:absolute;top:-30px;width:14px;height:18px;border-radius:70% 0 70% 0;opacity:.55;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0)}100%{transform:translate(60px,620px) rotate(320deg)}}
+.hero .kick{font-size:13px;letter-spacing:.02em;color:var(--mute)}
+.names{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px clamp(18px,3vw,40px);margin:10px 0 6px;position:relative}
+.names .nm{font-family:Kristi,cursive;font-size:clamp(54px,10vw,104px);line-height:1.45;color:var(--plum);text-align:center;display:inline-block;min-width:2ch;max-width:100%;padding:.2em .4em .35em;overflow:visible;white-space:nowrap;outline:none;border-radius:14px;cursor:text}
+.names .nm:focus{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.names .nm:empty::before{content:attr(data-ph);color:var(--tan)}
+.names .amp{font:italic 400 clamp(36px,6vw,64px) "Playfair Display",Georgia,serif;color:var(--blue)}
+.when{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;margin:8px auto 0;max-width:560px;position:relative}
+.when label{flex:1 1 180px;text-align:left}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;margin:26px auto 0;position:relative}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 6px 10px;box-shadow:0 10px 30px -18px rgba(96,82,75,.45)}
+.cd b{display:block;font:400 clamp(34px,6vw,58px)/1 "Playfair Display",Georgia,serif;color:var(--plum);font-variant-numeric:tabular-nums}
+.cd b.tick{animation:tick .45s ease}
+@keyframes tick{0%{transform:translateY(-8px);opacity:.2}100%{transform:none;opacity:1}}
+.cd span{font-size:13px;color:var(--mute)}
+.wedmsg{font-size:clamp(40px,7vw,72px);color:var(--blue);margin-top:18px}
+</style>
+<header class="band hero">
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="howto" href="guide.html">How to use</a>
+    <div class="kick">The wedding of</div>
+    <div class="names"><span class="nm" id="nA" contenteditable="true" role="textbox" spellcheck="false" data-ph="Bride" aria-label="First name"></span><span class="amp">&amp;</span><span class="nm" id="nB" contenteditable="true" role="textbox" spellcheck="false" data-ph="Groom" aria-label="Second name"></span></div>
+    <div class="when">
+      <label><span class="lab">Wedding day</span><input type="date" id="wdate"></label>
+      <label><span class="lab">Currency</span><select id="cur"><option>€</option><option>$</option><option>£</option><option>CHF</option><option>AUD</option><option>CAD</option></select></label>
+    </div>
+    <div class="cd" id="cd" aria-live="off"></div>
+    <div class="script wedmsg" id="wedmsg" hidden></div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);color:var(--mute);text-decoration:none;font-size:15px}
+.tabs a.on{background:var(--plum);border-color:var(--plum);color:var(--bg)}
+.tabs a small{font-size:12px;opacity:.8}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+
+<style>
+.rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ring{text-align:center;padding:18px 10px}
+.ring svg{width:min(150px,100%);height:auto;display:block;margin:0 auto 6px}
+.ring .arc{transition:stroke-dasharray 1.3s cubic-bezier(.2,.8,.2,1)}
+.ring b{display:block;font:400 18px "Playfair Display",serif;color:var(--plum)}
+.ov{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.list{list-style:none;margin:10px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--soft);font-size:15px}
+.list li small{display:block;color:var(--mute);font-size:13px}
+.empty{color:var(--mute);font-size:14px;padding:8px 0}
+.donut{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:14px;align-items:center;margin-top:8px}
+.donut svg{width:100%;height:auto;aspect-ratio:1;display:block}
+.donut .seg{transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1)}
+.dl{list-style:none;margin:0;padding:0;font-size:13px}
+.dl li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 0}
+.dl i{width:10px;height:10px;border-radius:3px}
+.dl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .r{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.bars .t{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;position:relative}
+.bars .t span{position:absolute;inset:0 auto 0 0;border-radius:9px;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:900px){.rings{grid-template-columns:repeat(2,minmax(0,1fr))}.ov{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="band" data-tab="overview">
+  <div class="wrap">
+    <p class="sample" id="sample" style="margin-bottom:14px">Sofia &amp; Marco are sample data so you can see everything working. Press Start fresh at the bottom to make it yours.</p>
+    <div class="rings" id="rings"></div>
+    <div class="ov">
+      <div class="card"><h3>Next up</h3><ul class="list" id="ovTasks"></ul></div>
+      <div class="card"><h3>Guest replies</h3><div class="donut"><svg viewBox="0 0 120 120" id="ovDonut" role="img" aria-label="RSVP split"></svg><ul class="dl" id="ovDl"></ul></div></div>
+      <div class="card"><h3>Payments coming up</h3><ul class="list" id="ovPay"></ul></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Where the budget goes</h3><div class="bars" id="ovBars" style="margin-top:10px"></div></div>
+  </div>
+</section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tools h2{font-size:clamp(30px,4vw,40px);color:var(--plum)}
+.phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ph .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.ph .meter{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin:10px 0 4px}
+.ph .meter span{display:block;height:100%;background:var(--blue);transition:width .6s}
+.ph.done{border-color:var(--sage)}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr) 5.6em 32px;gap:8px;align-items:center;border-bottom:1px solid var(--soft)}
+.task input[type=text]{border:0;min-height:40px}
+.task.isdone input[type=text]{text-decoration:line-through;color:var(--mute)}
+.task select{border:0;font-size:13px;min-height:34px;padding:0;border-radius:99px;text-align:center;background:var(--soft)}
+.task select.High{background:light-dark(#efe3dc,#4a3a33);color:var(--plum)}
+.task select.Low{background:transparent;color:var(--mute)}
+.ph .add{margin-top:10px}
+@media(max-width:860px){.phases{grid-template-columns:1fr}}
+</style>
+<section class="band" data-tab="checklist" hidden><div class="wrap">
+  <div class="tools"><h2>Checklist</h2><label style="display:flex;gap:8px;align-items:center;width:auto"><input type="checkbox" class="chk" id="hideDone"><span>Hide done</span></label></div>
+  <div class="phases" id="phases"></div>
+</div></section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+.chips b{font:400 24px "Playfair Display",serif;color:var(--plum);margin-right:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:10px}
+.filters button{min-height:38px;font-size:14px;border-color:var(--line);color:var(--mute)}
+.filters button.on{background:var(--plum);color:var(--bg);border-color:var(--plum)}
+.filters input{max-width:240px}
+.gadd{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-bottom:12px}
+.gt{width:100%;border-collapse:collapse;font-size:14px}
+.gt th{font-weight:400;font-size:13px;color:var(--mute);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
+.gt td{padding:2px 4px;border-bottom:1px solid var(--soft);vertical-align:middle}
+.gt td input,.gt td select{border:0;min-height:38px;font-size:14px}
+.gt .c{text-align:center;width:4.2em}
+.rs{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.rs button{border:0;border-radius:0;min-height:32px;padding:0 10px;font-size:13px;color:var(--mute)}
+.rs button.on.y{background:var(--blue);color:#fff}.rs button.on.n{background:var(--tan);color:#3d3530}.rs button.on.p{background:var(--soft);color:var(--plum)}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.gadd{grid-template-columns:1fr 1fr}.gadd button{grid-column:1/-1}
+.gt thead{display:none}.gt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.gt td{border:0;padding:0}.gt td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute)}.gt .c{text-align:left;width:auto}}
+</style>
+<section class="band" data-tab="guests" hidden><div class="wrap">
+  <div class="tools"><h2>Guest list</h2></div>
+  <div class="chips" id="gChips"></div>
+  <div class="card">
+    <form class="gadd" id="gForm"><label><span class="lab">Guest name</span><input id="gName" placeholder="Full name" required></label><label><span class="lab">Guest of</span><select id="gSide"></select></label><button class="solid" type="submit">Add guest</button></form>
+    <div class="filters" id="gFilters"></div>
+    <div class="scroll"><table class="gt" id="gTable"></table></div>
+  </div>
+</div></section>
+
+<style>
+.seat{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;align-items:start}
+.pool{position:sticky;top:76px}
+.gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:56vh;overflow:auto}
+.gchip{min-height:36px;padding:0 12px;font-size:14px;border-color:var(--line);color:var(--ink);background:var(--card);cursor:grab}
+.gchip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tbl{padding:12px;text-align:center;transition:border-color .2s,transform .2s}
+.tbl.over{border-color:var(--blue);transform:scale(1.02)}
+.tbl.full{opacity:.92}
+.tbl svg{width:100%;max-width:230px;height:auto;display:block;margin:0 auto;cursor:pointer}
+.tbl .nm{display:flex;gap:6px;align-items:center}
+.tbl .nm input{font:400 18px "Playfair Display",serif;text-align:center;border:0;min-height:36px}
+.tbl .nm input[type=number]{width:4.2em;font:14px Aileron,sans-serif}
+.who{list-style:none;padding:0;margin:6px 0 0;font-size:13px;text-align:left}
+.who li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--soft)}
+.who li button{min-height:30px;min-width:28px}
+.hint{font-size:13px;color:var(--gold);min-height:1.4em}
+.magic{background:linear-gradient(110deg,#60524b,#788991 45%,#60524b);background-size:220% 100%;animation:sheen 3.2s linear infinite;border:0;color:#fff}
+@keyframes sheen{to{background-position:-220% 0}}
+.flyer{position:fixed;z-index:60;pointer-events:none;border-radius:99px;padding:0 12px;min-height:36px;display:flex;align-items:center;font-size:14px;background:#788991;color:#fff;box-shadow:0 12px 26px -10px rgba(96,82,75,.65);white-space:nowrap}
+.howto{position:absolute;top:14px;right:max(5vw,16px);font-size:14px;color:var(--plum);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:color-mix(in srgb,var(--card) 70%,transparent);z-index:2}
+@media(max-width:760px){.seat{grid-template-columns:1fr}.pool{position:static}}
+</style>
+<section class="band" data-tab="seating" hidden><div class="wrap">
+  <div class="tools"><h2>Seating chart</h2><div class="chips" id="sChips" style="margin:0"></div></div>
+  <div class="seat">
+    <div class="card pool"><h3>Waiting for a seat</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px"><button class="solid magic" id="seatAll">✨ Seat everyone</button><button id="clearSeats">Clear seats</button></div><p class="hint" id="sHint">Tap a guest, then tap a table. Or drag them.</p><div class="gchips" id="pool"></div></div>
+    <div><div class="tables" id="tables"></div><button class="add" id="addTable" style="margin-top:14px">+ Add a table</button></div>
+  </div>
+</div></section>
+
+<style>
+.bk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.bk div{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:16px;padding:12px 14px}
+.bk b{display:block;font:400 clamp(22px,2.6vw,30px)/1.15 "Playfair Display",serif;color:var(--plum);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk input{font:400 clamp(22px,2.6vw,30px)/1.15 "Playfair Display",serif;color:var(--plum);border-bottom:1px dashed var(--line);min-height:0;padding:0}
+.bk .neg b{color:var(--red)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px;align-items:start}
+.bt{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+.bt th{font-weight:400;font-size:13px;color:var(--mute);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+.bt th:first-child,.bt th:nth-child(2){text-align:left}
+.bt td{padding:2px 4px;border-bottom:1px solid var(--soft)}
+.bt td input,.bt td select{border:0;min-height:38px;font-size:14px}
+.bt td.n input{text-align:right;font-variant-numeric:tabular-nums}
+.bt tfoot td{font-weight:700;padding-top:10px;border:0}
+.paybar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--soft);margin:10px 0 6px}
+.paybar span{height:100%;width:0;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:960px){.bk{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" data-tab="budget" hidden><div class="wrap">
+  <div class="tools"><h2>Budget</h2></div>
+  <div class="bk" id="bKpi"></div>
+  <div class="bgrid">
+    <div class="card"><h3>Paid so far</h3><div class="paybar" id="payBar"></div><div class="lab" id="payTxt"></div><div class="donut"><svg viewBox="0 0 120 120" id="bDonut" role="img" aria-label="Budget by category"></svg><ul class="dl" id="bDl"></ul></div></div>
+    <div class="card"><div class="scroll"><table class="bt" id="bTable"></table></div><button class="add" id="addLine" style="margin-top:10px">+ Add a budget line</button></div>
+  </div>
+</div></section>
+
+<style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.vc{display:grid;gap:2px}
+.vc .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vc .type{border:0;font-size:13px;color:var(--mute);min-height:30px;padding:0}
+.vc .name{font:400 22px "Playfair Display",serif;color:var(--plum);border:0;min-height:38px}
+.vc .f2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.st{min-height:32px;padding:0 12px;font-size:13px;border:0;background:var(--soft);color:var(--plum)}
+.st.Contacted{background:light-dark(#e0e5e7,#3a454a);color:var(--gold)}
+.st.Booked{background:var(--blue);color:#fff}
+.st.Paid{background:var(--plum);color:var(--bg)}
+</style>
+<section class="band" data-tab="vendors" hidden><div class="wrap">
+  <div class="tools"><h2>Vendors</h2><div class="chips" id="vChips" style="margin:0"></div></div>
+  <div class="vgrid" id="vendors"></div>
+  <button class="add" id="addVendor" style="margin-top:14px">+ Add a vendor</button>
+</div></section>
+</main>
+
+<style>
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#io{display:none;margin-top:14px}#io.open{display:block}
+#io textarea{min-height:90px;border:1px solid var(--line);border-radius:8px;padding:8px;font:14px/1.4 monospace}
+.msg{font-size:14px;color:var(--gold);min-height:1.4em;margin:8px 0 0}
+.credit{margin-top:22px;font-size:13px;color:var(--mute)}
+</style>
+<footer class="band" style="padding-top:0"><div class="wrap">
+  <button class="solid" id="copy">Copy my data</button>
+  <button id="paste">Load data</button>
+  <button id="print">Print / PDF</button>
+  <button id="fresh">Start fresh</button>
+</div>
+<div class="wrap"><div id="io"><textarea id="iotext" placeholder="Paste data copied from another device, then press Load"></textarea><button class="solid" id="load" style="margin-top:8px">Load</button></div>
+<p class="msg" id="msg" role="status"></p>
+<p class="credit"><a href="guide.html" style="color:var(--gold)">How to use this planner</a> · Made with love by <span class="script" style="font-size:28px;color:var(--gold)">planbymee</span> · free to use, not for resale</p></div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const KEY="aibymee-wedding-planner-v2";
+const motion=!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+const twice=f=>requestAnimationFrame(()=>requestAnimationFrame(f));
+const TODAY=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const parseD=s=>{if(!s)return null;const[y,m,d]=String(s).split("-").map(Number);return y?new Date(y,m-1,d):null};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const dleft=s=>{const d=parseD(s);return d?Math.round((d-TODAY())/864e5):null};
+const fmtD=d=>d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const num=v=>{const n=parseFloat(String(v??"").replace(/[^0-9.,-]/g,"").replace(",","."));return isFinite(n)?n:0};
+const PAL=["#60524b","#788991","#b5bec3","#c3b5aa","#a58b74","#7a634c","#b8b4b0","#d6c4b6"];
+const PH=[["12+ months before",365],["10–11 months before",304],["8–9 months before",243],["5–7 months before",151],["2–4 months before",59],["2–4 weeks before",14],["1 week before",7],["1 day before",1]];
+const TPL=[[["Set the total budget","High"],["Choose the wedding date","High"],["Draft the guest list","High"],["Book the venue","High"],["Decide on a planner","Medium"]],
+[["Book the photographer","High"],["Book the caterer","High"],["Choose the wedding party","Medium"],["Start dress shopping","Medium"]],
+[["Book music or DJ","Medium"],["Book the florist","Medium"],["Send save-the-dates","High"],["Plan the honeymoon","Low"]],
+[["Order invitations","Medium"],["Book hair and makeup","Medium"],["Order the cake","Medium"],["Buy the rings","High"]],
+[["Send invitations","High"],["Final dress fitting","Medium"],["Menu tasting","Medium"],["Gifts for the wedding party","Low"]],
+[["Chase missing RSVPs","High"],["Finish the seating chart","High"],["Confirm every vendor","High"],["Write the vows","Medium"]],
+[["Final payments to vendors","High"],["Pack for the honeymoon","Low"],["Break in the shoes","Low"]],
+[["Rehearsal dinner","Medium"],["Prepare tips and envelopes","Medium"],["Get some sleep","High"]]];
+const STATUS=["Researching","Contacted","Booked","Paid"];
+const DIETS=["","Vegetarian","Vegan","Gluten free","Dairy free","Nut free"];
+const tasksFrom=done=>TPL.flatMap((p,pi)=>p.map(([t,pr],i)=>({id:uid(),ph:pi,t,pr,done:done?done(pi,i):false})));
+function blank(cur){const t=[["Table 1",8],["Table 2",8],["Table 3",8],["Table 4",8]].map(([name,seats])=>({id:uid(),name,seats}));
+  const b=["Venue","Catering","Photography","Attire","Flowers","Music","Rings","Invitations","Hair & makeup","Honeymoon"].map(c=>({id:uid(),cat:c,who:"Both",b:"",a:"",paid:"",due:"",note:""}));
+  return {a:"",b:"",date:"",cur:cur||"€",total:"",sample:false,tasks:tasksFrom(),guests:[],tables:t,budget:b,vendors:[]}}
+function sample(){const S=blank("€");S.sample=true;S.a="Sofia";S.b="Marco";const W=addDays(TODAY(),270);S.date=iso(W);S.total="30000";
+  S.tasks=tasksFrom((p,i)=>p===0||(p===1&&i<3)||(p===2&&i===2));
+  const T=S.tables;T[0].name="Family";T[1].name="Best friends";T[2].name="Cousins";T[3].name="Colleagues";
+  const G=[["Giulia Rossi","A",0,"yes","",0],["Paolo Rossi","A",0,"yes","",0],["Anna Bianchi","B",2,"yes","Vegetarian",0],["Luca Bianchi","B",0,"yes","",0],["Elena Conti","A",0,"yes","Gluten free",-1],["Marco Conti","A",0,"yes","",-1],["Chiara Ferri","Both",0,"yes","Vegan",-1],["Davide Neri","B",1,"","",-1],["Sara Galli","A",0,"","",-1],["Tommaso Riva","B",0,"no","",-1],["Laura Greco","B",0,"yes","",-1],["Matteo Greco","B",0,"yes","",-1],["Irene Costa","A",0,"","Dairy free",-1],["Nicola Fabbri","Both",0,"yes","",-1],["Marta Villa","Both",0,"yes","",-1],["Andrea Leone","B",0,"","",-1],["Federica Moretti","A",0,"yes","",-1],["Simone Moretti","A",1,"yes","",-1],["Beatrice Ricci","B",0,"yes","Vegetarian",-1],["Lorenzo Ricci","B",0,"yes","",-1],["Alice Marino","Both",0,"yes","",-1],["Pietro Marino","Both",0,"yes","",-1],["Giorgia Fontana","A",0,"","",-1],["Riccardo Serra","B",0,"no","",-1]];
+  S.guests=G.map(([name,side,kids,rsvp,diet,t],i)=>({id:uid(),name,side,kids,email:"",phone:"",sent:i<20,rsvp,diet,ty:false,table:t>=0?T[t].id:""}));
+  const B=[[9000,9000,4500,60],[8000,"","",120],[2500,2500,1000,30],[2000,1800,1800,""],[1500,"","",""],[1200,1200,300,14],[1800,1650,1650,""],[400,380,380,""],[600,"","",""],[4000,"","",""]];
+  S.budget.forEach((l,i)=>{const[b,a,p,d]=B[i];l.b=String(b);l.a=String(a);l.paid=String(p);l.due=d!==""?iso(addDays(TODAY(),d)):""});
+  S.vendors=[["Venue","Villa delle Rose","Booked",9000,4500],["Photographer","Luce Studio","Booked",2500,1000],["Florist","Fiori di Campo","Contacted",1500,""],["Music","Sound Garden","Paid",1200,1200],["Caterer","Gusto Catering","Researching",8000,""],["Cake","Dolce Vita","Contacted",450,""]].map(([type,name,st,cost,dep])=>({id:uid(),type,name,st,cost:String(cost),dep:String(dep),contact:"",phone:"",email:"",web:""}));
+  return S}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!Array.isArray(S.tasks))S=sample();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const touch=()=>{if(S.sample){S.sample=false;$("sample").hidden=true}save()};
+const money=n=>{const c=S.cur,t=Math.round(Math.abs(n)).toLocaleString("en-US"),s=n<0?"−":"";return c.length>1?s+t+" "+c:s+c+t};
+const sideName=s=>s==="A"?(S.a||"Bride"):s==="B"?(S.b||"Groom"):"Both";
+const msg=t=>{$("msg").textContent=t};
+let undo=null;
+function showUndo(){const u=document.createElement("button");u.textContent="Undo";u.style.marginLeft="10px";u.onclick=()=>{S=JSON.parse(undo);save();full();msg("Restored.")};$("msg").append(u)}
+
+const fx=$("fx"),cx=fx.getContext&&fx.getContext("2d");let parts=[],running=false;
+function confetti(x,y,n=60){if(!motion||!cx)return;const dpr=devicePixelRatio||1;fx.width=innerWidth*dpr;fx.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const cols=["#788991","#b5bec3","#c3b5aa","#60524b","#e6e0d9","#a58b74"];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*7;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,w:5+Math.random()*6,h:8+Math.random()*8,c:cols[i%cols.length],life:90+Math.random()*40})}
+  if(!running){running=true;requestAnimationFrame(loop)}}
+function loop(){cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.life-->0&&p.y<innerHeight+40);
+  for(const p of parts){p.vy+=.22;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.life/40);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));cx.restore()}
+  if(parts.length)requestAnimationFrame(loop);else{running=false;cx.clearRect(0,0,innerWidth,innerHeight)}}
+const burst=el=>{const r=el.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2)};
+
+if(motion){$("petals").innerHTML=Array.from({length:14},(_,i)=>`<span style="left:${(i*7.3+3)%100}%;background:${["#b5bec3","#c3b5aa","#e6e0d9","#788991"][i%4]};animation-duration:${9+(i*1.7)%8}s;animation-delay:${-(i*1.3)%10}s;transform:scale(${.6+(i%3)*.25})"></span>`).join("")}
+
+let last={};
+function countdown(){
+  const W=parseD(S.date);$("wedmsg").hidden=true;
+  if(!W){$("cd").innerHTML=["Days","Hours","Minutes","Seconds"].map(l=>`<div><b>—</b><span>${l}</span></div>`).join("");last={};return}
+  let ms=W-new Date();
+  if(ms<=0&&ms>-864e5){$("cd").innerHTML="";$("wedmsg").hidden=false;$("wedmsg").textContent="Today is the day";return}
+  if(ms<=0){$("cd").innerHTML="";$("wedmsg").hidden=false;$("wedmsg").textContent=`Married for ${Math.floor(-ms/864e5)} days`;return}
+  const v={Days:Math.floor(ms/864e5),Hours:Math.floor(ms/36e5)%24,Minutes:Math.floor(ms/6e4)%60,Seconds:Math.floor(ms/1e3)%60};
+  if(!$("cd").children.length||!$("cd").querySelector("b[data-k]"))$("cd").innerHTML=Object.keys(v).map(k=>`<div><b data-k="${k}">0</b><span>${k}</span></div>`).join("");
+  for(const k in v){const b=$("cd").querySelector(`b[data-k="${k}"]`);const t=k==="Days"?String(v[k]):String(v[k]).padStart(2,"0");if(b.textContent!==t){b.textContent=t;if(motion&&last[k]!==undefined){b.classList.remove("tick");void b.offsetWidth;b.classList.add("tick")}}last[k]=t}
+}
+setInterval(countdown,1000);
+
+const TABS=[["overview","Overview"],["checklist","Checklist"],["guests","Guests"],["seating","Seating"],["budget","Budget"],["vendors","Vendors"]];
+let tab=TABS.some(t=>t[0]===location.hash.slice(1))?location.hash.slice(1):"overview";
+function tabs(){const done=S.tasks.filter(t=>t.done).length,yes=S.guests.filter(g=>g.rsvp==="yes").length;
+  const sub={checklist:`${done}/${S.tasks.length}`,guests:String(S.guests.length),seating:`${S.guests.filter(g=>g.table&&g.rsvp!=="no").length}`,vendors:String(S.vendors.length)};
+  $("tabs").innerHTML=TABS.map(([k,l])=>`<a href="#${k}" class="${k===tab?"on":""}">${l}${sub[k]?` <small>${sub[k]}</small>`:""}</a>`).join("")}
+
+function donut(svg,list,items,center,sub,anim){
+  items=items.filter(x=>x[1]>0);const T=items.reduce((s,x)=>s+x[1],0),C=2*Math.PI*46,go=anim&&motion;let acc=0;
+  const segs=items.map((x,i)=>{const L=x[1]/T*C;const s=`<circle class="seg" cx="60" cy="60" r="46" fill="none" stroke="${x[2]||PAL[i%PAL.length]}" stroke-width="16" stroke-dasharray="${go?0:L} ${C}" stroke-dashoffset="${-acc}" data-l="${L}" transform="rotate(-90 60 60)"><title>${esc(x[0])}: ${x[3]||x[1]}</title></circle>`;acc+=L;return s}).join("");
+  svg.innerHTML=`<circle cx="60" cy="60" r="46" fill="none" stroke="var(--soft)" stroke-width="16"/>${segs}<text x="60" y="62" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="${String(center).length>7?12:17}" fill="var(--plum)">${esc(center)}</text><text x="60" y="76" text-anchor="middle" font-size="7.5" fill="var(--mute)">${esc(sub)}</text>`;
+  list.innerHTML=T?items.map((x,i)=>`<li><i style="background:${x[2]||PAL[i%PAL.length]}"></i><span>${esc(x[0])}</span><b class="num">${x[3]??Math.round(x[1]/T*100)+"%"}</b></li>`).join(""):`<li style="display:block;color:var(--mute)">Nothing here yet.</li>`;
+  if(go)twice(()=>svg.querySelectorAll(".seg").forEach((c,i)=>{c.style.transitionDelay=i*0.09+"s";c.setAttribute("stroke-dasharray",`${c.dataset.l} ${C}`)}));
+}
+function grow(el,anim){el.querySelectorAll("[data-w]").forEach((s,i)=>{if(!(anim&&motion)){s.style.transition="none";s.style.width=s.dataset.w+"%"}});if(anim&&motion)twice(()=>el.querySelectorAll("[data-w]").forEach((s,i)=>{s.style.transitionDelay=i*0.05+"s";s.style.width=s.dataset.w+"%"}))}
+function countUp(box){if(!motion)return;box.querySelectorAll("[data-cu]").forEach(b=>{const v=+b.dataset.cu,f=b.dataset.f,t0=performance.now();
+  const st=t=>{const k=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-k,3),x=v*e;b.textContent=f==="m"?money(x):f==="p"?Math.round(x)+"%":Math.round(x);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
+
+const phaseDate=i=>{const W=parseD(S.date);return W?addDays(W,-PH[i][1]):null};
+const bud=()=>{const L=S.budget;const t={b:0,a:0,p:0};L.forEach(l=>{t.b+=num(l.b);t.a+=num(l.a);t.p+=num(l.paid)});t.total=num(S.total)||t.b;return t};
+const seatedOK=g=>g.table&&g.rsvp!=="no";
+const people=g=>1+num(g.kids);
+
+function overview(anim){
+  const done=S.tasks.filter(t=>t.done).length,tt=S.tasks.length;
+  const inv=S.guests.length,rep=S.guests.filter(g=>g.rsvp).length;
+  const B=bud();const coming=S.guests.filter(g=>g.rsvp!=="no"),seated=coming.filter(g=>g.table).length;
+  const R=[["Checklist",tt?done/tt:0,`${done} of ${tt} tasks`],["Replies",inv?rep/inv:0,`${rep} of ${inv} guests`],["Budget used",B.total?B.a/B.total:0,`${money(B.a)} of ${money(B.total)}`],["Seated",coming.length?seated/coming.length:0,`${seated} of ${coming.length} guests`]];
+  const C=2*Math.PI*42,go=anim&&motion;
+  $("rings").innerHTML=R.map(([l,f,s],i)=>{const p=Math.min(1,f),L=p*C,over=f>1;return `<div class="card ring"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="42" fill="none" stroke="var(--soft)" stroke-width="9"/><circle class="arc" cx="55" cy="55" r="42" fill="none" stroke="${over?"var(--red)":i%2?"var(--tan)":"var(--blue)"}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${go?0:L} ${C}" data-l="${L}" transform="rotate(-90 55 55)"/><text x="55" y="62" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="24" fill="var(--plum)" data-cu="${Math.round(f*100)}" data-f="p">${Math.round(f*100)}%</text></svg><b>${l}</b><span class="lab">${s}</span></div>`}).join("");
+  if(go)twice(()=>$("rings").querySelectorAll(".arc").forEach((c,i)=>{c.style.transitionDelay=i*0.12+"s";c.setAttribute("stroke-dasharray",`${c.dataset.l} ${C}`)}));
+  if(anim)countUp($("rings"));
+  const nxt=S.tasks.filter(t=>!t.done).map(t=>({t,d:phaseDate(t.ph)})).sort((a,b)=>(a.d||0)-(b.d||0)||(a.t.pr==="High"?-1:1)).slice(0,5);
+  $("ovTasks").innerHTML=nxt.length?nxt.map(({t,d})=>{const l=d?Math.round((d-TODAY())/864e5):null;return `<li><span>${esc(t.t)}<small>${PH[t.ph][0]}</small></span>${l===null?"":`<span class="pill ${l<0?"late":""}">${l<0?-l+" days late":l+" days left"}</span>`}</li>`}).join(""):`<li class="empty">Everything is done. Breathe.</li>`;
+  const y=S.guests.filter(g=>g.rsvp==="yes"),n=S.guests.filter(g=>g.rsvp==="no"),p=S.guests.filter(g=>!g.rsvp);
+  const ppl=a=>a.reduce((s,g)=>s+people(g),0);
+  donut($("ovDonut"),$("ovDl"),[["Coming",y.length,"#788991",`${ppl(y)} people`],["Waiting",p.length,"#c3b5aa",String(p.length)],["Can't come",n.length,"#60524b",String(n.length)]],String(ppl(y)),"coming",anim);
+  const pays=S.budget.filter(l=>num(l.a)-num(l.paid)>0).map(l=>({l,o:num(l.a)-num(l.paid),d:dleft(l.due)})).sort((a,b)=>(a.d??1e9)-(b.d??1e9)).slice(0,5);
+  $("ovPay").innerHTML=pays.length?pays.map(({l,o,d})=>`<li><span>${esc(l.cat)}<small>${money(o)} still to pay</small></span>${d===null?`<span class="pill">no date</span>`:`<span class="pill ${d<0?"late":d<=14?"":"ok"}">${d<0?-d+" days late":d===0?"today":"in "+d+" days"}</span>`}</li>`).join(""):`<li class="empty">Nothing outstanding.</li>`;
+  const mx=Math.max(1,...S.budget.map(l=>Math.max(num(l.b),num(l.a))));
+  $("ovBars").innerHTML=S.budget.filter(l=>num(l.b)||num(l.a)).map((l,i)=>`<div class="r"><span>${esc(l.cat)}</span><span class="t"><span data-w="${num(l.b)/mx*100}" style="background:var(--soft);border:1px solid var(--line)"></span><span data-w="${num(l.a)/mx*100}" style="background:${num(l.a)>num(l.b)&&num(l.b)?"var(--red)":PAL[i%PAL.length]}"></span></span><span class="num">${money(num(l.a))} <span class="lab">/ ${money(num(l.b))}</span></span></div>`).join("")||`<p class="empty">Add budget lines to see this.</p>`;
+  grow($("ovBars"),anim);
+}
+
+function checklist(){
+  const hide=$("hideDone").checked;
+  $("phases").innerHTML=PH.map(([l],pi)=>{const T=S.tasks.filter(t=>t.ph===pi),d=T.filter(t=>t.done).length,dt=phaseDate(pi),left=dt?Math.round((dt-TODAY())/864e5):null,all=T.length&&d===T.length;
+    return `<div class="card ph ${all?"done":""}" data-ph="${pi}"><div class="hd"><h3>${l}</h3>${dt?`<span class="pill ${all?"ok":left<0?"late":""}">${all?"all done":`by ${fmtD(dt)}`}</span>`:`<span class="pill">set the date</span>`}</div>
+    <div class="meter"><span style="width:${T.length?d/T.length*100:0}%"></span></div><div class="lab">${d} of ${T.length} done${!all&&left!==null?` · ${left<0?-left+" days overdue":left+" days left"}`:""}</div>
+    ${T.filter(t=>!(hide&&t.done)).map(t=>`<div class="task ${t.done?"isdone":""}"><input type="checkbox" class="chk" data-t="${t.id}" data-f="done" ${t.done?"checked":""} aria-label="Done"><input type="text" data-t="${t.id}" data-f="t" value="${esc(t.t)}" aria-label="Task"><select class="${t.pr}" data-t="${t.id}" data-f="pr" aria-label="Priority">${["High","Medium","Low"].map(p=>`<option ${p===t.pr?"selected":""}>${p}</option>`).join("")}</select><button class="del" data-del="${t.id}" aria-label="Delete task">×</button></div>`).join("")}
+    <button class="add" data-addt="${pi}">+ Add task</button></div>`}).join("");
+}
+
+let gf="all",gq="";
+function guestChips(){const G=S.guests,ppl=a=>a.reduce((s,g)=>s+people(g),0),c=f=>G.filter(f).length;
+  const diets=DIETS.slice(1).map(d=>[d,c(g=>g.diet===d)]).filter(x=>x[1]);
+  $("gChips").innerHTML=`<div><b data-cu="${ppl(G)}">${ppl(G)}</b>people invited</div><div><b data-cu="${ppl(G.filter(g=>g.rsvp==="yes"))}">${ppl(G.filter(g=>g.rsvp==="yes"))}</b>coming</div><div><b>${c(g=>!g.rsvp)}</b>waiting</div><div><b>${c(g=>g.rsvp==="no")}</b>can't come</div><div><b>${c(g=>g.sent)}/${G.length}</b>invites sent</div><div><b>${c(g=>g.ty)}</b>thank-yous</div>${diets.map(([d,n])=>`<div><b>${n}</b>${esc(d.toLowerCase())}</div>`).join("")}`;
+  $("gSide").innerHTML=[["A",sideName("A")],["B",sideName("B")],["Both","Both"]].map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("")}
+function guests(anim){
+  guestChips();if(anim)countUp($("gChips"));
+  $("gFilters").innerHTML=[["all","All"],["yes","Coming"],["wait","Waiting"],["no","Can't come"],["unsent","Not invited yet"]].map(([k,l])=>`<button data-gf="${k}" class="${gf===k?"on":""}">${l}</button>`).join("")+`<input type="search" id="gQ" placeholder="Search" value="${esc(gq)}" aria-label="Search guests">`;
+  const q=gq.toLowerCase();
+  const L=S.guests.filter(g=>(gf==="all"||(gf==="yes"&&g.rsvp==="yes")||(gf==="no"&&g.rsvp==="no")||(gf==="wait"&&!g.rsvp)||(gf==="unsent"&&!g.sent))&&(!q||g.name.toLowerCase().includes(q)));
+  const tn=id=>{const t=S.tables.find(x=>x.id===id);return t?t.name:"—"};
+  $("gTable").innerHTML=`<thead><tr><th>Name</th><th>Guest of</th><th class="c">Kids</th><th>Email / phone</th><th class="c">Invited</th><th>RSVP</th><th>Diet</th><th>Table</th><th class="c">Thanks</th><th></th></tr></thead><tbody>${L.map(g=>`<tr>
+  <td data-l="Name"><input data-g="${g.id}" data-f="name" value="${esc(g.name)}" aria-label="Name" style="font-weight:700"></td>
+  <td data-l="Guest of"><select data-g="${g.id}" data-f="side">${["A","B","Both"].map(s=>`<option value="${s}" ${g.side===s?"selected":""}>${esc(sideName(s))}</option>`).join("")}</select></td>
+  <td class="c" data-l="Kids"><input data-g="${g.id}" data-f="kids" inputmode="numeric" value="${esc(g.kids||"")}" placeholder="0" style="text-align:center"></td>
+  <td data-l="Contact"><input data-g="${g.id}" data-f="email" value="${esc(g.email)}" placeholder="email"><input data-g="${g.id}" data-f="phone" value="${esc(g.phone)}" placeholder="phone"></td>
+  <td class="c" data-l="Invited"><input type="checkbox" class="chk" data-g="${g.id}" data-f="sent" ${g.sent?"checked":""} aria-label="Invite sent"></td>
+  <td data-l="RSVP"><span class="rs">${[["p","","?"],["y","yes","Yes"],["n","no","No"]].map(([c,v,l])=>`<button class="${c} ${g.rsvp===v?"on":""}" data-rs="${v}" data-g="${g.id}">${l}</button>`).join("")}</span></td>
+  <td data-l="Diet"><select data-g="${g.id}" data-f="diet">${DIETS.map(d=>`<option value="${d}" ${g.diet===d?"selected":""}>${d||"—"}</option>`).join("")}</select></td>
+  <td data-l="Table">${esc(tn(g.table))}</td>
+  <td class="c" data-l="Thanks"><input type="checkbox" class="chk" data-g="${g.id}" data-f="ty" ${g.ty?"checked":""} aria-label="Thank-you sent"></td>
+  <td><button class="del" data-delg="${g.id}" aria-label="Remove guest">×</button></td></tr>`).join("")}</tbody>`+(L.length?"":`<tbody><tr><td colspan="10" class="empty">No guests here yet.</td></tr></tbody>`);
+}
+
+let selG=null;
+function seatChips(){const coming=S.guests.filter(g=>g.rsvp!=="no"),cap=S.tables.reduce((s,t)=>s+num(t.seats),0),occ=coming.filter(g=>g.table).reduce((s,g)=>s+people(g),0);
+  $("sChips").innerHTML=`<div><b>${occ}</b>seated</div><div><b>${Math.max(0,cap-occ)}</b>free seats</div><div><b>${cap}</b>total seats</div>`}
+function seating(anim){
+  seatChips();
+  const pool=S.guests.filter(g=>g.rsvp!=="no"&&!g.table);
+  $("pool").innerHTML=pool.length?pool.map(g=>`<button class="gchip ${selG===g.id?"sel":""}" draggable="true" data-sg="${g.id}">${esc(g.name||"Unnamed")}${num(g.kids)?` +${num(g.kids)}`:""}${g.rsvp==="yes"?"":" ?"}</button>`).join(""):`<p class="empty">Everyone has a seat.</p>`;
+  $("tables").innerHTML=S.tables.map((t,ti)=>tableCard(t,ti,anim)).join("");
+}
+function tableCard(t,ti,anim,from=-1,to=-1){const G=S.guests.filter(g=>g.table===t.id&&g.rsvp!=="no").sort((a,b)=>(a.st||0)-(b.st||0));const seats=Math.max(1,Math.min(20,num(t.seats)||1));
+    const occ=[];G.forEach(g=>{for(let k=0;k<people(g);k++)occ.push(k?g.name+" (child)":g.name)});
+    const dots=Array.from({length:seats},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/seats,x=110+Math.cos(a)*82,y=110+Math.sin(a)*82,o=occ[i];const ini=o?o.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase():"";
+      return `<g data-seat="${i}" class="${(anim&&motion)||(i>=from&&i<to)?"pop":""}" style="animation-delay:${anim?ti*.08+i*.03:0}s"><circle cx="${x}" cy="${y}" r="17" fill="${o?(i%2?"#788991":"#60524b"):"var(--soft)"}" stroke="var(--card)" stroke-width="3"><title>${esc(o||"Free seat")}</title></circle>${o?`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" fill="#fff" font-family="Aileron,sans-serif">${esc(ini)}</text>`:""}</g>`}).join("");
+    const full=occ.length>=seats,over=occ.length>seats;
+    return `<div class="card tbl ${full?"full":""}" data-tb="${t.id}"><div class="nm"><input data-tbn="${t.id}" value="${esc(t.name)}" aria-label="Table name"><input type="number" min="1" max="20" data-tbs="${t.id}" value="${esc(t.seats)}" aria-label="Seats"><button class="del" data-deltb="${t.id}" aria-label="Remove table">×</button></div>
+    <svg viewBox="0 0 220 220" data-tb="${t.id}" role="img" aria-label="${esc(t.name)}">${dots}<circle cx="110" cy="110" r="52" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="110" y="106" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="17" fill="var(--plum)">${esc((t.name||"Table").slice(0,14))}</text><text x="110" y="126" text-anchor="middle" font-size="12" fill="${over?"#9a4a3c":"var(--mute)"}">${occ.length} / ${seats}</text></svg>
+    <ul class="who">${G.map(g=>`<li><span>${esc(g.name)}${num(g.kids)?` +${num(g.kids)}`:""}</span><button class="del" data-unseat="${g.id}" aria-label="Unseat">×</button></li>`).join("")}</ul></div>`}
+const seatAt=(gid,tid,el)=>{const g=S.guests.find(x=>x.id===gid);if(!g)return;g.table=tid;g.st=Date.now();selG=null;touch();seating(false);tabs();const t=S.tables.find(x=>x.id===tid);
+  const n=S.guests.filter(x=>x.table===tid&&x.rsvp!=="no").reduce((s,x)=>s+people(x),0);$("sHint").textContent=`${g.name} is at ${t.name}.`;
+  if(n===num(t.seats)){const box=document.querySelector(`.tbl[data-tb="${tid}"]`);if(box)burst(box);$("sHint").textContent=`${t.name} is full.`}};
+
+function budget(anim){
+  const B=bud(),left=B.total-B.a,out=B.a-B.p;
+  const k=(l,v,cls="")=>`<div class="${cls}"><span class="lab">${l}</span><b data-cu="${v}" data-f="m">${money(v)}</b></div>`;
+  $("bKpi").innerHTML=`<div><span class="lab">Total budget</span><input id="bTotal" inputmode="decimal" value="${esc(S.total)}" placeholder="${B.b}" aria-label="Total budget"></div>`+k("Spent",B.a)+k("Paid",B.p)+k("Still to pay",out)+k("Left in budget",left,left<0?"neg":"");
+  if(anim)countUp($("bKpi"));
+  const pc=B.total?B.p/B.total*100:0,oc=B.total?out/B.total*100:0;
+  $("payBar").innerHTML=`<span data-w="${Math.min(100,pc)}" style="background:var(--plum)"></span><span data-w="${Math.min(100-Math.min(100,pc),oc)}" style="background:var(--tan)"></span>`;grow($("payBar"),anim);
+  $("payTxt").textContent=`${Math.round(pc)}% paid · ${Math.round(oc)}% still owed · ${Math.max(0,Math.round(100-pc-oc))}% unspent`;
+  donut($("bDonut"),$("bDl"),S.budget.map(l=>[l.cat||"Unnamed",num(l.a)||num(l.b)]).sort((a,b)=>b[1]-a[1]),money(B.a||B.b),B.a?"spent":"planned",anim);
+  $("bTable").innerHTML=`<thead><tr><th>Category</th><th>Paid by</th><th>Budget</th><th>Actual</th><th>Paid</th><th>Still to pay</th><th>Due</th><th></th></tr></thead><tbody>${S.budget.map(l=>{const o=num(l.a)-num(l.paid),d=dleft(l.due);
+    return `<tr><td><input data-b="${l.id}" data-f="cat" value="${esc(l.cat)}" aria-label="Category"></td><td><select data-b="${l.id}" data-f="who">${["Both",S.a||"Bride",S.b||"Groom","Family"].map(w=>`<option ${w===l.who?"selected":""}>${esc(w)}</option>`).join("")}</select></td>
+    <td class="n"><input data-b="${l.id}" data-f="b" inputmode="decimal" value="${esc(l.b)}" placeholder="0"></td><td class="n"><input data-b="${l.id}" data-f="a" inputmode="decimal" value="${esc(l.a)}" placeholder="0" style="${num(l.b)&&num(l.a)>num(l.b)?"color:var(--red)":""}"></td><td class="n"><input data-b="${l.id}" data-f="paid" inputmode="decimal" value="${esc(l.paid)}" placeholder="0"></td>
+    <td class="num" data-o="${l.id}">${o>0?money(o):"—"}</td><td><input type="date" data-b="${l.id}" data-f="due" value="${esc(l.due)}" aria-label="Due date">${o>0&&d!==null?`<span class="pill ${d<0?"late":""}">${d<0?-d+"d late":d+"d"}</span>`:""}</td><td><button class="del" data-delb="${l.id}" aria-label="Remove line">×</button></td></tr>`}).join("")}</tbody>
+    <tfoot><tr><td>Total</td><td></td><td class="num">${money(B.b)}</td><td class="num">${money(B.a)}</td><td class="num">${money(B.p)}</td><td class="num">${money(out)}</td><td></td><td></td></tr></tfoot>`;
+}
+
+function vendors(){
+  const c=s=>S.vendors.filter(v=>v.st===s).length;
+  $("vChips").innerHTML=`<div><b>${c("Booked")+c("Paid")}</b>booked</div><div><b>${c("Contacted")}</b>in talks</div><div><b>${c("Researching")}</b>to find</div>`;
+  $("vendors").innerHTML=S.vendors.map(v=>`<div class="card vc"><div class="top"><input class="type" data-v="${v.id}" data-f="type" value="${esc(v.type)}" placeholder="Type, e.g. Florist" aria-label="Vendor type"><button class="st ${v.st}" data-vst="${v.id}" title="Tap to change">${v.st}</button></div>
+  <input class="name" data-v="${v.id}" data-f="name" value="${esc(v.name)}" placeholder="Vendor name" aria-label="Vendor name">
+  <div class="f2"><label><span class="lab">Contact</span><input data-v="${v.id}" data-f="contact" value="${esc(v.contact)}"></label><label><span class="lab">Phone</span><input data-v="${v.id}" data-f="phone" value="${esc(v.phone)}"></label></div>
+  <label><span class="lab">Email or website</span><input data-v="${v.id}" data-f="email" value="${esc(v.email)}"></label>
+  <div class="f2"><label><span class="lab">Price</span><input data-v="${v.id}" data-f="cost" inputmode="decimal" value="${esc(v.cost)}" placeholder="0"></label><label><span class="lab">Deposit paid</span><input data-v="${v.id}" data-f="dep" inputmode="decimal" value="${esc(v.dep)}" placeholder="0"></label></div>
+  <button class="del" data-delv="${v.id}" style="justify-self:end;font-size:14px">Remove</button></div>`).join("")||`<p class="empty">No vendors yet. Add your first one.</p>`;
+}
+
+function show(anim=true){document.querySelectorAll("[data-tab]").forEach(s=>s.hidden=s.dataset.tab!==tab);tabs();
+  ({overview,checklist,guests,seating,budget,vendors})[tab](anim)}
+function full(){$("nA").textContent=S.a;$("nB").textContent=S.b;$("wdate").value=S.date||"";$("cur").value=S.cur;$("sample").hidden=!S.sample;last={};$("cd").innerHTML="";countdown();show(true)}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h)&&h!==tab){tab=h;show(true)}});
+
+for(const[id,k] of [["nA","a"],["nB","b"]]){const el=$(id);el.addEventListener("input",()=>{S[k]=el.textContent.replace(/\s+/g," ").trimStart();if(!el.textContent)el.innerHTML="";touch()});el.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();el.blur()}});el.addEventListener("paste",e=>{e.preventDefault();document.execCommand("insertText",false,(e.clipboardData||{getData:()=>""}).getData("text/plain").replace(/\s+/g," "))})}
+$("wdate").addEventListener("change",e=>{S.date=e.target.value;touch();last={};$("cd").innerHTML="";countdown();show(false);if(S.date)confetti(innerWidth/2,innerHeight/3,120)});
+$("cur").addEventListener("change",e=>{S.cur=e.target.value;save();show(false)});
+
+$("phases").addEventListener("input",e=>{const el=e.target,t=S.tasks.find(x=>x.id===el.dataset.t);if(!t)return;
+  if(el.dataset.f==="t"){t.t=el.value;touch();return}
+  if(el.dataset.f==="pr"){t.pr=el.value;el.className=el.value;touch();return}
+  if(el.dataset.f==="done"){t.done=el.checked;touch();if(t.done){burst(el);const T=S.tasks.filter(x=>x.ph===t.ph);if(T.every(x=>x.done)){setTimeout(()=>{const r=el.closest(".ph").getBoundingClientRect();confetti(r.left+r.width/2,r.top+40,140)},150)}}checklist();tabs()}});
+$("phases").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.addt){const t={id:uid(),ph:+b.dataset.addt,t:"",pr:"Medium",done:false};S.tasks.push(t);touch();checklist();tabs();document.querySelector(`input[data-t="${t.id}"][data-f="t"]`).focus()}
+  if(b.dataset.del){undo=JSON.stringify(S);S.tasks=S.tasks.filter(x=>x.id!==b.dataset.del);touch();checklist();tabs();msg("Task deleted.");showUndo()}});
+$("hideDone").addEventListener("change",checklist);
+
+$("gForm").addEventListener("submit",e=>{e.preventDefault();const n=$("gName").value.trim();if(!n)return;S.guests.unshift({id:uid(),name:n,side:$("gSide").value,kids:0,email:"",phone:"",sent:false,rsvp:"",diet:"",ty:false,table:""});$("gName").value="";touch();guests(false);tabs();$("gName").focus()});
+$("gFilters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gf=b.dataset.gf;guests(false)});
+$("gFilters").addEventListener("input",e=>{if(e.target.id!=="gQ")return;gq=e.target.value;const pos=e.target.selectionStart;guests(false);const q=$("gQ");q.focus();q.setSelectionRange(pos,pos)});
+$("gTable").addEventListener("input",e=>{const el=e.target,g=S.guests.find(x=>x.id===el.dataset.g);if(!g||!el.dataset.f)return;
+  g[el.dataset.f]=el.type==="checkbox"?el.checked:el.value;touch();guestChips();tabs();if(el.dataset.f==="ty"&&el.checked)burst(el)});
+$("gTable").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.rs!==undefined){const g=S.guests.find(x=>x.id===b.dataset.g);g.rsvp=b.dataset.rs;if(g.rsvp==="no")g.table="";touch();if(g.rsvp==="yes")burst(b);guests(false);tabs()}
+  if(b.dataset.delg){undo=JSON.stringify(S);S.guests=S.guests.filter(x=>x.id!==b.dataset.delg);touch();guests(false);tabs();msg("Guest removed.");showUndo()}});
+
+$("pool").addEventListener("click",e=>{const b=e.target.closest("[data-sg]");if(!b)return;selG=selG===b.dataset.sg?null:b.dataset.sg;$("sHint").textContent=selG?"Now tap a table.":"Tap a guest, then tap a table. Or drag them.";document.querySelectorAll(".gchip").forEach(c=>c.classList.toggle("sel",c.dataset.sg===selG))});
+$("pool").addEventListener("dragstart",e=>{const b=e.target.closest("[data-sg]");if(b)e.dataTransfer.setData("text/plain",b.dataset.sg)});
+$("tables").addEventListener("click",e=>{const b=e.target.closest("button");
+  if(b&&b.dataset.unseat){const g=S.guests.find(x=>x.id===b.dataset.unseat);g.table="";touch();seating(false);tabs();return}
+  if(b&&b.dataset.deltb){undo=JSON.stringify(S);const id=b.dataset.deltb;S.guests.forEach(g=>{if(g.table===id)g.table=""});S.tables=S.tables.filter(t=>t.id!==id);touch();seating(false);msg("Table removed, its guests are back in the list.");showUndo();return}
+  const sv=e.target.closest("svg[data-tb]");if(sv&&selG)seatAt(selG,sv.dataset.tb)});
+$("tables").addEventListener("dragover",e=>{const c=e.target.closest(".tbl");if(c){e.preventDefault();document.querySelectorAll(".tbl.over").forEach(x=>x!==c&&x.classList.remove("over"));c.classList.add("over")}});
+$("tables").addEventListener("dragleave",e=>{const c=e.target.closest(".tbl");if(c&&!c.contains(e.relatedTarget))c.classList.remove("over")});
+$("tables").addEventListener("drop",e=>{const c=e.target.closest(".tbl");if(!c)return;e.preventDefault();c.classList.remove("over");const id=e.dataTransfer.getData("text/plain");if(id)seatAt(id,c.dataset.tb)});
+$("tables").addEventListener("input",e=>{const el=e.target;if(el.dataset.tbn){S.tables.find(t=>t.id===el.dataset.tbn).name=el.value;touch()}});
+$("tables").addEventListener("change",e=>{const el=e.target;if(el.dataset.tbs){S.tables.find(t=>t.id===el.dataset.tbs).seats=String(Math.max(1,Math.min(20,num(el.value)||1)));touch();seating(false)}if(el.dataset.tbn)seating(false)});
+let magicOn=false;
+function plan(){const occ={},cap={};S.tables.forEach(t=>{cap[t.id]=Math.max(1,Math.min(20,num(t.seats)||1));occ[t.id]=S.guests.filter(g=>g.table===t.id&&g.rsvp!=="no").reduce((s,g)=>s+people(g),0)});
+  const q=S.guests.filter(g=>g.rsvp!=="no"&&!g.table).sort((a,b)=>(a.rsvp==="yes"?0:1)-(b.rsvp==="yes"?0:1)),out=[];
+  for(const g of q){const n=people(g),t=S.tables.find(t=>cap[t.id]-occ[t.id]>=n);if(!t)continue;out.push([g,t,occ[t.id],n]);occ[t.id]+=n}return [out,q.length]}
+$("seatAll").onclick=async()=>{if(magicOn)return;const [P,want]=plan();
+  if(!P.length){$("sHint").textContent=want?"No free seats left. Add a table first.":"Everyone already has a seat.";return}
+  magicOn=true;undo=JSON.stringify(S);selG=null;
+  if(!motion||!Element.prototype.animate){P.forEach(([g,t],i)=>{g.table=t.id;g.st=Date.now()+i});touch();seating(false);tabs();magicOn=false;$("sHint").textContent=`${P.length} guests seated.`;return}
+  $("sHint").textContent="Watch this…";let landed=0;
+  P.forEach(([g,t,from,n],i)=>setTimeout(()=>{
+    const chip=document.querySelector(`[data-sg="${g.id}"]`),card=document.querySelector(`.tbl[data-tb="${t.id}"]`);
+    const seat=card&&(card.querySelector(`[data-seat="${from}"] circle`)||card.querySelector("svg"));
+    const a=chip?chip.getBoundingClientRect():{left:innerWidth/2-40,top:innerHeight-60,width:80,height:36},b=seat?seat.getBoundingClientRect():{left:innerWidth/2,top:0,width:0,height:0};
+    const f=document.createElement("div");f.className="flyer";f.textContent=g.name;f.style.left=a.left+"px";f.style.top=a.top+"px";document.body.append(f);if(chip)chip.style.visibility="hidden";
+    const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+a.height/2);
+    const an=f.animate([{transform:"translate(0,0) scale(1)"},{transform:`translate(${dx*.5}px,${dy*.5-90}px) scale(1.12)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.25)`,opacity:.15}],{duration:820,easing:"cubic-bezier(.45,0,.2,1)",fill:"forwards"});
+    an.onfinish=()=>{f.remove();g.table=t.id;g.st=Date.now()+i;const c=document.querySelector(`.tbl[data-tb="${t.id}"]`);if(c)c.outerHTML=tableCard(t,S.tables.indexOf(t),false,from,from+n);seatChips();
+      const ns=document.querySelector(`.tbl[data-tb="${t.id}"] [data-seat="${from}"] circle`);if(ns){const r=ns.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,14)}
+      if(++landed===P.length){touch();setTimeout(()=>{seating(false);tabs();magicOn=false;confetti(innerWidth/2,innerHeight/3,200);$("sHint").textContent=`✨ ${P.length} guests seated.`;msg("Everyone has a seat.");showUndo()},350)}};
+  },i*210))};
+$("clearSeats").onclick=()=>{if(magicOn)return;undo=JSON.stringify(S);S.guests.forEach(g=>g.table="");touch();seating(true);tabs();$("sHint").textContent="All seats are free again. Try ✨ Seat everyone.";msg("Seats cleared.");showUndo()};
+$("addTable").onclick=()=>{S.tables.push({id:uid(),name:`Table ${S.tables.length+1}`,seats:"8"});touch();seating(false)};
+
+$("bKpi").addEventListener("input",e=>{if(e.target.id==="bTotal"){S.total=e.target.value;touch();softBudget()}});
+function softBudget(){const B=bud(),left=B.total-B.a,out=B.a-B.p;const bs=$("bKpi").querySelectorAll("b");[B.a,B.p,out,left].forEach((v,i)=>{bs[i].textContent=money(v)});bs[3].parentElement.className=left<0?"neg":"";
+  const pc=B.total?B.p/B.total*100:0,oc=B.total?out/B.total*100:0,sp=$("payBar").querySelectorAll("span");sp[0].style.width=Math.min(100,pc)+"%";sp[1].style.width=Math.min(100-Math.min(100,pc),oc)+"%";
+  $("payTxt").textContent=`${Math.round(pc)}% paid · ${Math.round(oc)}% still owed · ${Math.max(0,Math.round(100-pc-oc))}% unspent`;
+  donut($("bDonut"),$("bDl"),S.budget.map(l=>[l.cat||"Unnamed",num(l.a)||num(l.b)]).sort((a,b)=>b[1]-a[1]),money(B.a||B.b),B.a?"spent":"planned",false);
+  S.budget.forEach(l=>{const c=document.querySelector(`[data-o="${l.id}"]`);if(c){const o=num(l.a)-num(l.paid);c.textContent=o>0?money(o):"—"}});
+  const f=$("bTable").querySelectorAll("tfoot .num");if(f.length){f[0].textContent=money(B.b);f[1].textContent=money(B.a);f[2].textContent=money(B.p);f[3].textContent=money(out)}}
+$("bTable").addEventListener("input",e=>{const el=e.target,l=S.budget.find(x=>x.id===el.dataset.b);if(!l)return;l[el.dataset.f]=el.value;touch();if(el.dataset.f!=="note")softBudget()});
+$("bTable").addEventListener("change",e=>{const f=e.target.dataset.f;if(f==="due"||f==="paid"||f==="a")budget(false)});
+$("bTable").addEventListener("click",e=>{const b=e.target.closest("[data-delb]");if(!b)return;undo=JSON.stringify(S);S.budget=S.budget.filter(x=>x.id!==b.dataset.delb);touch();budget(false);msg("Line removed.");showUndo()});
+$("addLine").onclick=()=>{const l={id:uid(),cat:"",who:"Both",b:"",a:"",paid:"",due:"",note:""};S.budget.push(l);touch();budget(false);document.querySelector(`[data-b="${l.id}"][data-f="cat"]`).focus()};
+
+$("vendors").addEventListener("input",e=>{const el=e.target,v=S.vendors.find(x=>x.id===el.dataset.v);if(!v)return;v[el.dataset.f]=el.value;touch()});
+$("vendors").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.vst){const v=S.vendors.find(x=>x.id===b.dataset.vst);v.st=STATUS[(STATUS.indexOf(v.st)+1)%STATUS.length];touch();if(v.st==="Booked")burst(b);vendors();tabs()}
+  if(b.dataset.delv){undo=JSON.stringify(S);S.vendors=S.vendors.filter(x=>x.id!==b.dataset.delv);touch();vendors();tabs();msg("Vendor removed.");showUndo()}});
+$("addVendor").onclick=()=>{const v={id:uid(),type:"",name:"",st:"Researching",cost:"",dep:"",contact:"",phone:"",email:"",web:""};S.vendors.push(v);touch();vendors();tabs();document.querySelector(`[data-v="${v.id}"][data-f="type"]`).focus()};
+
+$("copy").onclick=async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);msg("Copied. Paste it into Load data on any device.")}catch(e){$("io").classList.add("open");$("iotext").value=t;$("iotext").select();msg("Select and copy the text above.")}};
+$("paste").onclick=()=>{$("io").classList.toggle("open");$("iotext").value="";$("iotext").focus()};
+$("load").onclick=()=>{try{const d=JSON.parse($("iotext").value);if(!Array.isArray(d.tasks)||!Array.isArray(d.guests))throw 0;undo=JSON.stringify(S);S=d;S.sample=false;save();full();$("io").classList.remove("open");msg("Loaded.");showUndo()}catch(e){msg("That doesn't look like copied planner data.")}};
+$("print").onclick=()=>{try{window.print()}catch(e){msg("Use your browser's print menu.")}};
+$("fresh").onclick=()=>{undo=JSON.stringify(S);S=blank(S.cur);save();full();msg("A clean planner, just for you.");showUndo()};
+
+full();
+}
+</script>
+<style>
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{0%{transform:scale(0)}100%{transform:scale(1)}}
+@media print{body{background:#fff;color:#000}.tabs,footer,.add,.del,.petals,#fx,.filters,.gadd,#sample{display:none!important}[data-tab]{display:block!important}.card{break-inside:avoid;border-color:#ccc}}
+</style>
+</body>
+</html>
